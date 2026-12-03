@@ -1,0 +1,115 @@
+{
+  "hardware": {
+    "hostname": "redacted-host",
+    "system": "Darwin",
+    "platform": "macOS-26.7-arm64-i386-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro",
+    "logical_cpus": 15,
+    "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+    "machine_id": "redacted-id",
+    "python": "3.11.17",
+    "threads": {
+      "OMP_NUM_THREADS": "15",
+      "OPENBLAS_NUM_THREADS": "15",
+      "MKL_NUM_THREADS": "15",
+      "STEPDOWN_ONNX_THREADS": "15",
+      "LOKY_MAX_CPU_COUNT": "15"
+    },
+    "onnxruntime_version": "1.32.0",
+    "available_onnx_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "onnxruntime_providers": [
+    "CPUExecutionProvider"
+  ],
+  "log_order": "stable source order; internal core split seeded",
+  "encoding_cache_scope": "exact ordered compile batches; runtime routing is uncached",
+  "embedding_sha256": {
+    "model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "benchmark_source_sha256": "0f1d22dec331b8a0fc81edc00e0777a07cac2b02367ad777749ccbca18237470",
+  "stress_failures": [],
+  "dataset": "clinc150",
+  "evaluation_population": "Official full CLINC split includes OOS class-prior shift; not strict IID",
+  "teacher": "dataset-labels-dev-only",
+  "run_id": "r2-main-dc2acf0-b-clinc150-stepdown",
+  "implementation": "core",
+  "headline_eligible": false,
+  "teacher_provenance": {
+    "kind": "dataset-labels",
+    "api_cost_usd": 0.0
+  },
+  "teacher_kind": "dataset-labels",
+  "pilot": false,
+  "source_split_counts": {
+    "train": 15080,
+    "test": 5500
+  },
+  "evaluated_split_counts": {
+    "train": 15080,
+    "test": 5500
+  },
+  "api_cost_usd": 0.0,
+  "stepdown_version": "0.1.0",
+  "core_commit": "dc2acf02346d62e803d7d75ff403db31ae83cdf1",
+  "core_source_sha256": "7d11c417d981db50cf8da3f2e6d09731020e8edf892228ab0f4e91379ff26390",
+  "cost_scope": "API dollars only; local hardware/electricity/time excluded. No inferred paid-model savings.",
+  "args": {
+    "dataset": "clinc150",
+    "teacher": "label",
+    "teacher_model": null,
+    "local_model_dir": null,
+    "local_model_manifest": null,
+    "teacher_quality_report": null,
+    "embedding_model": "<workdir>/stepdown/data/embeddings/bge-small-5c38ec7c405e",
+    "encoding_cache": "<workdir>/stepdown/data/r2/main-refresh-dc2acf0-20261124/encoding-cache",
+    "stable_log_order": true,
+    "raw_root": "<workdir>/stepdown/data/r2/main-refresh-dc2acf0-20261124/private-raw",
+    "methods": "stepdown",
+    "train_limit": null,
+    "test_limit": null,
+    "max_local_labels": 1000,
+    "max_input_tokens": 4096,
+    "sizes": "all",
+    "epsilons": "0.01,0.03",
+    "delta": 0.05,
+    "seeds": "0,1,2",
+    "shadow_rate": 0.02,
+    "cost_teacher": 0.002,
+    "out": "<workdir>/stepdown/results/dev/r2-main-dc2acf0/b/clinc150-stepdown",
+    "run_id": "r2-main-dc2acf0-b-clinc150-stepdown",
+    "yes": false,
+    "plan_only": false,
+    "smoke": false,
+    "resume": true,
+    "scenarios": "all"
+  },
+  "self_consistency": {
+    "disagreement": 0.0,
+    "sample_count": 0,
+    "note": "deterministic label teacher; dev only"
+  },
+  "shadow_cost": "expected deployment model; runtime shadow disabled for fixed offline evaluation",
+  "latency": "offline frozen-teacher lookup; not API latency",
+  "certification_units": [
+    "request"
+  ],
+  "guarantee_scope": "independent same-distribution requests; correlated retries or sessions are not covered",
+  "python_version": "3.11.17",
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "semantic_cache": "TF-IDF cosine proxy, fixed 0.9 threshold; no embedding claim",
+  "corpus_sha256": "7eb09428114f442f0cb5d896cca355df86cbd60d627dea4858c78c275debd62b",
+  "report_correction": "Stage-bc review fe3b452; offline reaggregation only, original scientific measurements unchanged",
+  "scenario_exclusions": [],
+  "unscored_rows": 0
+}

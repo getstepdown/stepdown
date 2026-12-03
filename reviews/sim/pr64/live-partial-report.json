@@ -1,0 +1,127 @@
+{
+ "status": "PARTIAL: Free Tier daily quota (GenerateRequestsPerDayPerProjectPerModel-FreeTier) reached after 143 of 300 one-at-a-time calls; repeat calls not run",
+ "sample": "300 Banking77 rows (train+test): 50 near-identical pairs (TF-IDF cosine>=0.9) + 200 random; batch arms analysed on the 200 random rows",
+ "single_answers_cached": 143,
+ "error_random200": {
+  "batch100": {
+   "n": 210,
+   "errors": 56,
+   "rate": 0.2667,
+   "ci95": [
+    0.2114,
+    0.3303
+   ]
+  },
+  "batch20": {
+   "n": 210,
+   "errors": 51,
+   "rate": 0.2429,
+   "ci95": [
+    0.1898,
+    0.3051
+   ]
+  },
+  "pr64_cached_batch100": {
+   "n": 210,
+   "errors": 57,
+   "rate": 0.2714,
+   "ci95": [
+    0.2158,
+    0.3353
+   ]
+  }
+ },
+ "error_on_random_rows_with_single": {
+  "n": 103,
+  "single": {
+   "n": 103,
+   "errors": 27,
+   "rate": 0.2621,
+   "ci95": [
+    0.1869,
+    0.3545
+   ]
+  },
+  "batch20": {
+   "n": 103,
+   "errors": 25,
+   "rate": 0.2427,
+   "ci95": [
+    0.1701,
+    0.3338
+   ]
+  },
+  "batch100": {
+   "n": 103,
+   "errors": 29,
+   "rate": 0.2816,
+   "ci95": [
+    0.2038,
+    0.3751
+   ]
+  },
+  "pr64_cached_batch100": {
+   "n": 103,
+   "errors": 27,
+   "rate": 0.2621,
+   "ci95": [
+    0.1869,
+    0.3545
+   ]
+  }
+ },
+ "mcnemar": {
+  "single_vs_batch100": {
+   "only_first_right": 5,
+   "only_second_right": 3,
+   "p_exact": 0.7266
+  },
+  "single_vs_batch20": {
+   "only_first_right": 3,
+   "only_second_right": 5,
+   "p_exact": 0.7266
+  },
+  "batch20_vs_batch100_random200": {
+   "only_first_right": 10,
+   "only_second_right": 5,
+   "p_exact": 0.3018
+  }
+ },
+ "answer_changed": {
+  "single_vs_batch100": {
+   "n": 103,
+   "changed": 12,
+   "rate": 0.1165
+  },
+  "single_vs_batch20": {
+   "n": 103,
+   "changed": 13,
+   "rate": 0.1262
+  },
+  "batch20_vs_batch100": {
+   "n": 210,
+   "changed": 21,
+   "rate": 0.1
+  },
+  "live_batch100_vs_pr64_batch100": {
+   "n": 210,
+   "changed": 32,
+   "rate": 0.1524
+  },
+  "single_vs_pr64_batch100": {
+   "n": 103,
+   "changed": 10,
+   "rate": 0.0971
+  }
+ },
+ "near_identical_pairs_single": {
+  "pairs": 13,
+  "truth_flip": 0,
+  "single_flip": 1,
+  "pr64_batch100_flip": 1
+ },
+ "near_identical_pairs_pr64_all50": {
+  "truth_flip": 1,
+  "pr64_batch100_flip": 7
+ }
+}

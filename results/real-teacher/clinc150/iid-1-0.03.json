@@ -1,0 +1,63 @@
+{
+  "identity": "5944eaeebe07bf333bf62b947cf9d47175ac8e227c3b55ab7935f2a9570dea58",
+  "dataset": "clinc150",
+  "scenario": "iid",
+  "seed": 1,
+  "epsilon": 0.03,
+  "size": 15080,
+  "held_out_classes": [],
+  "retained_training_classes": 151,
+  "teacher_model": "gemini-3.5-flash-lite",
+  "teacher_model_version": "gemini-3.5-flash-lite",
+  "teacher_prompt_hash": "41bf1ed875685cb0c990620a6884c24b92e4f91718ec34807e6cfe93526cdc70",
+  "hardware": {
+    "system": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro",
+    "logical_cpus": 15,
+    "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+    "python": "3.11.17",
+    "threads": {
+      "OMP_NUM_THREADS": "15",
+      "OPENBLAS_NUM_THREADS": "15",
+      "MKL_NUM_THREADS": "15",
+      "STEPDOWN_ONNX_THREADS": "15",
+      "LOKY_MAX_CPU_COUNT": "15"
+    },
+    "onnxruntime_version": "1.32.0",
+    "available_onnx_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "api_cost_usd": 0,
+  "source_sha256": "1b88006b311bafd94926d5602876c7abfb3b64788cd0470366dea2d1019d7d0b",
+  "status": "complete",
+  "n_test": 5500,
+  "n_cheap": 1386,
+  "coverage": 0.252,
+  "cheap_disagreement": 0.012265512265512266,
+  "cheap_disagreement_ucb": 0.018341259034465294,
+  "observed_test_exceedance": 0,
+  "teacher_error": 0.13254545454545455,
+  "error_truth": 0.13,
+  "added_error_truth": -0.002545454545454545,
+  "modeled_cost_usd": 0.0,
+  "expected_shadow_calls": 0,
+  "teacher_calls_per_request": 0.748,
+  "teacher_calls_avoided_fraction": 0.252,
+  "modeled_savings": null,
+  "cheap_error_truth": 0.012265512265512266,
+  "unseen_fallback": null,
+  "compile_seconds": 15.854173207946587,
+  "wall_seconds": 21.38676070800284,
+  "thresholds": {
+    "confidence": 0.99,
+    "novelty_p": 0.5266747499242196
+  },
+  "cpu": "Apple M5 Pro",
+  "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+  "onnxruntime_provider": "CPUExecutionProvider"
+}

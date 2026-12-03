@@ -1,0 +1,36 @@
+{
+  "encoding_cache_enabled": true,
+  "compile_reports_identical": true,
+  "all_answers_and_routes_identical": true,
+  "config": "Banking77 full, epsilon .01 seed0, current main",
+  "hardware": {
+    "hostname": "redacted-host",
+    "system": "Darwin",
+    "platform": "macOS-26.7-arm64-i386-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro",
+    "logical_cpus": 15,
+    "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+    "machine_id": "redacted-id",
+    "python": "3.11.17",
+    "threads": {
+      "OMP_NUM_THREADS": "15",
+      "OPENBLAS_NUM_THREADS": "15",
+      "MKL_NUM_THREADS": "15",
+      "STEPDOWN_ONNX_THREADS": "15",
+      "LOKY_MAX_CPU_COUNT": "15"
+    },
+    "onnxruntime_version": "1.32.0",
+    "available_onnx_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "onnxruntime_providers": [
+    "CPUExecutionProvider"
+  ],
+  "api_cost_usd": 0,
+  "core_commit": "dc2acf02346d62e803d7d75ff403db31ae83cdf1",
+  "core_source_sha256": "7d11c417d981db50cf8da3f2e6d09731020e8edf892228ab0f4e91379ff26390"
+}

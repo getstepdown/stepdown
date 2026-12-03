@@ -1,0 +1,148 @@
+{
+ "banking77": {
+  "normalized_dup_groups": 8,
+  "dup_groups_gemini_inconsistent": 1,
+  "dup_groups_truth_inconsistent": 0,
+  "cos>=0.9": {
+   "pairs": 325,
+   "truth_differs": 0.04,
+   "gemini_differs": 0.1446,
+   "gemini_differs_given_same_truth": 0.1378,
+   "same_truth_pairs_with_any_gemini_error": 0.2468,
+   "same_truth_pairs_both_wrong_same_label": 0.109
+  },
+  "cos>=0.8": {
+   "pairs": 965,
+   "truth_differs": 0.0819,
+   "gemini_differs": 0.1845,
+   "gemini_differs_given_same_truth": 0.1456,
+   "same_truth_pairs_with_any_gemini_error": 0.2551,
+   "same_truth_pairs_both_wrong_same_label": 0.1095
+  },
+  "cos>=0.7": {
+   "pairs": 2180,
+   "truth_differs": 0.1069,
+   "gemini_differs": 0.1894,
+   "gemini_differs_given_same_truth": 0.1258,
+   "same_truth_pairs_with_any_gemini_error": 0.2096,
+   "same_truth_pairs_both_wrong_same_label": 0.0837
+  },
+  "examples": [
+   [
+    "Are there limits on auto top-up?",
+    "top_up_limits",
+    "Why are there limits on auto top-up?",
+    "automatic_top_up",
+    "automatic_top_up"
+   ],
+   [
+    "Can I change to another currency?",
+    "fiat_currency_support",
+    "How can I change to another currency?",
+    "exchange_via_app",
+    "exchange_via_app"
+   ],
+   [
+    "Can I get a card in the EU?",
+    "country_support",
+    "Where can I get a card in the EU?",
+    "card_delivery_estimate",
+    "country_support"
+   ],
+   [
+    "Can I get money in my home currency at an ATM? I'm on vacation and don't have cash with me. This is cause for a bit of concern. Is it possible to withdraw here without additional cost?",
+    "atm_support",
+    "Can I make a withdraw in my home currency at an ATM? I'm on vacation and don't have cash with me. This is cause for a bit of concern. Is it possible to withdraw here without additional fees?",
+    "cash_withdrawal_charge",
+    "wrong_exchange_rate_for_cash_withdrawal"
+   ],
+   [
+    "Can you deliver the PIN separately?",
+    "change_pin",
+    "Do you deliver the PIN separately?",
+    "card_delivery_estimate",
+    "get_physical_card"
+   ],
+   [
+    "Can you tell me why I haven't received my new card yet?",
+    "card_delivery_estimate",
+    "Can you tell me why I haven't received my new card?",
+    "card_arrival",
+    "card_arrival"
+   ]
+  ]
+ },
+ "clinc150": {
+  "normalized_dup_groups": 55,
+  "dup_groups_gemini_inconsistent": 2,
+  "dup_groups_truth_inconsistent": 0,
+  "cos>=0.9": {
+   "pairs": 594,
+   "truth_differs": 0.0101,
+   "gemini_differs": 0.069,
+   "gemini_differs_given_same_truth": 0.0646,
+   "same_truth_pairs_with_any_gemini_error": 0.1003,
+   "same_truth_pairs_both_wrong_same_label": 0.0357
+  },
+  "cos>=0.8": {
+   "pairs": 2003,
+   "truth_differs": 0.0145,
+   "gemini_differs": 0.0834,
+   "gemini_differs_given_same_truth": 0.074,
+   "same_truth_pairs_with_any_gemini_error": 0.112,
+   "same_truth_pairs_both_wrong_same_label": 0.038
+  },
+  "cos>=0.7": {
+   "pairs": 3908,
+   "truth_differs": 0.0281,
+   "gemini_differs": 0.0983,
+   "gemini_differs_given_same_truth": 0.08,
+   "same_truth_pairs_with_any_gemini_error": 0.114,
+   "same_truth_pairs_both_wrong_same_label": 0.034
+  },
+  "examples": [
+   [
+    "350 set the oven",
+    "cook_time",
+    "to 350, set the oven",
+    "timer",
+    "smart_home"
+   ],
+   [
+    "ai stop talking",
+    "oos",
+    "ai, stop talking",
+    "change_volume",
+    "cancel"
+   ],
+   [
+    "am i eligible for a new credit card",
+    "new_card",
+    "am i eligible for a new credit card application",
+    "application_status",
+    "new_card"
+   ],
+   [
+    "are there meeting rooms available between 4-8",
+    "meeting_schedule",
+    "are there meeting rooms available between 7-9",
+    "schedule_meeting",
+    "schedule_meeting"
+   ],
+   [
+    "book a reservation for 8 pm at red robin under the name kevin",
+    "accept_reservations",
+    "please book a reservation for 8 pm at red robin under the name kevin",
+    "restaurant_reservation",
+    "restaurant_reservation"
+   ],
+   [
+    "can i make a reservation for 2 at state bird for 6:30, please",
+    "accept_reservations",
+    "can i make a reservation for 2 at state bird for 7:30, please",
+    "restaurant_reservation",
+    "restaurant_reservation"
+   ]
+  ]
+ }
+}

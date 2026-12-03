@@ -1,0 +1,79 @@
+{
+  "probe_scope": "One synthetic input per model; not included in benchmark measurements",
+  "probes": [
+    {
+      "model": "gemini-3.8-flash",
+      "http_code": 503,
+      "cached_labels": 0,
+      "model_version": null,
+      "reason": "Service unavailable; rejected response cached, backing off",
+      "api_cost_usd": 0
+    },
+    {
+      "model": "gemini-3.5-flash-lite",
+      "http_code": 200,
+      "cached_labels": 1,
+      "model_version": "gemini-3.5-flash-lite",
+      "reason": null,
+      "api_cost_usd": 0
+    }
+  ],
+  "selected_model": "gemini-3.5-flash-lite",
+  "batch_size": 100,
+  "hardware": {
+    "system": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro",
+    "logical_cpus": 15,
+    "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+    "python": "3.11.17",
+    "threads": {
+      "OMP_NUM_THREADS": "15",
+      "OPENBLAS_NUM_THREADS": "15",
+      "MKL_NUM_THREADS": "15",
+      "STEPDOWN_ONNX_THREADS": "15",
+      "LOKY_MAX_CPU_COUNT": "15"
+    },
+    "onnxruntime_version": "1.32.0",
+    "available_onnx_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "onnxruntime_provider": "not-used",
+  "api_cost_usd": 0,
+  "larger_batch_tests": [
+    {
+      "dataset": "banking77",
+      "batch_size": 50,
+      "http_code": 200,
+      "cached_labels_total": 50,
+      "seconds": 1.2228860000032,
+      "reason": null,
+      "quota_limits": {},
+      "api_cost_usd": 0
+    },
+    {
+      "dataset": "banking77",
+      "batch_size": 100,
+      "http_code": 200,
+      "cached_labels_total": 150,
+      "seconds": 1.5825650420156308,
+      "reason": null,
+      "quota_limits": {},
+      "api_cost_usd": 0
+    },
+    {
+      "dataset": "clinc150",
+      "batch_size": 100,
+      "http_code": 200,
+      "cached_labels_total": 100,
+      "seconds": 1.3989900409942493,
+      "reason": null,
+      "quota_limits": {},
+      "api_cost_usd": 0
+    }
+  ]
+}

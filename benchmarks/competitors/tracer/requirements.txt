@@ -1,0 +1,5 @@
+tracer-llm==0.3.3
+onnxruntime==1.32.0
+tokenizers==0.23.3
+matplotlib==3.11.2
+bargain==0.1.3

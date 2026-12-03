@@ -1,0 +1,38 @@
+{
+  "phase": "complete",
+  "model": "gemini-3.5-flash-lite",
+  "api_cost_usd": 0,
+  "updated_at": 1796277780.192047,
+  "reason": null,
+  "resume_at": null,
+  "datasets": {
+    "banking77": {
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "prompt_hash": "d1956ae7d56a49db7826d3f39a79a77b88efd8644c6f52f7148ad1a1bd4f19b1",
+      "requests": {
+        "done": 158,
+        "superseded": 620
+      },
+      "cached_labels": 13058,
+      "response_count": 159,
+      "next_request_at": 1796262463.905388,
+      "observed_quota_limits": {},
+      "api_cost_usd": 0
+    },
+    "clinc150": {
+      "model": "gemini-3.5-flash-lite",
+      "model_version": "gemini-3.5-flash-lite",
+      "prompt_hash": "41bf1ed875685cb0c990620a6884c24b92e4f91718ec34807e6cfe93526cdc70",
+      "requests": {
+        "done": 206,
+        "superseded": 1029
+      },
+      "cached_labels": 20580,
+      "response_count": 207,
+      "next_request_at": 1796277546.458146,
+      "observed_quota_limits": {},
+      "api_cost_usd": 0
+    }
+  }
+}

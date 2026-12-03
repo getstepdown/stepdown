@@ -1,0 +1,350 @@
+{
+ "banking77": {
+  "n": 13058,
+  "answered": 13058,
+  "missing": 0,
+  "err_train": 0.25255562236921225,
+  "err_test": 0.22142857142857142,
+  "err_by_batch_size": {
+   "20": [
+    660,
+    0.2455
+   ],
+   "50": [
+    50,
+    0.36
+   ],
+   "68": [
+    68,
+    0.2206
+   ],
+   "80": [
+    80,
+    0.2
+   ],
+   "100": [
+    12200,
+    0.2452
+   ]
+  },
+  "err_by_position_bucket_of_20": {
+   "0": [
+    3160,
+    0.2411
+   ],
+   "1": [
+    2500,
+    0.252
+   ],
+   "2": [
+    2490,
+    0.2321
+   ],
+   "3": [
+    2468,
+    0.2545
+   ],
+   "4": [
+    2440,
+    0.2475
+   ]
+  },
+  "distinct_true_labels_per_batch_median": 55,
+  "train_first_100_distinct_labels": 57,
+  "error_pairs_total": 3202,
+  "distinct_error_pairs": 558,
+  "pairs_covering_half_of_errors": 40,
+  "top_confusions": [
+   [
+    "card_arrival",
+    "card_delivery_estimate",
+    114
+   ],
+   [
+    "order_physical_card",
+    "get_physical_card",
+    99
+   ],
+   [
+    "get_physical_card",
+    "change_pin",
+    82
+   ],
+   [
+    "beneficiary_not_allowed",
+    "declined_transfer",
+    63
+   ],
+   [
+    "direct_debit_payment_not_recognised",
+    "card_payment_not_recognised",
+    62
+   ],
+   [
+    "balance_not_updated_after_bank_transfer",
+    "transfer_timing",
+    61
+   ],
+   [
+    "top_up_reverted",
+    "top_up_failed",
+    51
+   ],
+   [
+    "pending_transfer",
+    "transfer_timing",
+    50
+   ],
+   [
+    "top_up_by_bank_transfer_charge",
+    "transfer_fee_charged",
+    50
+   ],
+   [
+    "failed_transfer",
+    "declined_transfer",
+    50
+   ],
+   [
+    "transfer_not_received_by_recipient",
+    "transfer_timing",
+    43
+   ],
+   [
+    "reverted_card_payment?",
+    "declined_card_payment",
+    40
+   ],
+   [
+    "extra_charge_on_statement",
+    "card_payment_fee_charged",
+    40
+   ],
+   [
+    "why_verify_identity",
+    "verify_my_identity",
+    39
+   ],
+   [
+    "top_up_by_card_charge",
+    "top_up_by_bank_transfer_charge",
+    37
+   ]
+  ],
+  "labels_err_over_50pct": 9,
+  "labels_err_under_5pct": 13,
+  "worst_labels": [
+   [
+    "get_physical_card",
+    0.993
+   ],
+   [
+    "order_physical_card",
+    0.856
+   ],
+   [
+    "topping_up_by_card",
+    0.762
+   ],
+   [
+    "top_up_by_bank_transfer_charge",
+    0.742
+   ],
+   [
+    "balance_not_updated_after_bank_transfer",
+    0.616
+   ],
+   [
+    "card_arrival",
+    0.606
+   ],
+   [
+    "supported_cards_and_currencies",
+    0.574
+   ],
+   [
+    "beneficiary_not_allowed",
+    0.571
+   ],
+   [
+    "wrong_exchange_rate_for_cash_withdrawal",
+    0.512
+   ],
+   [
+    "receiving_money",
+    0.467
+   ]
+  ],
+  "mean_modal_share_per_true_label": 0.7774,
+  "gemini_labels_used": 77,
+  "true_labels": 77
+ },
+ "clinc150": {
+  "n": 20580,
+  "answered": 20580,
+  "missing": 0,
+  "err_train": 0.10245358090185676,
+  "err_test": 0.13254545454545455,
+  "err_by_batch_size": {
+   "80": [
+    80,
+    0.0375
+   ],
+   "100": [
+    20500,
+    0.1108
+   ]
+  },
+  "err_by_position_bucket_of_20": {
+   "0": [
+    4120,
+    0.1177
+   ],
+   "1": [
+    4120,
+    0.1041
+   ],
+   "2": [
+    4120,
+    0.1146
+   ],
+   "3": [
+    4120,
+    0.1063
+   ],
+   "4": [
+    4100,
+    0.1098
+   ]
+  },
+  "distinct_true_labels_per_batch_median": 72.0,
+  "train_first_100_distinct_labels": 72,
+  "error_pairs_total": 2274,
+  "distinct_error_pairs": 491,
+  "pairs_covering_half_of_errors": 42,
+  "top_confusions": [
+   [
+    "reminder_update",
+    "reminder",
+    128
+   ],
+   [
+    "tire_change",
+    "oil_change_when",
+    58
+   ],
+   [
+    "new_card",
+    "application_status",
+    55
+   ],
+   [
+    "restaurant_reservation",
+    "accept_reservations",
+    54
+   ],
+   [
+    "time",
+    "timezone",
+    54
+   ],
+   [
+    "greeting",
+    "oos",
+    51
+   ],
+   [
+    "what_is_your_name",
+    "change_ai_name",
+    45
+   ],
+   [
+    "meeting_schedule",
+    "calendar",
+    37
+   ],
+   [
+    "oos",
+    "definition",
+    32
+   ],
+   [
+    "insurance_change",
+    "insurance",
+    31
+   ],
+   [
+    "maybe",
+    "oos",
+    29
+   ],
+   [
+    "next_holiday",
+    "pto_balance",
+    28
+   ],
+   [
+    "directions",
+    "oos",
+    28
+   ],
+   [
+    "meal_suggestion",
+    "restaurant_suggestion",
+    27
+   ],
+   [
+    "user_name",
+    "change_user_name",
+    27
+   ]
+  ],
+  "labels_err_over_50pct": 4,
+  "labels_err_under_5pct": 70,
+  "worst_labels": [
+   [
+    "reminder_update",
+    1.0
+   ],
+   [
+    "what_is_your_name",
+    0.566
+   ],
+   [
+    "tire_change",
+    0.554
+   ],
+   [
+    "new_card",
+    0.554
+   ],
+   [
+    "greeting",
+    0.448
+   ],
+   [
+    "time",
+    0.431
+   ],
+   [
+    "restaurant_reservation",
+    0.423
+   ],
+   [
+    "next_holiday",
+    0.385
+   ],
+   [
+    "directions",
+    0.385
+   ],
+   [
+    "reminder",
+    0.354
+   ]
+  ],
+  "mean_modal_share_per_true_label": 0.8988,
+  "gemini_labels_used": 151,
+  "true_labels": 151
+ }
+}

@@ -1,0 +1,92 @@
+{
+  "0.12": {
+    "coverage": 1.0,
+    "thresholds": {
+      "confidence": 0.0,
+      "novelty_p": 0.05
+    },
+    "tiers": {
+      "cheap": {
+        "accepted": 495,
+        "coverage": 1.0,
+        "disagreement": 0.0,
+        "errors": 0,
+        "test_upper_bound": null,
+        "total": 495,
+        "upper_bound": 0.12
+      },
+      "code": {
+        "accepted": 0,
+        "coverage": 0.0,
+        "disagreement": null,
+        "errors": 0,
+        "test_upper_bound": 1.0,
+        "total": 495,
+        "upper_bound": null
+      },
+      "fallback": {
+        "accepted": 0,
+        "coverage": 0.0,
+        "disagreement": null,
+        "errors": null,
+        "test_upper_bound": null,
+        "total": 495,
+        "upper_bound": null
+      },
+      "model": {
+        "accepted": 495,
+        "coverage": 1.0,
+        "disagreement": 0.0,
+        "errors": 0,
+        "test_upper_bound": 0.008237289222414946,
+        "total": 495,
+        "upper_bound": 0.12
+      }
+    }
+  },
+  "0.16": {
+    "coverage": 1.0,
+    "thresholds": {
+      "confidence": 0.0,
+      "novelty_p": 0.05
+    },
+    "tiers": {
+      "cheap": {
+        "accepted": 495,
+        "coverage": 1.0,
+        "disagreement": 0.0,
+        "errors": 0,
+        "test_upper_bound": null,
+        "total": 495,
+        "upper_bound": 0.16
+      },
+      "code": {
+        "accepted": 0,
+        "coverage": 0.0,
+        "disagreement": null,
+        "errors": 0,
+        "test_upper_bound": 1.0,
+        "total": 495,
+        "upper_bound": null
+      },
+      "fallback": {
+        "accepted": 0,
+        "coverage": 0.0,
+        "disagreement": null,
+        "errors": null,
+        "test_upper_bound": null,
+        "total": 495,
+        "upper_bound": null
+      },
+      "model": {
+        "accepted": 495,
+        "coverage": 1.0,
+        "disagreement": 0.0,
+        "errors": 0,
+        "test_upper_bound": 0.008237289222414946,
+        "total": 495,
+        "upper_bound": 0.16
+      }
+    }
+  }
+}

@@ -1,0 +1,243 @@
+{
+  "core_candidate": "29d9b1f",
+  "merged": false,
+  "synthetic_only": true,
+  "api_cost_usd": 0,
+  "formats": [
+    {
+      "format": "native",
+      "returncode": 0,
+      "command": [
+        "<workdir>/clean-bench-core/bin/python",
+        "-m",
+        "stepdown",
+        "audit",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/native.jsonl",
+        "--format",
+        "native",
+        "--lenient",
+        "--case-insensitive",
+        "--target-error",
+        "0.02",
+        "--teacher-cost-per-call",
+        "0",
+        "--monthly-calls",
+        "100000",
+        "--out",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/native-audit",
+        "--step-key",
+        "meta.system"
+      ],
+      "import_summary": {
+        "dropped": {
+          "missing_field": 1,
+          "structured_output": 1
+        },
+        "format": "native",
+        "group_count": 2,
+        "group_size_distribution": {
+          "1": 1,
+          "1798": 1
+        },
+        "rows_read": 1801,
+        "truncated_after_row": null,
+        "warnings": []
+      }
+    },
+    {
+      "format": "openai",
+      "returncode": 0,
+      "command": [
+        "<workdir>/clean-bench-core/bin/python",
+        "-m",
+        "stepdown",
+        "audit",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/openai.jsonl",
+        "--format",
+        "openai",
+        "--lenient",
+        "--case-insensitive",
+        "--target-error",
+        "0.02",
+        "--teacher-cost-per-call",
+        "0",
+        "--monthly-calls",
+        "100000",
+        "--out",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/openai-audit"
+      ],
+      "import_summary": {
+        "dropped": {
+          "missing_user_message": 1,
+          "refusal": 1
+        },
+        "format": "openai",
+        "group_count": 2,
+        "group_size_distribution": {
+          "1": 1,
+          "1798": 1
+        },
+        "rows_read": 1801,
+        "truncated_after_row": null,
+        "warnings": []
+      }
+    },
+    {
+      "format": "anthropic",
+      "returncode": 0,
+      "command": [
+        "<workdir>/clean-bench-core/bin/python",
+        "-m",
+        "stepdown",
+        "audit",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/anthropic.jsonl",
+        "--format",
+        "anthropic",
+        "--lenient",
+        "--case-insensitive",
+        "--target-error",
+        "0.02",
+        "--teacher-cost-per-call",
+        "0",
+        "--monthly-calls",
+        "100000",
+        "--out",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/anthropic-audit"
+      ],
+      "import_summary": {
+        "dropped": {
+          "missing_user_message": 1,
+          "refusal": 1,
+          "tool_use": 1
+        },
+        "format": "anthropic",
+        "group_count": 2,
+        "group_size_distribution": {
+          "1": 1,
+          "1797": 1
+        },
+        "rows_read": 1801,
+        "truncated_after_row": null,
+        "warnings": []
+      }
+    },
+    {
+      "format": "langfuse",
+      "returncode": 0,
+      "command": [
+        "<workdir>/clean-bench-core/bin/python",
+        "-m",
+        "stepdown",
+        "audit",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/langfuse.jsonl",
+        "--format",
+        "langfuse",
+        "--lenient",
+        "--case-insensitive",
+        "--target-error",
+        "0.02",
+        "--teacher-cost-per-call",
+        "0",
+        "--monthly-calls",
+        "100000",
+        "--out",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/langfuse-audit"
+      ],
+      "import_summary": {
+        "dropped": {
+          "missing_input_text": 1,
+          "structured_output": 1
+        },
+        "format": "langfuse",
+        "group_count": 2,
+        "group_size_distribution": {
+          "1": 1,
+          "1798": 1
+        },
+        "rows_read": 1801,
+        "truncated_after_row": null,
+        "warnings": []
+      }
+    },
+    {
+      "format": "langsmith",
+      "returncode": 2,
+      "command": [
+        "<workdir>/clean-bench-core/bin/python",
+        "-m",
+        "stepdown",
+        "audit",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/langsmith.jsonl",
+        "--format",
+        "langsmith",
+        "--lenient",
+        "--case-insensitive",
+        "--target-error",
+        "0.02",
+        "--teacher-cost-per-call",
+        "0",
+        "--monthly-calls",
+        "100000",
+        "--out",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/langsmith-audit"
+      ],
+      "import_summary": null
+    },
+    {
+      "format": "otel",
+      "returncode": 0,
+      "command": [
+        "<workdir>/clean-bench-core/bin/python",
+        "-m",
+        "stepdown",
+        "audit",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/otel.jsonl",
+        "--format",
+        "otel",
+        "--lenient",
+        "--case-insensitive",
+        "--target-error",
+        "0.02",
+        "--teacher-cost-per-call",
+        "0",
+        "--monthly-calls",
+        "100000",
+        "--out",
+        "<workdir>/stepdown/data/validation/r2-audit-candidate/otel-audit"
+      ],
+      "import_summary": {
+        "dropped": {
+          "missing_messages": 2
+        },
+        "format": "otel",
+        "group_count": 2,
+        "group_size_distribution": {
+          "1": 1,
+          "1798": 1
+        },
+        "rows_read": 1801,
+        "truncated_after_row": null,
+        "warnings": []
+      }
+    },
+    {
+      "format": "langsmith-explicit-output-field",
+      "returncode": 0,
+      "import_summary": {
+        "dropped": {
+          "failed_run": 1,
+          "missing_input_text": 1
+        },
+        "format": "langsmith",
+        "group_count": 2,
+        "group_size_distribution": {
+          "1": 1,
+          "1798": 1
+        },
+        "rows_read": 1801,
+        "truncated_after_row": null,
+        "warnings": []
+      }
+    }
+  ]
+}

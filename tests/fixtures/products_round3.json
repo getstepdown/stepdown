@@ -1,0 +1,178 @@
+{
+  "base": "6e1e689",
+  "before": [
+    {
+      "seed": 6,
+      "epsilon": 0.01,
+      "n": 1575,
+      "local": 120,
+      "tiers": {
+        "fallback": 1455,
+        "code": 120
+      },
+      "held_out": [
+        "Fridge Freezers",
+        "Fridges"
+      ]
+    },
+    {
+      "seed": 6,
+      "epsilon": 0.03,
+      "n": 1575,
+      "local": 177,
+      "tiers": {
+        "fallback": 1398,
+        "code": 120,
+        "model": 57
+      },
+      "held_out": [
+        "Fridge Freezers",
+        "Fridges"
+      ]
+    },
+    {
+      "seed": 7,
+      "epsilon": 0.01,
+      "n": 1523,
+      "local": 126,
+      "tiers": {
+        "fallback": 1397,
+        "code": 126
+      },
+      "held_out": [
+        "CPUs",
+        "Fridge Freezers"
+      ]
+    },
+    {
+      "seed": 7,
+      "epsilon": 0.03,
+      "n": 1523,
+      "local": 175,
+      "tiers": {
+        "fallback": 1348,
+        "code": 126,
+        "model": 49
+      },
+      "held_out": [
+        "CPUs",
+        "Fridge Freezers"
+      ]
+    },
+    {
+      "seed": 17,
+      "epsilon": 0.01,
+      "n": 1523,
+      "local": 92,
+      "tiers": {
+        "fallback": 1431,
+        "code": 92
+      },
+      "held_out": [
+        "CPUs",
+        "Fridge Freezers"
+      ]
+    },
+    {
+      "seed": 17,
+      "epsilon": 0.03,
+      "n": 1523,
+      "local": 187,
+      "tiers": {
+        "fallback": 1336,
+        "code": 92,
+        "model": 95
+      },
+      "held_out": [
+        "CPUs",
+        "Fridge Freezers"
+      ]
+    }
+  ],
+  "after": [
+    {
+      "seed": 6,
+      "epsilon": 0.01,
+      "n": 1575,
+      "local": 120,
+      "tiers": {
+        "fallback": 1455,
+        "code": 120
+      },
+      "held_out": [
+        "Fridge Freezers",
+        "Fridges"
+      ]
+    },
+    {
+      "seed": 6,
+      "epsilon": 0.03,
+      "n": 1575,
+      "local": 120,
+      "tiers": {
+        "fallback": 1455,
+        "code": 120
+      },
+      "held_out": [
+        "Fridge Freezers",
+        "Fridges"
+      ]
+    },
+    {
+      "seed": 7,
+      "epsilon": 0.01,
+      "n": 1523,
+      "local": 126,
+      "tiers": {
+        "fallback": 1397,
+        "code": 126
+      },
+      "held_out": [
+        "CPUs",
+        "Fridge Freezers"
+      ]
+    },
+    {
+      "seed": 7,
+      "epsilon": 0.03,
+      "n": 1523,
+      "local": 126,
+      "tiers": {
+        "fallback": 1397,
+        "code": 126
+      },
+      "held_out": [
+        "CPUs",
+        "Fridge Freezers"
+      ]
+    },
+    {
+      "seed": 17,
+      "epsilon": 0.01,
+      "n": 1523,
+      "local": 92,
+      "tiers": {
+        "fallback": 1431,
+        "code": 92
+      },
+      "held_out": [
+        "CPUs",
+        "Fridge Freezers"
+      ]
+    },
+    {
+      "seed": 17,
+      "epsilon": 0.03,
+      "n": 1523,
+      "local": 92,
+      "tiers": {
+        "fallback": 1431,
+        "code": 92
+      },
+      "held_out": [
+        "CPUs",
+        "Fridge Freezers"
+      ]
+    }
+  ]
+}

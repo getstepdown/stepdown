@@ -1,0 +1,353 @@
+{
+  "schema_version": 1,
+  "baseline_commit": "dc2acf0",
+  "split": "remove normalized test overlap, Random(0) training shuffle, request split by compile seed",
+  "dataset_sha256": {
+    "test.csv": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d",
+    "train.csv": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b"
+  },
+  "versions": {
+    "python": "3.11.17",
+    "numpy": "2.4.6",
+    "scikit-learn": "1.9.1",
+    "onnxruntime": "1.32.0"
+  },
+  "seeds": [
+    {
+      "seed": 0,
+      "epsilon": 0.01,
+      "certification": {
+        "thresholds": {
+          "confidence": 0.95,
+          "novelty_p": 0.46969363015208293,
+          "credit_confidence": 0.99,
+          "credit_novelty_p": 0.375
+        },
+        "coverage": 0.5746742398930839,
+        "tiers": {
+          "code": {
+            "accepted": 0,
+            "errors": 0,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.0,
+            "disagreement": null
+          },
+          "model": {
+            "accepted": 1720,
+            "errors": 10,
+            "total": 2993,
+            "upper_bound": 0.01,
+            "test_upper_bound": 0.009841796814775042,
+            "coverage": 0.5746742398930839,
+            "disagreement": 0.005813953488372093
+          },
+          "cheap": {
+            "accepted": 1720,
+            "errors": 10,
+            "total": 2993,
+            "upper_bound": 0.01,
+            "test_upper_bound": null,
+            "coverage": 0.5746742398930839,
+            "disagreement": 0.005813953488372093
+          },
+          "fallback": {
+            "accepted": 1273,
+            "errors": null,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.42532576010691614,
+            "disagreement": null
+          }
+        }
+      },
+      "test_tiers": {
+        "model": 1822,
+        "fallback": 1258
+      },
+      "test_errors": 18
+    },
+    {
+      "seed": 0,
+      "epsilon": 0.03,
+      "certification": {
+        "thresholds": {
+          "confidence": 0.9,
+          "novelty_p": 0.46969363015208293,
+          "credit_confidence": 0.99,
+          "credit_novelty_p": 0.375
+        },
+        "coverage": 0.5867023053792182,
+        "tiers": {
+          "code": {
+            "accepted": 0,
+            "errors": 0,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.0,
+            "disagreement": null
+          },
+          "model": {
+            "accepted": 1756,
+            "errors": 11,
+            "total": 2993,
+            "upper_bound": 0.03,
+            "test_upper_bound": 0.010347463413056783,
+            "coverage": 0.5867023053792182,
+            "disagreement": 0.006264236902050114
+          },
+          "cheap": {
+            "accepted": 1756,
+            "errors": 11,
+            "total": 2993,
+            "upper_bound": 0.03,
+            "test_upper_bound": null,
+            "coverage": 0.5867023053792182,
+            "disagreement": 0.006264236902050114
+          },
+          "fallback": {
+            "accepted": 1237,
+            "errors": null,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.4132976946207818,
+            "disagreement": null
+          }
+        }
+      },
+      "test_tiers": {
+        "model": 1861,
+        "fallback": 1219
+      },
+      "test_errors": 21
+    },
+    {
+      "seed": 1,
+      "epsilon": 0.01,
+      "certification": {
+        "thresholds": {
+          "confidence": 0.97,
+          "novelty_p": 0.41487713083905253,
+          "credit_confidence": 0.99,
+          "credit_novelty_p": 0.375
+        },
+        "coverage": 0.5289007684597394,
+        "tiers": {
+          "code": {
+            "accepted": 0,
+            "errors": 0,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.0,
+            "disagreement": null
+          },
+          "model": {
+            "accepted": 1583,
+            "errors": 7,
+            "total": 2993,
+            "upper_bound": 0.01,
+            "test_upper_bound": 0.008289696209992755,
+            "coverage": 0.5289007684597394,
+            "disagreement": 0.004421983575489577
+          },
+          "cheap": {
+            "accepted": 1583,
+            "errors": 7,
+            "total": 2993,
+            "upper_bound": 0.01,
+            "test_upper_bound": null,
+            "coverage": 0.5289007684597394,
+            "disagreement": 0.004421983575489577
+          },
+          "fallback": {
+            "accepted": 1410,
+            "errors": null,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.4710992315402606,
+            "disagreement": null
+          }
+        }
+      },
+      "test_tiers": {
+        "model": 1727,
+        "fallback": 1353
+      },
+      "test_errors": 14
+    },
+    {
+      "seed": 1,
+      "epsilon": 0.03,
+      "certification": {
+        "thresholds": {
+          "confidence": 0.9,
+          "novelty_p": 0.41487713083905253,
+          "credit_confidence": 0.99,
+          "credit_novelty_p": 0.375
+        },
+        "coverage": 0.5679919812896759,
+        "tiers": {
+          "code": {
+            "accepted": 0,
+            "errors": 0,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.0,
+            "disagreement": null
+          },
+          "model": {
+            "accepted": 1700,
+            "errors": 12,
+            "total": 2993,
+            "upper_bound": 0.03,
+            "test_upper_bound": 0.011411766665715284,
+            "coverage": 0.5679919812896759,
+            "disagreement": 0.007058823529411765
+          },
+          "cheap": {
+            "accepted": 1700,
+            "errors": 12,
+            "total": 2993,
+            "upper_bound": 0.03,
+            "test_upper_bound": null,
+            "coverage": 0.5679919812896759,
+            "disagreement": 0.007058823529411765
+          },
+          "fallback": {
+            "accepted": 1293,
+            "errors": null,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.43200801871032407,
+            "disagreement": null
+          }
+        }
+      },
+      "test_tiers": {
+        "model": 1858,
+        "fallback": 1222
+      },
+      "test_errors": 25
+    },
+    {
+      "seed": 2,
+      "epsilon": 0.01,
+      "certification": {
+        "thresholds": {
+          "confidence": 0.97,
+          "novelty_p": 0.375,
+          "credit_confidence": 0.99,
+          "credit_novelty_p": 0.375
+        },
+        "coverage": 0.5699966588706983,
+        "tiers": {
+          "code": {
+            "accepted": 0,
+            "errors": 0,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.0,
+            "disagreement": null
+          },
+          "model": {
+            "accepted": 1706,
+            "errors": 10,
+            "total": 2993,
+            "upper_bound": 0.01,
+            "test_upper_bound": 0.009922396727735197,
+            "coverage": 0.5699966588706983,
+            "disagreement": 0.005861664712778429
+          },
+          "cheap": {
+            "accepted": 1706,
+            "errors": 10,
+            "total": 2993,
+            "upper_bound": 0.01,
+            "test_upper_bound": null,
+            "coverage": 0.5699966588706983,
+            "disagreement": 0.005861664712778429
+          },
+          "fallback": {
+            "accepted": 1287,
+            "errors": null,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.4300033411293017,
+            "disagreement": null
+          }
+        }
+      },
+      "test_tiers": {
+        "model": 1802,
+        "fallback": 1278
+      },
+      "test_errors": 15
+    },
+    {
+      "seed": 2,
+      "epsilon": 0.03,
+      "certification": {
+        "thresholds": {
+          "confidence": 0.9,
+          "novelty_p": 0.375,
+          "credit_confidence": 0.99,
+          "credit_novelty_p": 0.375
+        },
+        "coverage": 0.606749081189442,
+        "tiers": {
+          "code": {
+            "accepted": 0,
+            "errors": 0,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.0,
+            "disagreement": null
+          },
+          "model": {
+            "accepted": 1816,
+            "errors": 17,
+            "total": 2993,
+            "upper_bound": 0.03,
+            "test_upper_bound": 0.014008548179490782,
+            "coverage": 0.606749081189442,
+            "disagreement": 0.009361233480176211
+          },
+          "cheap": {
+            "accepted": 1816,
+            "errors": 17,
+            "total": 2993,
+            "upper_bound": 0.03,
+            "test_upper_bound": null,
+            "coverage": 0.606749081189442,
+            "disagreement": 0.009361233480176211
+          },
+          "fallback": {
+            "accepted": 1177,
+            "errors": null,
+            "total": 2993,
+            "upper_bound": null,
+            "test_upper_bound": null,
+            "coverage": 0.39325091881055796,
+            "disagreement": null
+          }
+        }
+      },
+      "test_tiers": {
+        "model": 1910,
+        "fallback": 1170
+      },
+      "test_errors": 21
+    }
+  ]
+}

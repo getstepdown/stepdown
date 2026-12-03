@@ -1,0 +1,13 @@
+{"input": "refund ticket reference 0", "output": "refund", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "shipping ticket reference 1", "output": "shipping", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v2"}}
+{"input": "bug ticket reference 2", "output": null, "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"output": "refund", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "shipping ticket reference 4", "output": "{\"label\": \"shipping\"}", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "bug ticket reference 5", "output": "BUG", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "refund ticket reference 6", "output": "refund", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "shipping ticket reference 7", "output": "shipping", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "bug ticket reference 8", "output": "bug", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "refund ticket reference 9", "output": "refund", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "shipping ticket reference 10", "output": "shipping", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "bug ticket reference 11", "output": "{\"label\": \"bug\"}", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}
+{"input": "refund ticket reference 0", "output": "refund", "teacher": "synthetic-fixture", "meta": {"system": "ticket-v1"}}

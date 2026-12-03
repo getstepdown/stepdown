@@ -1,0 +1,277 @@
+{
+  "provenance": "Review refit, default order-seeded no-GBT profile only; refit hardware/thread metadata unavailable; not an original-run per-input breakdown",
+  "source_review_commit": "fe3b452712035470eafb651d43c58548a2c8a58f",
+  "api_cost_usd": 0,
+  "per_seed": [
+    {
+      "seed": 0,
+      "epsilon": 0.01,
+      "tracer_refit": {
+        "in_scope": {
+          "errors": 55,
+          "accepted": 3923,
+          "total": 4500,
+          "coverage": 0.8717777777777778,
+          "accepted_error": 0.014019882742798879
+        },
+        "out_of_scope": {
+          "errors": 127,
+          "accepted": 249,
+          "total": 1000,
+          "coverage": 0.249,
+          "accepted_error": 0.5100401606425703
+        }
+      },
+      "stepdown_original": {
+        "in_scope": {
+          "total": 4500,
+          "accepted": 2208,
+          "errors": 11,
+          "coverage": 0.49066666666666664,
+          "accepted_error": 0.004981884057971014
+        },
+        "out_of_scope": {
+          "total": 1000,
+          "accepted": 3,
+          "errors": 3,
+          "coverage": 0.003,
+          "accepted_error": 1.0
+        }
+      },
+      "refit_totals_match_original": true,
+      "original_tracer_accepted": 4172,
+      "refit_tracer_accepted": 4172,
+      "original_study_hardware": {
+        "machine": "redacted-host",
+        "cpu": "Apple M5 Pro",
+        "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+        "onnxruntime_provider": "CPUExecutionProvider"
+      }
+    },
+    {
+      "seed": 0,
+      "epsilon": 0.03,
+      "tracer_refit": {
+        "in_scope": {
+          "errors": 183,
+          "accepted": 4370,
+          "total": 4500,
+          "coverage": 0.9711111111111111,
+          "accepted_error": 0.04187643020594966
+        },
+        "out_of_scope": {
+          "errors": 322,
+          "accepted": 508,
+          "total": 1000,
+          "coverage": 0.508,
+          "accepted_error": 0.6338582677165354
+        }
+      },
+      "stepdown_original": {
+        "in_scope": {
+          "total": 4500,
+          "accepted": 2208,
+          "errors": 11,
+          "coverage": 0.49066666666666664,
+          "accepted_error": 0.004981884057971014
+        },
+        "out_of_scope": {
+          "total": 1000,
+          "accepted": 3,
+          "errors": 3,
+          "coverage": 0.003,
+          "accepted_error": 1.0
+        }
+      },
+      "refit_totals_match_original": true,
+      "original_tracer_accepted": 4878,
+      "refit_tracer_accepted": 4878,
+      "original_study_hardware": {
+        "machine": "redacted-host",
+        "cpu": "Apple M5 Pro",
+        "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+        "onnxruntime_provider": "CPUExecutionProvider"
+      }
+    },
+    {
+      "seed": 1,
+      "epsilon": 0.01,
+      "tracer_refit": {
+        "in_scope": {
+          "errors": 51,
+          "accepted": 3920,
+          "total": 4500,
+          "coverage": 0.8711111111111111,
+          "accepted_error": 0.013010204081632653
+        },
+        "out_of_scope": {
+          "errors": 83,
+          "accepted": 172,
+          "total": 1000,
+          "coverage": 0.172,
+          "accepted_error": 0.48255813953488375
+        }
+      },
+      "stepdown_original": {
+        "in_scope": {
+          "total": 4500,
+          "accepted": 2177,
+          "errors": 13,
+          "coverage": 0.48377777777777775,
+          "accepted_error": 0.0059715204409738175
+        },
+        "out_of_scope": {
+          "total": 1000,
+          "accepted": 3,
+          "errors": 3,
+          "coverage": 0.003,
+          "accepted_error": 1.0
+        }
+      },
+      "refit_totals_match_original": true,
+      "original_tracer_accepted": 4092,
+      "refit_tracer_accepted": 4092,
+      "original_study_hardware": {
+        "machine": "redacted-host",
+        "cpu": "Apple M5 Pro",
+        "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+        "onnxruntime_provider": "CPUExecutionProvider"
+      }
+    },
+    {
+      "seed": 1,
+      "epsilon": 0.03,
+      "tracer_refit": {
+        "in_scope": {
+          "errors": 172,
+          "accepted": 4364,
+          "total": 4500,
+          "coverage": 0.9697777777777777,
+          "accepted_error": 0.03941338221814849
+        },
+        "out_of_scope": {
+          "errors": 286,
+          "accepted": 468,
+          "total": 1000,
+          "coverage": 0.468,
+          "accepted_error": 0.6111111111111112
+        }
+      },
+      "stepdown_original": {
+        "in_scope": {
+          "total": 4500,
+          "accepted": 2177,
+          "errors": 13,
+          "coverage": 0.48377777777777775,
+          "accepted_error": 0.0059715204409738175
+        },
+        "out_of_scope": {
+          "total": 1000,
+          "accepted": 3,
+          "errors": 3,
+          "coverage": 0.003,
+          "accepted_error": 1.0
+        }
+      },
+      "refit_totals_match_original": true,
+      "original_tracer_accepted": 4832,
+      "refit_tracer_accepted": 4832,
+      "original_study_hardware": {
+        "machine": "redacted-host",
+        "cpu": "Apple M5 Pro",
+        "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+        "onnxruntime_provider": "CPUExecutionProvider"
+      }
+    },
+    {
+      "seed": 2,
+      "epsilon": 0.01,
+      "tracer_refit": {
+        "in_scope": {
+          "errors": 25,
+          "accepted": 3504,
+          "total": 4500,
+          "coverage": 0.7786666666666666,
+          "accepted_error": 0.007134703196347032
+        },
+        "out_of_scope": {
+          "errors": 47,
+          "accepted": 122,
+          "total": 1000,
+          "coverage": 0.122,
+          "accepted_error": 0.38524590163934425
+        }
+      },
+      "stepdown_original": {
+        "in_scope": {
+          "total": 4500,
+          "accepted": 2247,
+          "errors": 13,
+          "coverage": 0.49933333333333335,
+          "accepted_error": 0.005785491766800178
+        },
+        "out_of_scope": {
+          "total": 1000,
+          "accepted": 3,
+          "errors": 3,
+          "coverage": 0.003,
+          "accepted_error": 1.0
+        }
+      },
+      "refit_totals_match_original": false,
+      "original_tracer_accepted": 3627,
+      "refit_tracer_accepted": 3626,
+      "original_study_hardware": {
+        "machine": "redacted-host",
+        "cpu": "Apple M5 Pro",
+        "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+        "onnxruntime_provider": "CPUExecutionProvider"
+      }
+    },
+    {
+      "seed": 2,
+      "epsilon": 0.03,
+      "tracer_refit": {
+        "in_scope": {
+          "errors": 129,
+          "accepted": 4239,
+          "total": 4500,
+          "coverage": 0.942,
+          "accepted_error": 0.03043170559094126
+        },
+        "out_of_scope": {
+          "errors": 267,
+          "accepted": 417,
+          "total": 1000,
+          "coverage": 0.417,
+          "accepted_error": 0.6402877697841727
+        }
+      },
+      "stepdown_original": {
+        "in_scope": {
+          "total": 4500,
+          "accepted": 2247,
+          "errors": 13,
+          "coverage": 0.49933333333333335,
+          "accepted_error": 0.005785491766800178
+        },
+        "out_of_scope": {
+          "total": 1000,
+          "accepted": 3,
+          "errors": 3,
+          "coverage": 0.003,
+          "accepted_error": 1.0
+        }
+      },
+      "refit_totals_match_original": true,
+      "original_tracer_accepted": 4656,
+      "refit_tracer_accepted": 4656,
+      "original_study_hardware": {
+        "machine": "redacted-host",
+        "cpu": "Apple M5 Pro",
+        "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+        "onnxruntime_provider": "CPUExecutionProvider"
+      }
+    }
+  ]
+}

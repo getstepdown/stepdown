@@ -1,0 +1,105 @@
+{
+  "dataset": "banking77",
+  "evaluation_population": "Official held-out split",
+  "hardware": {
+    "hostname": "redacted-host",
+    "system": "Darwin",
+    "platform": "macOS-26.7-arm64-i386-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro",
+    "logical_cpus": 15,
+    "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+    "machine_id": "redacted-id",
+    "python": "3.12.16",
+    "threads": {
+      "OMP_NUM_THREADS": "15",
+      "OPENBLAS_NUM_THREADS": "15",
+      "MKL_NUM_THREADS": "15",
+      "STEPDOWN_ONNX_THREADS": "15",
+      "LOKY_MAX_CPU_COUNT": "15"
+    },
+    "onnxruntime_version": "1.32.0",
+    "available_onnx_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "thread_transition": null,
+  "thread_counts": [
+    15
+  ],
+  "onnxruntime_providers": [
+    "CPUExecutionProvider"
+  ],
+  "seed_variation": "paired-input-permutation",
+  "teacher": "dataset-labels-dev-only",
+  "teacher_kind": "dataset-labels",
+  "implementation": "tracer-0.3.3",
+  "core_commit": "dc2acf02346d62e803d7d75ff403db31ae83cdf1",
+  "headline_eligible": false,
+  "api_cost_usd": 0,
+  "identity": {
+    "args": {
+      "dataset": "banking77",
+      "embedding_model": "<workdir>/stepdown/data/embeddings/bge-small-5c38ec7c405e",
+      "sizes": "all",
+      "targets": "0.99,0.97",
+      "seeds": "0,1,2",
+      "out": "<workdir>/stepdown/results/dev/r2-main-dc2acf0/b/banking77-tracer-no-gbt-order-seeded-default",
+      "stable_log_order": "True",
+      "encoding_cache": "<workdir>/stepdown/data/r2/main-refresh-dc2acf0-20261124/encoding-cache",
+      "resume": "True",
+      "skip_gbt": "True",
+      "single_target_frontier": "True",
+      "tuning_pass": "False",
+      "input_order_seeded": "True"
+    },
+    "hardware": {
+      "hostname": "redacted-host",
+      "system": "Darwin",
+      "platform": "macOS-26.7-arm64-i386-64bit",
+      "architecture": "arm64",
+      "cpu": "Apple M5 Pro",
+      "logical_cpus": 15,
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "machine_id": "redacted-id",
+      "python": "3.12.16",
+      "threads": {
+        "OMP_NUM_THREADS": "15",
+        "OPENBLAS_NUM_THREADS": "15",
+        "MKL_NUM_THREADS": "15",
+        "STEPDOWN_ONNX_THREADS": "15",
+        "LOKY_MAX_CPU_COUNT": "15"
+      },
+      "onnxruntime_version": "1.32.0",
+      "available_onnx_providers": [
+        "CoreMLExecutionProvider",
+        "AzureExecutionProvider",
+        "CPUExecutionProvider"
+      ]
+    },
+    "onnxruntime_providers": [
+      "CPUExecutionProvider"
+    ],
+    "encoder_hash": {
+      "model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+      "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+    },
+    "corpus_hash": "93d320c96cd5363025f7ab24b52e73afbc6b8c99d7f27c73a2d5f573b4ea2011",
+    "version": "0.3.3",
+    "runner_sha256": "bf5ba53e70947ab6d38e5db986dafb69d0d6e7cc64e389eea1af78a56fbd3824"
+  },
+  "tuning": [],
+  "shared_embedding_setup_seconds": 0.19951687497086823,
+  "dependencies": {
+    "tracer-llm": "0.3.3",
+    "numpy": "2.0.2",
+    "scikit-learn": "1.9.1",
+    "onnxruntime": "1.32.0"
+  },
+  "fairness": "Common BGE-small features. No test tuning. TRACER internal split/default model zoo preserved. Routing includes single-input encoding; compile includes fit but shared precomputation is separate. Artifact excludes shared encoder; its bytes are reported separately.",
+  "report_correction": "Stage-bc review fe3b452; offline reaggregation only, original scientific measurements unchanged",
+  "scenario_exclusions": [],
+  "unscored_rows": 0
+}

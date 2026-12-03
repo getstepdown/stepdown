@@ -1,0 +1,40 @@
+{
+  "dataset": "smoke",
+  "teacher": "dataset-labels-dev-only",
+  "run_id": "merged-core-smoke",
+  "implementation": "core",
+  "headline_eligible": false,
+  "args": {
+    "dataset": "smoke",
+    "teacher": "label",
+    "teacher_model": "claude-opus-5-5",
+    "sizes": "300",
+    "epsilons": "0.03",
+    "delta": 0.05,
+    "seeds": "0,1,2",
+    "shadow_rate": 0.02,
+    "cost_teacher": 0.002,
+    "out": "data/validation/merged-core-smoke",
+    "run_id": "merged-core-smoke",
+    "yes": false,
+    "plan_only": false,
+    "smoke": true
+  },
+  "self_consistency": {
+    "disagreement": 0.0,
+    "sample_count": 0,
+    "note": "deterministic label teacher; dev only"
+  },
+  "shadow_cost": "expected deployment model; runtime shadow disabled for fixed offline evaluation",
+  "latency": "offline frozen-teacher lookup; not API latency",
+  "guarantee_scope": "independent normalized-input groups, equally weighted; not arbitrary request frequencies",
+  "python_version": "3.11.17",
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "semantic_cache": "TF-IDF cosine proxy, fixed 0.9 threshold; no embedding claim",
+  "corpus_sha256": "54224db56616331bf6b6a47bdc60c605beee71572493775a033f25c1394d4c84"
+}

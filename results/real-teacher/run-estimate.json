@@ -1,0 +1,45 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "batch_size": 100,
+  "cached_labels": {
+    "banking77": 910,
+    "clinc150": 100
+  },
+  "full_data_plan_requests_at_restart": 328,
+  "active_runtime_estimate_hours": [
+    6,
+    7
+  ],
+  "local_pacing_rpm": 1,
+  "project_daily_limit": null,
+  "quota_status": "Not exposed by API key; no daily 429 observed; AI Studio unavailable",
+  "daily_limit_needed_for_three_quota_days": 110,
+  "automatic_scope_reduction": true,
+  "scope_reduction_source": "Only actual quotaId/quotaValue responses trigger reduction",
+  "hardware": {
+    "system": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro",
+    "logical_cpus": 15,
+    "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+    "python": "3.11.17",
+    "threads": {
+      "OMP_NUM_THREADS": "15",
+      "OPENBLAS_NUM_THREADS": "15",
+      "MKL_NUM_THREADS": "15",
+      "STEPDOWN_ONNX_THREADS": "15",
+      "LOKY_MAX_CPU_COUNT": "15"
+    },
+    "onnxruntime_version": "1.32.0",
+    "available_onnx_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "onnxruntime_provider": "CPUExecutionProvider",
+  "api_cost_usd": 0,
+  "updated_at": 1796254420.295777,
+  "pending_at_verification": 327
+}

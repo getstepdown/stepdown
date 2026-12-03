@@ -1,0 +1,954 @@
+[
+ {
+  "dataset": "banking77",
+  "teacher": "truth",
+  "seed": 0,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.5915584415584415,
+  "disagree": 0.009879253567508232,
+  "acc_truth_err": 0.009879253567508232,
+  "gemini_err_on_accepted": 0.15203073545554335,
+  "tiers": {
+   "model": 1822,
+   "fallback": 1258
+  },
+  "thresholds": {
+   "confidence": 0.95,
+   "novelty_p": 0.46969363015208293,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 29.8
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "truth",
+  "seed": 0,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.6042207792207792,
+  "disagree": 0.011284255776464266,
+  "acc_truth_err": 0.011284255776464266,
+  "gemini_err_on_accepted": 0.15421816227834498,
+  "tiers": {
+   "model": 1861,
+   "fallback": 1219
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.46969363015208293,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 12.0
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "truth",
+  "seed": 1,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.5607142857142857,
+  "disagree": 0.008106543138390272,
+  "acc_truth_err": 0.008106543138390272,
+  "gemini_err_on_accepted": 0.13317892298784018,
+  "tiers": {
+   "model": 1727,
+   "fallback": 1353
+  },
+  "thresholds": {
+   "confidence": 0.97,
+   "novelty_p": 0.41487713083905253,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 11.7
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "truth",
+  "seed": 1,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.6032467532467533,
+  "disagree": 0.013455328310010764,
+  "acc_truth_err": 0.013455328310010764,
+  "gemini_err_on_accepted": 0.1496232508073197,
+  "tiers": {
+   "model": 1858,
+   "fallback": 1222
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.41487713083905253,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 12.4
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "truth",
+  "seed": 2,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.5850649350649351,
+  "disagree": 0.008324084350721421,
+  "acc_truth_err": 0.008324084350721421,
+  "gemini_err_on_accepted": 0.1537180910099889,
+  "tiers": {
+   "model": 1802,
+   "fallback": 1278
+  },
+  "thresholds": {
+   "confidence": 0.97,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 11.9
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "truth",
+  "seed": 2,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.6201298701298701,
+  "disagree": 0.01099476439790576,
+  "acc_truth_err": 0.01099476439790576,
+  "gemini_err_on_accepted": 0.16335078534031414,
+  "tiers": {
+   "model": 1910,
+   "fallback": 1170
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 12.2
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "gemini",
+  "seed": 0,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.22142857142857142,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 7.7
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "gemini",
+  "seed": 0,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.22142857142857142,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 7.6
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "gemini",
+  "seed": 1,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.22142857142857142,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 7.9
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "gemini",
+  "seed": 1,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.22142857142857142,
+  "coverage": 0.33506493506493507,
+  "disagree": 0.007751937984496124,
+  "acc_truth_err": 0.03391472868217054,
+  "gemini_err_on_accepted": 0.035852713178294575,
+  "tiers": {
+   "model": 1032,
+   "fallback": 2048
+  },
+  "thresholds": {
+   "confidence": 0.997,
+   "novelty_p": 0.4380570409982175
+  },
+  "secs": 12.0
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "gemini",
+  "seed": 2,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.22142857142857142,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 7.7
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "gemini",
+  "seed": 2,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.22142857142857142,
+  "coverage": 0.22435064935064936,
+  "disagree": 0.00723589001447178,
+  "acc_truth_err": 0.024602026049204053,
+  "gemini_err_on_accepted": 0.027496382054992764,
+  "tiers": {
+   "model": 691,
+   "fallback": 2389
+  },
+  "thresholds": {
+   "confidence": 0.999,
+   "novelty_p": 0.5427113379187931
+  },
+  "secs": 12.4
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "modal_remap",
+  "seed": 0,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.05194805194805195,
+  "coverage": 0.602922077922078,
+  "disagree": 0.010231556273559504,
+  "acc_truth_err": 0.06731287022078622,
+  "gemini_err_on_accepted": 0.1583198707592892,
+  "tiers": {
+   "model": 1857,
+   "fallback": 1223
+  },
+  "thresholds": {
+   "confidence": 0.95,
+   "novelty_p": 0.4399906235349274,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 11.3
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "modal_remap",
+  "seed": 0,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.05194805194805195,
+  "coverage": 0.6126623376623377,
+  "disagree": 0.010598834128245893,
+  "acc_truth_err": 0.06677265500794913,
+  "gemini_err_on_accepted": 0.160042395336513,
+  "tiers": {
+   "model": 1887,
+   "fallback": 1193
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.4399906235349274,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 10.8
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "modal_remap",
+  "seed": 1,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.05194805194805195,
+  "coverage": 0.6055194805194806,
+  "disagree": 0.0096514745308311,
+  "acc_truth_err": 0.0648793565683646,
+  "gemini_err_on_accepted": 0.15388739946380697,
+  "tiers": {
+   "model": 1865,
+   "fallback": 1215
+  },
+  "thresholds": {
+   "confidence": 0.95,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 10.5
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "modal_remap",
+  "seed": 1,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.05194805194805195,
+  "coverage": 0.6201298701298701,
+  "disagree": 0.012565445026178011,
+  "acc_truth_err": 0.06701570680628273,
+  "gemini_err_on_accepted": 0.15968586387434555,
+  "tiers": {
+   "model": 1910,
+   "fallback": 1170
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 10.6
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "modal_remap",
+  "seed": 2,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.05194805194805195,
+  "coverage": 0.5337662337662338,
+  "disagree": 0.005474452554744526,
+  "acc_truth_err": 0.06265206812652069,
+  "gemini_err_on_accepted": 0.1307785888077859,
+  "tiers": {
+   "model": 1644,
+   "fallback": 1436
+  },
+  "thresholds": {
+   "confidence": 0.985,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 10.4
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "modal_remap",
+  "seed": 2,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.05194805194805195,
+  "coverage": 0.6133116883116884,
+  "disagree": 0.010058231868713605,
+  "acc_truth_err": 0.065643197458973,
+  "gemini_err_on_accepted": 0.15616728427739546,
+  "tiers": {
+   "model": 1889,
+   "fallback": 1191
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 10.5
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "confusion_sampled",
+  "seed": 0,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.23214285714285715,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 8.6
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "confusion_sampled",
+  "seed": 0,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.23214285714285715,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 7.9
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "confusion_sampled",
+  "seed": 1,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.23214285714285715,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 8.6
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "confusion_sampled",
+  "seed": 1,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.23214285714285715,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 7.4
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "confusion_sampled",
+  "seed": 2,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.23214285714285715,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 7.5
+ },
+ {
+  "dataset": "banking77",
+  "teacher": "confusion_sampled",
+  "seed": 2,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.23214285714285715,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 3080
+  },
+  "thresholds": null,
+  "secs": 7.9
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "truth",
+  "seed": 0,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.402,
+  "disagree": 0.006331976481230212,
+  "acc_truth_err": 0.006331976481230212,
+  "gemini_err_on_accepted": 0.08367254635911352,
+  "tiers": {
+   "fallback": 3289,
+   "model": 2211
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.4102107450281983,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 30.5
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "truth",
+  "seed": 0,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.402,
+  "disagree": 0.006331976481230212,
+  "acc_truth_err": 0.006331976481230212,
+  "gemini_err_on_accepted": 0.08367254635911352,
+  "tiers": {
+   "fallback": 3289,
+   "model": 2211
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.4102107450281983,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 18.2
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "truth",
+  "seed": 1,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.39636363636363636,
+  "disagree": 0.007339449541284404,
+  "acc_truth_err": 0.007339449541284404,
+  "gemini_err_on_accepted": 0.0834862385321101,
+  "tiers": {
+   "fallback": 3320,
+   "model": 2180
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.4026089534538987,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 18.6
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "truth",
+  "seed": 1,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.39636363636363636,
+  "disagree": 0.007339449541284404,
+  "acc_truth_err": 0.007339449541284404,
+  "gemini_err_on_accepted": 0.0834862385321101,
+  "tiers": {
+   "fallback": 3320,
+   "model": 2180
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.4026089534538987,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 18.7
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "truth",
+  "seed": 2,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.4090909090909091,
+  "disagree": 0.0071111111111111115,
+  "acc_truth_err": 0.0071111111111111115,
+  "gemini_err_on_accepted": 0.08266666666666667,
+  "tiers": {
+   "fallback": 3250,
+   "model": 2250
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 18.0
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "truth",
+  "seed": 2,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.0,
+  "coverage": 0.4090909090909091,
+  "disagree": 0.0071111111111111115,
+  "acc_truth_err": 0.0071111111111111115,
+  "gemini_err_on_accepted": 0.08266666666666667,
+  "tiers": {
+   "fallback": 3250,
+   "model": 2250
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 17.5
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "gemini",
+  "seed": 0,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.13254545454545455,
+  "coverage": 0.17254545454545456,
+  "disagree": 0.004214963119072708,
+  "acc_truth_err": 0.008429926238145416,
+  "gemini_err_on_accepted": 0.012644889357218124,
+  "tiers": {
+   "fallback": 4551,
+   "model": 949
+  },
+  "thresholds": {
+   "confidence": 0.9995,
+   "novelty_p": 0.5404318689501117
+  },
+  "secs": 19.8
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "gemini",
+  "seed": 0,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.13254545454545455,
+  "coverage": 0.25181818181818183,
+  "disagree": 0.011552346570397111,
+  "acc_truth_err": 0.01227436823104693,
+  "gemini_err_on_accepted": 0.023104693140794223,
+  "tiers": {
+   "fallback": 4115,
+   "model": 1385
+  },
+  "thresholds": {
+   "confidence": 0.99,
+   "novelty_p": 0.5404318689501117
+  },
+  "secs": 19.3
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "gemini",
+  "seed": 1,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.13254545454545455,
+  "coverage": 0.19527272727272726,
+  "disagree": 0.0074487895716946,
+  "acc_truth_err": 0.012104283054003724,
+  "gemini_err_on_accepted": 0.01675977653631285,
+  "tiers": {
+   "fallback": 4426,
+   "model": 1074
+  },
+  "thresholds": {
+   "confidence": 0.999,
+   "novelty_p": 0.5266747499242196
+  },
+  "secs": 18.6
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "gemini",
+  "seed": 1,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.13254545454545455,
+  "coverage": 0.252,
+  "disagree": 0.012265512265512266,
+  "acc_truth_err": 0.012265512265512266,
+  "gemini_err_on_accepted": 0.022366522366522368,
+  "tiers": {
+   "fallback": 4114,
+   "model": 1386
+  },
+  "thresholds": {
+   "confidence": 0.99,
+   "novelty_p": 0.5266747499242196
+  },
+  "secs": 19.2
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "gemini",
+  "seed": 2,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.13254545454545455,
+  "coverage": 0.1938181818181818,
+  "disagree": 0.008442776735459663,
+  "acc_truth_err": 0.01125703564727955,
+  "gemini_err_on_accepted": 0.019699812382739212,
+  "tiers": {
+   "fallback": 4434,
+   "model": 1066
+  },
+  "thresholds": {
+   "confidence": 0.9995,
+   "novelty_p": 0.40447783178671387
+  },
+  "secs": 18.7
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "gemini",
+  "seed": 2,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.13254545454545455,
+  "coverage": 0.318,
+  "disagree": 0.020011435105774727,
+  "acc_truth_err": 0.013150371640937679,
+  "gemini_err_on_accepted": 0.030874785591766724,
+  "tiers": {
+   "fallback": 3751,
+   "model": 1749
+  },
+  "thresholds": {
+   "confidence": 0.99,
+   "novelty_p": 0.40447783178671387
+  },
+  "secs": 18.8
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "modal_remap",
+  "seed": 0,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.01090909090909091,
+  "coverage": 0.41,
+  "disagree": 0.00753880266075388,
+  "acc_truth_err": 0.021286031042128603,
+  "gemini_err_on_accepted": 0.08470066518847007,
+  "tiers": {
+   "fallback": 3245,
+   "model": 2255
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.3824613117170229,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 17.6
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "modal_remap",
+  "seed": 0,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.01090909090909091,
+  "coverage": 0.41,
+  "disagree": 0.00753880266075388,
+  "acc_truth_err": 0.021286031042128603,
+  "gemini_err_on_accepted": 0.08470066518847007,
+  "tiers": {
+   "fallback": 3245,
+   "model": 2255
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.3824613117170229,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 17.2
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "modal_remap",
+  "seed": 1,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.01090909090909091,
+  "coverage": 0.40454545454545454,
+  "disagree": 0.007640449438202248,
+  "acc_truth_err": 0.021573033707865168,
+  "gemini_err_on_accepted": 0.08898876404494382,
+  "tiers": {
+   "fallback": 3275,
+   "model": 2225
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 18.3
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "modal_remap",
+  "seed": 1,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.01090909090909091,
+  "coverage": 0.40454545454545454,
+  "disagree": 0.007640449438202248,
+  "acc_truth_err": 0.021573033707865168,
+  "gemini_err_on_accepted": 0.08898876404494382,
+  "tiers": {
+   "fallback": 3275,
+   "model": 2225
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.375,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 17.3
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "modal_remap",
+  "seed": 2,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.01090909090909091,
+  "coverage": 0.386,
+  "disagree": 0.004710315591144607,
+  "acc_truth_err": 0.018370230805463968,
+  "gemini_err_on_accepted": 0.07819123881300047,
+  "tiers": {
+   "fallback": 3377,
+   "model": 2123
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.5956630771500222,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 19.2
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "modal_remap",
+  "seed": 2,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.01090909090909091,
+  "coverage": 0.386,
+  "disagree": 0.004710315591144607,
+  "acc_truth_err": 0.018370230805463968,
+  "gemini_err_on_accepted": 0.07819123881300047,
+  "tiers": {
+   "fallback": 3377,
+   "model": 2123
+  },
+  "thresholds": {
+   "confidence": 0.9,
+   "novelty_p": 0.5956630771500222,
+   "credit_confidence": 0.99,
+   "credit_novelty_p": 0.375
+  },
+  "secs": 19.9
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "confusion_sampled",
+  "seed": 0,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.11781818181818182,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 5500
+  },
+  "thresholds": null,
+  "secs": 16.5
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "confusion_sampled",
+  "seed": 0,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.11781818181818182,
+  "coverage": 0.059272727272727276,
+  "disagree": 0.009202453987730062,
+  "acc_truth_err": 0.0,
+  "gemini_err_on_accepted": 0.0,
+  "tiers": {
+   "fallback": 5174,
+   "model": 326
+  },
+  "thresholds": {
+   "confidence": 0.9999,
+   "novelty_p": 0.6426421907914536
+  },
+  "secs": 20.0
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "confusion_sampled",
+  "seed": 1,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.11781818181818182,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 5500
+  },
+  "thresholds": null,
+  "secs": 15.1
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "confusion_sampled",
+  "seed": 1,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.11781818181818182,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 5500
+  },
+  "thresholds": null,
+  "secs": 15.0
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "confusion_sampled",
+  "seed": 2,
+  "eps": 0.01,
+  "teacher_err_vs_truth": 0.11781818181818182,
+  "coverage": 0.0,
+  "disagree": null,
+  "acc_truth_err": null,
+  "gemini_err_on_accepted": null,
+  "tiers": {
+   "fallback": 5500
+  },
+  "thresholds": null,
+  "secs": 14.8
+ },
+ {
+  "dataset": "clinc150",
+  "teacher": "confusion_sampled",
+  "seed": 2,
+  "eps": 0.03,
+  "teacher_err_vs_truth": 0.11781818181818182,
+  "coverage": 0.056545454545454545,
+  "disagree": 0.00964630225080386,
+  "acc_truth_err": 0.003215434083601286,
+  "gemini_err_on_accepted": 0.003215434083601286,
+  "tiers": {
+   "fallback": 5189,
+   "model": 311
+  },
+  "thresholds": {
+   "confidence": 0.9999,
+   "novelty_p": 0.5798842901646641
+  },
+  "secs": 20.1
+ }
+]

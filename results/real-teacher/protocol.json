@@ -1,0 +1,77 @@
+{
+  "model": "gemini-3.5-flash-lite",
+  "batch_size": 100,
+  "training_scope": "full",
+  "test_scope": "full",
+  "source_sha256": "1b88006b311bafd94926d5602876c7abfb3b64788cd0470366dea2d1019d7d0b",
+  "hardware": {
+    "system": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro",
+    "logical_cpus": 15,
+    "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+    "python": "3.11.17",
+    "threads": {
+      "OMP_NUM_THREADS": "15",
+      "OPENBLAS_NUM_THREADS": "15",
+      "MKL_NUM_THREADS": "15",
+      "STEPDOWN_ONNX_THREADS": "15",
+      "LOKY_MAX_CPU_COUNT": "15"
+    },
+    "onnxruntime_version": "1.32.0",
+    "available_onnx_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "onnxruntime_provider": "CPUExecutionProvider",
+  "versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "onnxruntime": "1.32.0",
+    "tokenizers": "0.23.3"
+  },
+  "encoder_sha256": {
+    "model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "datasets": {
+    "banking77": {
+      "train": 9978,
+      "test": 3080,
+      "train_sha256": "b8874a9296110ce4c632dbf9a6fd44fbf65b4ac87f9f2070205d2df872af679b",
+      "test_sha256": "c39b775c30763209b4df7021d5d7ada359ca4eec679f4276b2b9f52f96041001"
+    },
+    "clinc150": {
+      "train": 15080,
+      "test": 5500,
+      "train_sha256": "82dc2fa0e16eb34927ebc91634c19424073fcac105da771601b007336ec51c40",
+      "test_sha256": "0097ebedbbd79a3866829678fbffe8f69253b5846157ac4a98671cef33847024"
+    }
+  },
+  "api_cost_usd": 0,
+  "teacher_billing_mode": "user-confirmed-free-tier-billing-disabled",
+  "cache_migration": {
+    "batch_size": 100,
+    "training_scope": "full",
+    "datasets": {
+      "banking77": {
+        "original_cached": 660,
+        "imported_probe_labels": 150,
+        "now_cached": 810,
+        "preserved_cache_sha256": "eb28bab2274713e76b6535c978a9cd7959cb599fe5739ec1197bd76d37954209",
+        "remaining_requests": 123
+      },
+      "clinc150": {
+        "original_cached": 0,
+        "imported_probe_labels": 100,
+        "now_cached": 100,
+        "preserved_cache_sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+        "remaining_requests": 205
+      }
+    }
+  }
+}

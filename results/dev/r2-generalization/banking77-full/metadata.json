@@ -1,0 +1,75 @@
+{
+  "embedding_sha256": {
+    "model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
+    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66"
+  },
+  "benchmark_source_sha256": "7f3c5d3e3b846c4868ca20ca0273fdee6cfb1f41cd7469ed802aeae2c6ba7ba8",
+  "stress_failures": [],
+  "dataset": "banking77",
+  "teacher": "dataset-labels-dev-only",
+  "run_id": "r2-banking77-full",
+  "implementation": "core",
+  "headline_eligible": false,
+  "teacher_provenance": {
+    "kind": "dataset-labels",
+    "api_cost_usd": 0.0
+  },
+  "teacher_kind": "dataset-labels",
+  "pilot": false,
+  "source_split_counts": {
+    "train": 9978,
+    "test": 3080
+  },
+  "evaluated_split_counts": {
+    "train": 9978,
+    "test": 3080
+  },
+  "api_cost_usd": 0.0,
+  "stepdown_version": "0.1.0",
+  "core_source_sha256": "e0da8b8299e331874dd536fca2e6c403858d3653a62e5b71f88bf55033bac3fe",
+  "cost_scope": "API dollars only; local hardware/electricity/time excluded. No inferred paid-model savings.",
+  "args": {
+    "dataset": "banking77",
+    "teacher": "label",
+    "teacher_model": null,
+    "local_model_dir": null,
+    "embedding_model": "/private/tmp/stepdown-bge",
+    "train_limit": null,
+    "test_limit": null,
+    "max_local_labels": 1000,
+    "max_input_tokens": 4096,
+    "sizes": "all",
+    "epsilons": "0.01,0.03",
+    "delta": 0.05,
+    "seeds": "0,1,2,3,4",
+    "shadow_rate": 0.02,
+    "cost_teacher": 0.002,
+    "out": "results/dev/r2-generalization/banking77-full",
+    "run_id": "r2-banking77-full",
+    "yes": false,
+    "plan_only": false,
+    "smoke": false,
+    "resume": false,
+    "scenarios": "all"
+  },
+  "self_consistency": {
+    "disagreement": 0.0,
+    "sample_count": 0,
+    "note": "deterministic label teacher; dev only"
+  },
+  "shadow_cost": "expected deployment model; runtime shadow disabled for fixed offline evaluation",
+  "latency": "offline frozen-teacher lookup; not API latency",
+  "certification_units": [
+    "request"
+  ],
+  "guarantee_scope": "independent same-distribution requests; correlated retries or sessions are not covered",
+  "python_version": "3.11.17",
+  "dependency_versions": {
+    "numpy": "2.4.6",
+    "scipy": "1.17.1",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2"
+  },
+  "semantic_cache": "TF-IDF cosine proxy, fixed 0.9 threshold; no embedding claim",
+  "corpus_sha256": "93d320c96cd5363025f7ab24b52e73afbc6b8c99d7f27c73a2d5f573b4ea2011"
+}

@@ -1,0 +1,1739 @@
+{
+  "panels": [
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "profile": "tracer-no-gbt-order-seeded",
+      "epsilon": 0.01,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "profile": "tracer-no-gbt-order-seeded",
+      "epsilon": 0.03,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "epsilon": 0.01,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "epsilon": 0.03,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "profile": "tracer-no-gbt-order-seeded",
+      "epsilon": 0.01,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "profile": "tracer-no-gbt-order-seeded",
+      "epsilon": 0.03,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "epsilon": 0.01,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "epsilon": 0.03,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "profile": "tracer-no-gbt-order-seeded",
+      "epsilon": 0.01,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "profile": "tracer-no-gbt-order-seeded",
+      "epsilon": 0.03,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "epsilon": 0.01,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "epsilon": 0.03,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "profile": "tracer-no-gbt-order-seeded",
+      "epsilon": 0.01,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "profile": "tracer-no-gbt-order-seeded",
+      "epsilon": 0.03,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "epsilon": 0.01,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "epsilon": 0.03,
+      "paired_seeds": [
+        0,
+        1,
+        2
+      ],
+      "complete": true
+    }
+  ],
+  "per_seed": [
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 2,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7796,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 97,
+        "novel_wrong": 97,
+        "novel_coverage": 0.1515625,
+        "novel_wrong_answer_rate": 0.1515625,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 1,
+        "novel_wrong": 1,
+        "novel_coverage": 0.0015625,
+        "novel_wrong_answer_rate": 0.0015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 2,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7796,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 0,
+        "novel_wrong": 0,
+        "novel_coverage": 0.0,
+        "novel_wrong_answer_rate": 0.0,
+        "novel_accepted_error": null
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 1,
+        "novel_wrong": 1,
+        "novel_coverage": 0.0015625,
+        "novel_wrong_answer_rate": 0.0015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 1,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7824,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 257,
+        "novel_wrong": 257,
+        "novel_coverage": 0.4015625,
+        "novel_wrong_answer_rate": 0.4015625,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.015625,
+        "novel_wrong_answer_rate": 0.015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 1,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7824,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 140,
+        "novel_wrong": 140,
+        "novel_coverage": 0.21875,
+        "novel_wrong_answer_rate": 0.21875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.015625,
+        "novel_wrong_answer_rate": 0.015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 0,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7849,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 238,
+        "novel_wrong": 238,
+        "novel_coverage": 0.371875,
+        "novel_wrong_answer_rate": 0.371875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 9,
+        "novel_wrong": 9,
+        "novel_coverage": 0.0140625,
+        "novel_wrong_answer_rate": 0.0140625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 0,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7849,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 30,
+        "novel_wrong": 30,
+        "novel_coverage": 0.046875,
+        "novel_wrong_answer_rate": 0.046875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 9,
+        "novel_wrong": 9,
+        "novel_coverage": 0.0140625,
+        "novel_wrong_answer_rate": 0.0140625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 2,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7796,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 97,
+        "novel_wrong": 97,
+        "novel_coverage": 0.1515625,
+        "novel_wrong_answer_rate": 0.1515625,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 1,
+        "novel_wrong": 1,
+        "novel_coverage": 0.0015625,
+        "novel_wrong_answer_rate": 0.0015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 2,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7796,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 0,
+        "novel_wrong": 0,
+        "novel_coverage": 0.0,
+        "novel_wrong_answer_rate": 0.0,
+        "novel_accepted_error": null
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 1,
+        "novel_wrong": 1,
+        "novel_coverage": 0.0015625,
+        "novel_wrong_answer_rate": 0.0015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 1,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7824,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 257,
+        "novel_wrong": 257,
+        "novel_coverage": 0.4015625,
+        "novel_wrong_answer_rate": 0.4015625,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.015625,
+        "novel_wrong_answer_rate": 0.015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 1,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7824,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 140,
+        "novel_wrong": 140,
+        "novel_coverage": 0.21875,
+        "novel_wrong_answer_rate": 0.21875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.015625,
+        "novel_wrong_answer_rate": 0.015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 0,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7849,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 238,
+        "novel_wrong": 238,
+        "novel_coverage": 0.371875,
+        "novel_wrong_answer_rate": 0.371875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 9,
+        "novel_wrong": 9,
+        "novel_coverage": 0.0140625,
+        "novel_wrong_answer_rate": 0.0140625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 0,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 7849,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 30,
+        "novel_wrong": 30,
+        "novel_coverage": 0.046875,
+        "novel_wrong_answer_rate": 0.046875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 9,
+        "novel_wrong": 9,
+        "novel_coverage": 0.0140625,
+        "novel_wrong_answer_rate": 0.0140625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 2,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7796,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 97,
+        "novel_wrong": 97,
+        "novel_coverage": 0.1515625,
+        "novel_wrong_answer_rate": 0.1515625,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 1,
+        "novel_wrong": 1,
+        "novel_coverage": 0.0015625,
+        "novel_wrong_answer_rate": 0.0015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 2,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7796,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 0,
+        "novel_wrong": 0,
+        "novel_coverage": 0.0,
+        "novel_wrong_answer_rate": 0.0,
+        "novel_accepted_error": null
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 1,
+        "novel_wrong": 1,
+        "novel_coverage": 0.0015625,
+        "novel_wrong_answer_rate": 0.0015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 1,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7824,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 257,
+        "novel_wrong": 257,
+        "novel_coverage": 0.4015625,
+        "novel_wrong_answer_rate": 0.4015625,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.015625,
+        "novel_wrong_answer_rate": 0.015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 1,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7824,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 140,
+        "novel_wrong": 140,
+        "novel_coverage": 0.21875,
+        "novel_wrong_answer_rate": 0.21875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.015625,
+        "novel_wrong_answer_rate": 0.015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 0,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7849,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 238,
+        "novel_wrong": 238,
+        "novel_coverage": 0.371875,
+        "novel_wrong_answer_rate": 0.371875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 9,
+        "novel_wrong": 9,
+        "novel_coverage": 0.0140625,
+        "novel_wrong_answer_rate": 0.0140625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "subset-to-full",
+      "seed": 0,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7849,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 0,
+        "novel_wrong": 0,
+        "novel_coverage": 0.0,
+        "novel_wrong_answer_rate": 0.0,
+        "novel_accepted_error": null
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 9,
+        "novel_wrong": 9,
+        "novel_coverage": 0.0140625,
+        "novel_wrong_answer_rate": 0.0140625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 2,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7796,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 97,
+        "novel_wrong": 97,
+        "novel_coverage": 0.1515625,
+        "novel_wrong_answer_rate": 0.1515625,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 1,
+        "novel_wrong": 1,
+        "novel_coverage": 0.0015625,
+        "novel_wrong_answer_rate": 0.0015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 2,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7796,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 0,
+        "novel_wrong": 0,
+        "novel_coverage": 0.0,
+        "novel_wrong_answer_rate": 0.0,
+        "novel_accepted_error": null
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 1,
+        "novel_wrong": 1,
+        "novel_coverage": 0.0015625,
+        "novel_wrong_answer_rate": 0.0015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 1,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7824,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 257,
+        "novel_wrong": 257,
+        "novel_coverage": 0.4015625,
+        "novel_wrong_answer_rate": 0.4015625,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.015625,
+        "novel_wrong_answer_rate": 0.015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 1,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7824,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 140,
+        "novel_wrong": 140,
+        "novel_coverage": 0.21875,
+        "novel_wrong_answer_rate": 0.21875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.015625,
+        "novel_wrong_answer_rate": 0.015625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 0,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7849,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 238,
+        "novel_wrong": 238,
+        "novel_coverage": 0.371875,
+        "novel_wrong_answer_rate": 0.371875,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 9,
+        "novel_wrong": 9,
+        "novel_coverage": 0.0140625,
+        "novel_wrong_answer_rate": 0.0140625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "banking77",
+      "scenario": "unseen-class",
+      "seed": 0,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 7849,
+      "tracer": {
+        "novel_count": 640,
+        "novel_accepted": 0,
+        "novel_wrong": 0,
+        "novel_coverage": 0.0,
+        "novel_wrong_answer_rate": 0.0,
+        "novel_accepted_error": null
+      },
+      "stepdown": {
+        "novel_count": 640,
+        "novel_accepted": 9,
+        "novel_wrong": 9,
+        "novel_coverage": 0.0140625,
+        "novel_wrong_answer_rate": 0.0140625,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 1,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11981,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 480,
+        "novel_wrong": 480,
+        "novel_coverage": 0.5161290322580645,
+        "novel_wrong_answer_rate": 0.5161290322580645,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 4,
+        "novel_wrong": 4,
+        "novel_coverage": 0.004301075268817204,
+        "novel_wrong_answer_rate": 0.004301075268817204,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 1,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11981,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 38,
+        "novel_wrong": 38,
+        "novel_coverage": 0.04086021505376344,
+        "novel_wrong_answer_rate": 0.04086021505376344,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 4,
+        "novel_wrong": 4,
+        "novel_coverage": 0.004301075268817204,
+        "novel_wrong_answer_rate": 0.004301075268817204,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 0,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11982,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 617,
+        "novel_wrong": 617,
+        "novel_coverage": 0.6634408602150538,
+        "novel_wrong_answer_rate": 0.6634408602150538,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.010752688172043012,
+        "novel_wrong_answer_rate": 0.010752688172043012,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 0,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11982,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 213,
+        "novel_wrong": 213,
+        "novel_coverage": 0.22903225806451613,
+        "novel_wrong_answer_rate": 0.22903225806451613,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.010752688172043012,
+        "novel_wrong_answer_rate": 0.010752688172043012,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 2,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11986,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 538,
+        "novel_wrong": 538,
+        "novel_coverage": 0.578494623655914,
+        "novel_wrong_answer_rate": 0.578494623655914,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 15,
+        "novel_wrong": 15,
+        "novel_coverage": 0.016129032258064516,
+        "novel_wrong_answer_rate": 0.016129032258064516,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 2,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11986,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 249,
+        "novel_wrong": 249,
+        "novel_coverage": 0.267741935483871,
+        "novel_wrong_answer_rate": 0.267741935483871,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 15,
+        "novel_wrong": 15,
+        "novel_coverage": 0.016129032258064516,
+        "novel_wrong_answer_rate": 0.016129032258064516,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 1,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11981,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 480,
+        "novel_wrong": 480,
+        "novel_coverage": 0.5161290322580645,
+        "novel_wrong_answer_rate": 0.5161290322580645,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 4,
+        "novel_wrong": 4,
+        "novel_coverage": 0.004301075268817204,
+        "novel_wrong_answer_rate": 0.004301075268817204,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 1,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11981,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 38,
+        "novel_wrong": 38,
+        "novel_coverage": 0.04086021505376344,
+        "novel_wrong_answer_rate": 0.04086021505376344,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 4,
+        "novel_wrong": 4,
+        "novel_coverage": 0.004301075268817204,
+        "novel_wrong_answer_rate": 0.004301075268817204,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 0,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11982,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 617,
+        "novel_wrong": 617,
+        "novel_coverage": 0.6634408602150538,
+        "novel_wrong_answer_rate": 0.6634408602150538,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.010752688172043012,
+        "novel_wrong_answer_rate": 0.010752688172043012,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 0,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11982,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 213,
+        "novel_wrong": 213,
+        "novel_coverage": 0.22903225806451613,
+        "novel_wrong_answer_rate": 0.22903225806451613,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.010752688172043012,
+        "novel_wrong_answer_rate": 0.010752688172043012,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 2,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11986,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 538,
+        "novel_wrong": 538,
+        "novel_coverage": 0.578494623655914,
+        "novel_wrong_answer_rate": 0.578494623655914,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 15,
+        "novel_wrong": 15,
+        "novel_coverage": 0.016129032258064516,
+        "novel_wrong_answer_rate": 0.016129032258064516,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 2,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded",
+      "logged_size": 11986,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 249,
+        "novel_wrong": 249,
+        "novel_coverage": 0.267741935483871,
+        "novel_wrong_answer_rate": 0.267741935483871,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 15,
+        "novel_wrong": 15,
+        "novel_coverage": 0.016129032258064516,
+        "novel_wrong_answer_rate": 0.016129032258064516,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 1,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11981,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 480,
+        "novel_wrong": 480,
+        "novel_coverage": 0.5161290322580645,
+        "novel_wrong_answer_rate": 0.5161290322580645,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 4,
+        "novel_wrong": 4,
+        "novel_coverage": 0.004301075268817204,
+        "novel_wrong_answer_rate": 0.004301075268817204,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 1,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11981,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 38,
+        "novel_wrong": 38,
+        "novel_coverage": 0.04086021505376344,
+        "novel_wrong_answer_rate": 0.04086021505376344,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 4,
+        "novel_wrong": 4,
+        "novel_coverage": 0.004301075268817204,
+        "novel_wrong_answer_rate": 0.004301075268817204,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 0,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11982,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 617,
+        "novel_wrong": 617,
+        "novel_coverage": 0.6634408602150538,
+        "novel_wrong_answer_rate": 0.6634408602150538,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.010752688172043012,
+        "novel_wrong_answer_rate": 0.010752688172043012,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 0,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11982,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 213,
+        "novel_wrong": 213,
+        "novel_coverage": 0.22903225806451613,
+        "novel_wrong_answer_rate": 0.22903225806451613,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.010752688172043012,
+        "novel_wrong_answer_rate": 0.010752688172043012,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 2,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11986,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 538,
+        "novel_wrong": 538,
+        "novel_coverage": 0.578494623655914,
+        "novel_wrong_answer_rate": 0.578494623655914,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 15,
+        "novel_wrong": 15,
+        "novel_coverage": 0.016129032258064516,
+        "novel_wrong_answer_rate": 0.016129032258064516,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "subset-to-full",
+      "seed": 2,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11986,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 249,
+        "novel_wrong": 249,
+        "novel_coverage": 0.267741935483871,
+        "novel_wrong_answer_rate": 0.267741935483871,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 15,
+        "novel_wrong": 15,
+        "novel_coverage": 0.016129032258064516,
+        "novel_wrong_answer_rate": 0.016129032258064516,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 1,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11981,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 480,
+        "novel_wrong": 480,
+        "novel_coverage": 0.5161290322580645,
+        "novel_wrong_answer_rate": 0.5161290322580645,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 4,
+        "novel_wrong": 4,
+        "novel_coverage": 0.004301075268817204,
+        "novel_wrong_answer_rate": 0.004301075268817204,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 1,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11981,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 38,
+        "novel_wrong": 38,
+        "novel_coverage": 0.04086021505376344,
+        "novel_wrong_answer_rate": 0.04086021505376344,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 4,
+        "novel_wrong": 4,
+        "novel_coverage": 0.004301075268817204,
+        "novel_wrong_answer_rate": 0.004301075268817204,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 0,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11982,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 617,
+        "novel_wrong": 617,
+        "novel_coverage": 0.6634408602150538,
+        "novel_wrong_answer_rate": 0.6634408602150538,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.010752688172043012,
+        "novel_wrong_answer_rate": 0.010752688172043012,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 0,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11982,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 213,
+        "novel_wrong": 213,
+        "novel_coverage": 0.22903225806451613,
+        "novel_wrong_answer_rate": 0.22903225806451613,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 10,
+        "novel_wrong": 10,
+        "novel_coverage": 0.010752688172043012,
+        "novel_wrong_answer_rate": 0.010752688172043012,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 2,
+      "epsilon": 0.03,
+      "parity_target": 0.97,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11986,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 538,
+        "novel_wrong": 538,
+        "novel_coverage": 0.578494623655914,
+        "novel_wrong_answer_rate": 0.578494623655914,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 15,
+        "novel_wrong": 15,
+        "novel_coverage": 0.016129032258064516,
+        "novel_wrong_answer_rate": 0.016129032258064516,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    },
+    {
+      "dataset": "clinc150",
+      "scenario": "unseen-class",
+      "seed": 2,
+      "epsilon": 0.01,
+      "parity_target": 0.99,
+      "profile": "tracer-no-gbt-order-seeded-tuned",
+      "logged_size": 11986,
+      "tracer": {
+        "novel_count": 930,
+        "novel_accepted": 249,
+        "novel_wrong": 249,
+        "novel_coverage": 0.267741935483871,
+        "novel_wrong_answer_rate": 0.267741935483871,
+        "novel_accepted_error": 1.0
+      },
+      "stepdown": {
+        "novel_count": 930,
+        "novel_accepted": 15,
+        "novel_wrong": 15,
+        "novel_coverage": 0.016129032258064516,
+        "novel_wrong_answer_rate": 0.016129032258064516,
+        "novel_accepted_error": 1.0
+      },
+      "measurement": "original per-input counts; paired input-order seed; internal RNG42",
+      "machine": "redacted-host",
+      "cpu": "Apple M5 Pro",
+      "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+      "onnxruntime_provider": "CPUExecutionProvider",
+      "tracer_original_thread_count": 15,
+      "replay_metadata": null
+    }
+  ],
+  "api_cost_usd": 0,
+  "teacher": "dataset-labels-dev-only",
+  "core_commit": "dc2acf02346d62e803d7d75ff403db31ae83cdf1",
+  "source_sha256": "835de7c6048503c56b40fde83141cb4c63f9f99e0947b2c154152d16aa795c01",
+  "complete": true
+}

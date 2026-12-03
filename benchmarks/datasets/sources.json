@@ -1,0 +1,71 @@
+[
+  {
+    "dataset": "banking77",
+    "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/train.csv",
+    "filename": "train.csv",
+    "sha256": "b06e26ac675513959a63135f11b94ea7786ed02da65db93a5650d8838cbc664b"
+  },
+  {
+    "dataset": "banking77",
+    "url": "https://raw.githubusercontent.com/PolyAI-LDN/task-specific-datasets/57ec275d8078af65b7731c2a98be812d844a6d6b/banking_data/test.csv",
+    "filename": "test.csv",
+    "sha256": "d12d6e3bc4c3103966ae786dc435913c0c563dfa328f5a3646d0e62cfeeb474d"
+  },
+  {
+    "dataset": "clinc150",
+    "url": "https://raw.githubusercontent.com/clinc/oos-eval/828f8093932c8fe6ca7936c3d2e52903b1c523de/data/data_full.json",
+    "filename": "data_full.json",
+    "sha256": "36923c3705a59e08fe9c3883d8bc2dd966ef93e22cb78ac41171782a698d56e0"
+  },
+  {
+    "dataset": "sms_spam",
+    "url": "https://archive.ics.uci.edu/static/public/228/sms+spam+collection.zip",
+    "filename": "source.zip",
+    "sha256": "1587ea43e58e82b14ff1f5425c88e17f8496bfcdb67a583dbff9eefaf9963ce3",
+    "license": "CC-BY-4.0",
+    "license_url": "https://archive.ics.uci.edu/dataset/228/sms+spam+collection"
+  },
+  {
+    "dataset": "uci_sentiment",
+    "url": "https://archive.ics.uci.edu/static/public/331/sentiment+labelled+sentences.zip",
+    "filename": "source.zip",
+    "sha256": "afc26626d710899948693e1a61405dce197f57ffa719fa1130d346b4cc095343",
+    "license": "CC-BY-4.0",
+    "license_url": "https://archive.ics.uci.edu/dataset/331/sentiment+labelled+sentences"
+  },
+  {
+    "dataset": "uci_products",
+    "url": "https://archive.ics.uci.edu/static/public/837/product+classification+and+clustering.zip",
+    "filename": "source.zip",
+    "sha256": "31a79e8b25ef223759c75f6ebd3319a9a519a2aefa55802e3f90187c937c0dbe",
+    "license": "CC-BY-4.0",
+    "license_url": "https://archive.ics.uci.edu/dataset/837/product+classification+and+clustering"
+  },
+  {
+    "dataset": "goemotions",
+    "filename": "train.tsv",
+    "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/train.tsv",
+    "sha256": "1c254a142be5c00e80d819b9ae1bbd36d94b2eeb8f4b1271846508d57e57d9c5",
+    "license": "Apache-2.0",
+    "revision": "2adf640a14f11025ae5a9d0ec493b78530d276d3",
+    "license_url": "https://huggingface.co/datasets/google-research-datasets/go_emotions"
+  },
+  {
+    "dataset": "goemotions",
+    "filename": "test.tsv",
+    "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/test.tsv",
+    "sha256": "0587b2dd8b27b97352adbfc3fb083d46005c8946657fdc2b1ca8b1cc7f1f8be4",
+    "license": "Apache-2.0",
+    "revision": "2adf640a14f11025ae5a9d0ec493b78530d276d3",
+    "license_url": "https://huggingface.co/datasets/google-research-datasets/go_emotions"
+  },
+  {
+    "dataset": "goemotions",
+    "filename": "emotions.txt",
+    "url": "https://raw.githubusercontent.com/google-research/google-research/2adf640a14f11025ae5a9d0ec493b78530d276d3/goemotions/data/emotions.txt",
+    "sha256": "45c3ef86782d2a4d7fedcd6d8c111aa0d0e94720689bd164fac94fefb4495a89",
+    "license": "Apache-2.0",
+    "revision": "2adf640a14f11025ae5a9d0ec493b78530d276d3",
+    "license_url": "https://huggingface.co/datasets/google-research-datasets/go_emotions"
+  }
+]

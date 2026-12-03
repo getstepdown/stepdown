@@ -1,0 +1,63 @@
+{
+  "identity": "4bffccf083c742c92788d69f5faa48c51f49ce71e18d74a6de9e497a3cd6f567",
+  "dataset": "banking77",
+  "scenario": "iid",
+  "seed": 1,
+  "epsilon": 0.03,
+  "size": 9978,
+  "held_out_classes": [],
+  "retained_training_classes": 77,
+  "teacher_model": "gemini-3.5-flash-lite",
+  "teacher_model_version": "gemini-3.5-flash-lite",
+  "teacher_prompt_hash": "d1956ae7d56a49db7826d3f39a79a77b88efd8644c6f52f7148ad1a1bd4f19b1",
+  "hardware": {
+    "system": "Darwin",
+    "platform": "macOS-26.7-arm64-arm-64bit",
+    "architecture": "arm64",
+    "cpu": "Apple M5 Pro",
+    "logical_cpus": 15,
+    "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+    "python": "3.11.17",
+    "threads": {
+      "OMP_NUM_THREADS": "15",
+      "OPENBLAS_NUM_THREADS": "15",
+      "MKL_NUM_THREADS": "15",
+      "STEPDOWN_ONNX_THREADS": "15",
+      "LOKY_MAX_CPU_COUNT": "15"
+    },
+    "onnxruntime_version": "1.32.0",
+    "available_onnx_providers": [
+      "CoreMLExecutionProvider",
+      "AzureExecutionProvider",
+      "CPUExecutionProvider"
+    ]
+  },
+  "api_cost_usd": 0,
+  "source_sha256": "1b88006b311bafd94926d5602876c7abfb3b64788cd0470366dea2d1019d7d0b",
+  "status": "complete",
+  "n_test": 3080,
+  "n_cheap": 1032,
+  "coverage": 0.33506493506493507,
+  "cheap_disagreement": 0.007751937984496124,
+  "cheap_disagreement_ucb": 0.01394347286594333,
+  "observed_test_exceedance": 0,
+  "teacher_error": 0.22142857142857142,
+  "error_truth": 0.22077922077922077,
+  "added_error_truth": -0.0006493506493506496,
+  "modeled_cost_usd": 0.0,
+  "expected_shadow_calls": 0,
+  "teacher_calls_per_request": 0.6649350649350649,
+  "teacher_calls_avoided_fraction": 0.33506493506493507,
+  "modeled_savings": null,
+  "cheap_error_truth": 0.03391472868217054,
+  "unseen_fallback": null,
+  "compile_seconds": 6.996144583972637,
+  "wall_seconds": 11.435360834002495,
+  "thresholds": {
+    "confidence": 0.997,
+    "novelty_p": 0.4380570409982175
+  },
+  "cpu": "Apple M5 Pro",
+  "gpu": "Apple integrated GPU (ONNX CPU provider; GPU unused)",
+  "onnxruntime_provider": "CPUExecutionProvider"
+}
