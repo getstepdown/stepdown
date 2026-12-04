@@ -1,54 +1,90 @@
-# From checkout to a compiled step
+# Quickstart
 
-Use Python 3.10 or later in a clean virtual environment. The commands below
-use the tested Python 3.11 executable; a system `python3` may be older. This synthetic example
-needs only the library; benchmark plotting/provider mocks use the separate bench
-extra. No key, model download or network inference is needed.
+## 1. Install
+
+Python 3.10–3.13, in a virtual environment:
 
 ```sh
-python3.11 -m venv .venv
-.venv/bin/python -m pip install -e .
-.venv/bin/python examples/01_quickstart.py
+pip install "stepdown[embed]"
 ```
 
-The example wraps a fake teacher, records its outputs, compiles at a 2%
-disagreement budget and asserts a certified local answer and save/load round trip.
-This is plumbing, **dev only**, not a general accuracy or savings claim.
-The same complete sequence is:
+The `[embed]` extra adds the embedding tier (a local BGE-small model run with
+ONNX on the CPU). All the headline results use it. Plain `pip install stepdown`
+works too, but uses TF-IDF features only and certifies much less on real intent
+data: at a 1% budget it certified nothing in 5 of 6 Banking77 and CLINC150 runs
+([numbers](results.md#without-the-embedding-tier)).
+
+## 2. Try it on a toy step
+
+No model download or API key needed:
 
 ```python
-import tempfile
-from pathlib import Path
 import stepdown as sd
 
-def teacher(text):
-    return next((y for y in ("refund", "shipping", "bug") if y in text), "other")
+def teacher(text: str) -> str:  # stands in for your existing LLM call
+    return "billing" if "refund" in text.lower() else "shipping"
 
-with tempfile.TemporaryDirectory() as directory:
-    step = sd.Step("tickets", teacher, store=Path(directory) / "logs.jsonl")
-    step.record([(f"{y} ticket reference {i}", y)
-                 for y in ("refund", "shipping", "bug") for i in range(600)])
-    compiled = step.compile(target_error=0.02, confidence=0.95,
-                            shadow_rate=0, seed=0)
-    result = compiled.route("shipping ticket status")
-    assert result.answer == "shipping" and result.tier != "fallback"
-    print(compiled.report.to_markdown())
-    artifact = Path(directory) / "artifact"
-    compiled.save(artifact)
-    restored = sd.load(artifact, fallback=teacher)
-    assert restored("refund ticket status") == "refund"
+step = sd.Step("ticket-intent", teacher, store=".stepdown/tickets.jsonl")
+step.record([(f"refund order {i}", "billing") if i % 2 else (f"track package {i}", "shipping") for i in range(600)])
+compiled = step.compile(target_error=0.10, confidence=0.95, shadow_rate=0)
+result = compiled.route("refund order 9999")
+print(result.answer, result.tier)     # billing code: answered locally
+print(compiled.report.to_markdown())  # coverage per route and the certified bound
 ```
 
-Replace synthetic pairs with representative calls from **one** model/prompt/task.
-For a native input/output JSONL file, use
-`python examples/03_import_logs.py your-export.jsonl`; read [audit preparation](audit.md)
-for other export formats. Redact sensitive fields before recording. Keep future
-preprocessing consistent and inspect disabled tiers, accepted counts and bounds
-before deployment. Low coverage may be the correct answer at a tight budget.
+The toy teacher is trivially learnable, so everything is answered locally. On
+real logs, expect partial coverage, and possibly none.
 
-The budget controls conditional disagreement with the teacher, not the teacher's
-accuracy. It assumes independent requests from the same distribution; retries,
-sessions and drift need separate evaluation. See [guarantee](guarantee.md),
-[choosing epsilon](choosing-epsilon.md) and [limitations](limitations.md).
-Paid provider execution remains disabled. Stronger local weights are a separate,
-explicit setup with a measured quality gate; see the benchmark local-teacher guide.
+## 3. Fetch the embedding model once
+
+The embedding tier reads a pinned BGE-small model from a local folder:
+
+```sh
+encoder=bge-small-en-v1.5
+revision=5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
+url="https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/$revision"
+mkdir -p "$encoder"
+curl -fL "$url/onnx/model.onnx" -o "$encoder/model.onnx"
+curl -fL "$url/tokenizer.json" -o "$encoder/tokenizer.json"
+curl -fL https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/master/LICENSE -o "$encoder/LICENSE"
+stepdown doctor --embedding-model "$encoder"
+```
+
+## 4. Audit, then compile your own logs
+
+Export one task's calls as JSONL with `input` and `output` fields (or use one of
+the [supported export formats](audit.md)). Redact sensitive fields first.
+
+```sh
+stepdown audit export.jsonl --embedding-model bge-small-en-v1.5 \
+  --teacher-cost-per-call 0.002 --monthly-calls 1000000 --out audit
+stepdown compile --logs export.jsonl --name ticket-intent --target-error 0.01 \
+  --embedding-model bge-small-en-v1.5 --out build
+stepdown report build/ticket-intent
+```
+
+The audit estimates coverage and savings at each budget and checks how
+consistently your LLM labels similar inputs. The compile report lists each
+route, what it accepted on held-out logs, and its certified upper bound.
+
+In Python, pass `embedding_model="bge-small-en-v1.5"` to `step.compile(...)`,
+then save and load the result:
+
+```python
+compiled.save("build/ticket-intent")
+restored = sd.load("build/ticket-intent", fallback=teacher)
+label = restored("Where is my refund?")
+```
+
+## Before you deploy
+
+* Low coverage at a tight budget may be the right answer. Don't loosen the
+  budget just to get a bigger number.
+* The budget bounds disagreement with your LLM, not its accuracy, and assumes
+  future requests look like your logs. See [The guarantee](guarantee.md) and
+  [Choosing the budget](choosing-epsilon.md).
+* Keep preprocessing (including redaction) the same at serving time.
+* Keep logs, caches and artifacts out of git; they contain your data.
+
+More: [examples](https://github.com/getstepdown/stepdown/tree/main/examples) ·
+[API and CLI reference](reference.md) · [Limitations](limitations.md).

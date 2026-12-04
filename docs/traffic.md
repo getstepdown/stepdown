@@ -26,4 +26,4 @@ IID claim, so coverage gains cannot establish the compile-time theorem.
 
 Only aggregate summaries may be committed. Generated input text, original data,
 model vectors and per-example predictions remain local and ignored. These
-streams do not replace a real prospect's logs.
+streams do not replace real production logs.

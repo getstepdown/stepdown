@@ -1,4 +1,62 @@
-# What the error budget means
+# The guarantee
+
+**In one sentence:** if future requests look like your logs, then among the
+requests Stepdown answers locally, the share that disagree with your LLM is at
+most your budget, with the confidence you chose (95% by default).
+
+It is a statement about **agreement with your LLM**, not about correctness, and
+it rests on three parts.
+
+## 1. Clopper–Pearson: a bound you can trust from a finite sample
+
+A route is tested on held-out requests it never trained on. Say it answers *n*
+of them and disagrees with the LLM on *e*. The Clopper–Pearson upper bound is the
+largest disagreement rate that could still plausibly produce so few mistakes.
+It is exact for a binomial count, and conservative.
+
+How much data that takes: with **no** mistakes, the bound is 1 − δ^(1/n). To
+reach 1% at 95% confidence you need **299** accepted held-out requests with zero
+disagreements, and more if there are any. That is why small logs certify nothing:
+with 1,000 logged calls Stepdown certified nothing on Banking77 or CLINC150 ([Results](results.md#how-much-data-you-need)).
+
+## 2. Learn-then-Test: choosing a threshold without cheating
+
+Every gate has thresholds (how confident, how familiar). Trying many thresholds
+and keeping the best-looking bound would quietly overstate the guarantee.
+Stepdown follows [Learn-then-Test](https://arxiv.org/abs/2110.01052)
+(Angelopoulos et al.) with fixed-sequence testing:
+
+1. Order the candidate thresholds using the **training** data only.
+2. Test them on the held-out data in that order.
+3. Stop at the first one that fails. Keep the last one that passed.
+
+Because the order is fixed before any held-out answer is seen, the 95%
+confidence holds for the threshold that is finally chosen.
+
+## 3. The novelty gate: sending unfamiliar requests back
+
+A confident classifier can still be confidently wrong about something it has
+never seen. The novelty gate measures how far a request is from logged examples
+of the label the classifier predicts, and turns that into a conformal p-value.
+Requests that look unlike anything logged go to the LLM.
+
+This is a filter, not a proof. On Banking77 and CLINC150, requests from
+categories missing from the logs went back to the LLM ≥95% of the time from about
+10k logs (99% at a 3% budget on Banking77). On a products dataset, 3 of 20
+held-out category pairs fell to 92–94%. See [Limitations](limitations.md).
+
+## What is not covered
+
+* **Ground truth.** If your LLM is wrong, local answers copy the mistake.
+* **Shift.** New categories, new wording or a new model version are outside the
+  compile-time bound. The [monitor](monitoring.md) is the operational answer.
+* **Correlated traffic.** The bound assumes independent requests. Retries and
+  sessions weaken that.
+
+---
+
+## Technical statement
+
 
 The intended promise is about **agreement with the teacher on the accepted cheap
 path**. If future inputs follow the same distribution as the representative logs,

@@ -2,6 +2,7 @@
 
 import csv
 import json
+import sys
 from uuid import UUID
 
 import pytest
@@ -330,7 +331,12 @@ def test_malformed_exports_fail_cleanly(tmp_path, extension, payload):
 @given(
     pairs=st.lists(
         st.tuples(
-            st.text(min_size=1, max_size=90).filter(lambda text: bool(text.strip())),
+            st.text(min_size=1, max_size=90).filter(
+                # Python 3.10's CSV writer cannot write embedded NULs.
+                lambda text: (
+                    bool(text.strip()) and (sys.version_info >= (3, 11) or "\0" not in text)
+                )
+            ),
             st.sampled_from(("refund", "shipping", "customer")),
         ),
         min_size=1,

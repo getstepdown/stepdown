@@ -128,7 +128,7 @@ def _out_of_fold_scores(
         gate = NoveltyGate.fit(model, fit, k, normalize_by_class=normalize_by_class)
         predictions, distances = gate.signals(model, [row.normalized_input for row in validation])
         if reference is not None:
-            reference.extend(distances.tolist())
+            reference.extend(float(distance) for distance in distances)
         # Use within-fold ranks for planning. Deployment scores are ranked
         # against a separate held-out novelty sample.
         scores = _score(predictions, distances, np.sort(distances))

@@ -1,0 +1,13 @@
+/* Figures: keep wide SVGs readable and centred. */
+.md-typeset .figure { text-align: center; margin: 1.5em 0; }
+.md-typeset .figure img { max-width: 100%; height: auto; }
+.md-typeset .figure figcaption,
+.md-typeset .figure .caption { font-size: 0.72rem; color: var(--md-default-fg-color--light); margin-top: 0.4em; }
+/* Hero tagline on the home page. */
+.md-typeset .tagline { font-size: 1.05rem; font-weight: 600; }
+/* Tables scroll instead of squashing on phones. */
+.md-typeset__table { overflow-x: auto; }
+/* Wide figures on desktop, stacked variants on phones. Only ever hide, so the
+   theme's light/dark switching (#only-light / #only-dark) keeps working. */
+@media screen and (min-width: 600.01px) { .md-typeset img.narrow { display: none; } }
+@media screen and (max-width: 600px) { .md-typeset img.wide { display: none; } }

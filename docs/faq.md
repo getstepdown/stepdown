@@ -1,85 +1,157 @@
 # FAQ
 
-## Why not just fine-tune?
+Unless an answer says otherwise, numbers use dataset labels in place of an LLM,
+3 seeds, with the embedding tier on. Sources are on [Results](results.md) and
+[Real-LLM results](real-llm.md).
 
-Fine-tuning can be the better choice when you need the smaller model to handle
-the whole task, can retrain it and have an evaluation process. Stepdown's proposed
-scope is narrower: use a cheap answer only when a calibrated gate permits it,
-and preserve the existing teacher as fallback. Compare both on your own traffic;
-there is no demonstrated universal savings advantage here.
+## Why not just cache the LLM's answers?
 
-## Why not a router?
+A cache only helps when the exact same text comes back. On Banking77, 99.7% of
+logged inputs are distinct, so an exact-match cache would answer **0%** of the
+test requests. Stepdown answered **57.9%** at a 1% budget. Stepdown's first
+route is an exact-match table anyway, so word-for-word repeats are handled like
+a cache, with a certified check on top.
 
-A cheap/expensive model router may be simpler if you already operate several
-models. Stepdown aims to include generated local code and a small CPU classifier,
-with a measured conditional disagreement budget and a portable folder. Routing
-quality and the validity of any risk claim must still be measured. A fallback
-alone is not a guarantee.
+## Why not fine-tune a small model?
 
-## How does this compare with TensorZero, DSPy and OpenPipe?
+Fine-tuning is the better choice if you want a small model to handle *every*
+request and you can maintain it. Stepdown makes a narrower bet: answer locally
+only where held-out data shows agreement with your LLM, and send the rest back.
+A model that answers everything also answers requests from categories it never
+saw, and those answers are all wrong. For scale: on Banking77 categories held
+out of the logs, TRACER answered 30.8% locally and Stepdown 1.0%.
 
-They solve overlapping problems and can be useful alongside this project.
-[TensorZero](https://github.com/tensorzero/tensorzero) provides infrastructure for
-LLM applications including gateway, observability, evaluation and optimization.
-[DSPy](https://dspy.ai/) programs and optimizes LM pipelines, including prompt and
-fine-tuning optimizers. [OpenPipe](https://github.com/OpenPipe/OpenPipe) provides
-LLM data collection/fine-tuning tooling. Stepdown is proposing a smaller target:
-a fixed-label call compiled into local tiers with abstention and a documented
-risk budget. It is not a replacement for their broader toolchains. These links
-identify primary project sources; features change, and no head-to-head result
-has been measured here. Do not claim competitors cannot implement calibration.
+## How is this different from TRACER?
 
-## Is a confidence of 0.99 a guarantee?
-
-No. Class probabilities may be miscalibrated, especially for unfamiliar inputs.
-The risk procedure needs held-out calibration and valid threshold selection.
-The novelty gate is another filter, not an oracle for unseen intent classes.
-
-## Does 1% disagreement mean 1% less accuracy?
-
-It means the intended maximum **conditional cheap-path disagreement with the
-teacher**, under the stated assumptions. Teacher accuracy and ground-truth
-accuracy are different. Overall disagreement also depends on coverage.
-
-## What if I have too little data?
-
-Expect low coverage, disabled tiers or `NotEnoughData`. A source file sorted by
-class is especially dangerous if you take its first rows. Randomize representative logs. The current core splits independent request
-positions and preserves duplicate frequency; correlated sessions need separate treatment. Do not loosen the statistical
-procedure merely to obtain a more appealing number.
-
-## Does it work offline?
-
-Cheap tiers are intended to run locally. A remote teacher still requires network
-access when a route abstains or is shadowed. A fully offline deployment needs a
-local fallback or an explicit abstention policy. The examples' fake teacher is
-local; its success does not imply a real remote fallback works offline.
-
-## Why not TRACER?
-
-[TRACER](https://github.com/adrida/tracer) also learns a local surrogate from LLM
-traces and falls back when its gate declines. Its published Banking77 study
-reports 83.2% coverage with 95.9% teacher agreement; those are the authors' numbers,
-with a different teacher and setup, not a matched comparison with Stepdown.
-TRACER offers broader surrogate selection and adaptive refitting. Its current
-README also claims parity guarantees, so describing all versions as simply
-"no guarantee" would be unfair; the statistical claim and software version need
-to be compared explicitly. Round-two evaluation will measure both on identical
-outer splits and cached labels before claiming a coverage advantage.
+TRACER is the closest open-source tool, and on ordinary Banking77 traffic at a
+3% budget it **covers more**: 83.5% vs 60.9%. Against its PyPI release (0.3.3),
+Stepdown sent 99% of requests from unseen categories back to the LLM while
+TRACER answered 30.8% of them (Banking77, 3%). On CLINC150 at 3%, TRACER
+exceeded its own error target on all 3 seeds (3.0–4.2% in-scope) while Stepdown
+stayed at 0.5–0.6%. TRACER's unreleased `main` adds a held-out bound, so this may
+change with its next release. See [Comparison](comparison.md).
 
 ## Why not BARGAIN?
 
-[BARGAIN in DocETL](https://ucbepic.github.io/docetl/optimization/cascades/)
-certifies model cascades and is relevant prior art for statistical risk control.
-The documented adapters support binary filter and matching operators and target
-accuracy, precision or recall; these differ from multiclass conditional cheap-path
-disagreement. DocETL can be a better fit for an existing document-processing
-pipeline. We have no matched BARGAIN result and claim no performance advantage.
+[BARGAIN](https://github.com/ucbepic/BARGAIN) certifies model cascades and is
+relevant prior art. Its objective is total batch accuracy with oracle sampling
+on the processed batch, which differs from Stepdown's per-answer disagreement
+budget. There is no matched BARGAIN result here, and no performance claim.
 
-## Why not just cache?
+## Why not RouteLLM, or another model router?
 
-An exact cache is simpler and ideal when identical requests dominate. Stepdown's
-certified exact tier retains repeated-request frequency, while a local model may
-also answer new wording. A cache with inconsistent or stale teacher labels still
-needs a policy for correctness and drift. Our semantic-cache baseline uses a
-fixed TF-IDF similarity threshold; it is not evidence against every embedding cache.
+A router decides *which* LLM to call. Stepdown decides whether you need to call
+one at all, answering with a lookup table, phrase rules or a small CPU
+classifier. There is no head-to-head benchmark against RouteLLM. If you already
+run several models, a router may be simpler.
+
+## How does this compare with TensorZero, DSPy and OpenPipe?
+
+They solve overlapping, broader problems: an LLM gateway and optimisation
+([TensorZero](https://github.com/tensorzero/tensorzero)), programming and
+optimising LM pipelines ([DSPy](https://dspy.ai/)), and data collection and
+fine-tuning ([OpenPipe](https://github.com/OpenPipe/OpenPipe)). Stepdown is a
+smaller piece: one fixed-label call compiled into local routes with abstention
+and a stated risk budget. It can sit alongside them.
+
+## The bound is against my LLM. What if the LLM is noisy, or just wrong?
+
+The bound is on **disagreement with your LLM**, not accuracy. If your LLM is
+wrong, local answers copy the mistake. A noisy LLM doesn't break the bound: its
+noise shows up as disagreement on held-out logs, so fewer routes pass and more
+traffic goes back to it. With Gemini Flash-Lite every in-distribution test
+stayed within budget, and local answers disagreed with the dataset labels on
+2.9% (Banking77, 3% budget), while Gemini itself disagreed on 22.1%.
+
+## Why did coverage collapse with a real LLM?
+
+Gemini Flash-Lite labelled 14.5% of near-duplicate Banking77 pairs differently
+(4% in the dataset), and changed its answer on 10–15% of the very same inputs at
+temperature 0. No local model can agree with a teacher that disagrees with
+itself, so less was certified: 0–34% on Banking77 and 17–32% on CLINC150 across
+seeds. A synthetic teacher that was 5% wrong but consistent got 58–61%, the same
+as clean labels. The limit is the LLM's consistency, not its accuracy. See
+[Real-LLM results](real-llm.md).
+
+## Isn't this just kNN with extra steps?
+
+The parts are deliberately standard: an exact-match table, mined phrase rules,
+logistic regression on TF-IDF and BGE features, and a nearest-neighbour novelty
+check. What is new is the gating: each route is tested on held-out logs and
+switched on only if a Clopper–Pearson bound, with fixed-sequence threshold
+testing, fits your budget. A plain kNN classifier answers everything; this one
+answers only where the evidence allows. See [The guarantee](guarantee.md).
+
+## Is a confidence of 0.99 a guarantee?
+
+No. Class probabilities can be miscalibrated, especially for unfamiliar inputs.
+The guarantee comes from testing on held-out logs with a valid threshold
+procedure, not from the classifier's confidence. The novelty gate is a further
+filter, not an oracle for unseen intents.
+
+## Does a 1% budget mean 1% lower accuracy?
+
+It means at most 1% of **local** answers disagree with your LLM, at the stated
+confidence. Your LLM's own accuracy is a separate number, and overall
+disagreement also depends on how much is answered locally.
+
+## What happens to my data?
+
+The library runs in your process: no Stepdown server and no API calls of its
+own, and `stepdown audit` runs on your CPU. Redaction hooks are built in for
+email, phone, card and IBAN, or bring your own function. The audit report
+anonymises labels and leaves out examples by default. Compiled artifacts can
+contain normalised inputs and vectors, so treat them as sensitive as the logs.
+See [Security and data](security.md).
+
+## Does it work fully offline?
+
+Compiling and local answers do. A remote LLM is still called when a route
+declines and for shadow checks. A fully offline deployment needs a local
+fallback or an explicit abstain policy.
+
+## Why do I need about 10,000 logged calls?
+
+To claim at most 1% disagreement at 95% confidence, a route needs about **300**
+held-out answers with zero mistakes (0.99³⁰⁰ ≈ 0.05), more if any are wrong, and
+30% of the logs are held out for this. With 1,000 logged calls nothing was
+certified; at 3,000 and a 1% budget, 2 of 3 Banking77 seeds still certified
+nothing. Fewer logs mean it answers less locally, not that it answers wrongly.
+
+## What's the latency?
+
+On a laptop CPU (one thread, embedding tier), one `route()` call on Banking77
+took 6.9 ms median, 16.9 ms p95 and 28.6 ms p99. For fallbacks the LLM call
+itself is not included. There are no published server or GPU numbers.
+
+## Does it handle multi-label classification?
+
+Not with a per-tag guarantee. A tag set can be declared as an output schema, but
+it is certified as one whole answer. The practical workaround is one yes/no step
+per tag.
+
+## What about drift: new intents, a new model version, seasonal traffic?
+
+Unfamiliar inputs mostly go to the LLM: ≥95% on Banking77 and CLINC150 from
+about 10k logs. That is measured, not guaranteed; on a products dataset, 3 of 20
+held-out category pairs leaked to a near-identical sibling category (92–94% sent
+back). A shadow monitor compares a sample of local answers (2% by default) with
+the LLM and switches off routes or labels whose disagreement clearly rises, but
+rare labels need many requests: roughly 70k–360k in those sibling cases.
+Recompile when you change the model or prompt. See [Monitoring](monitoring.md).
+
+## Much of this was written with AI coding agents. Why trust it?
+
+Trust should come from checks you can see, not from who typed the code: about
+180 tests with over 90% line coverage, type checking and linting in CI, and
+independent reproductions of every published number, with the reviews in the
+repository. Those reviews caught real bugs before release; for example, an early
+version let phrase rules skip the novelty check, which answered new categories
+wrongly. The source is about 35 files; read it.
+
+## Are the headline numbers realistic for my setup?
+
+Probably optimistic. They use dataset labels as the "LLM", which are more
+consistent than a real model, and the embedding tier; without it, a 1% budget
+certified nothing in 5 of 6 runs. Run `stepdown audit` on your own export before
+expecting anything. See [Audit your logs](RUNBOOK_AUDIT.md).

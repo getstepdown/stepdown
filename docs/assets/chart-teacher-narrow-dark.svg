@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 514" width="400" height="514" role="img" aria-label="Answered locally: dataset labels vs a real LLM">
+<title>Answered locally: dataset labels vs a real LLM. The budget held in every cell; Gemini labels near-identical inputs differently far more often.</title>
+<text x="16.0" y="28.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#f0f6fc" text-anchor="start">Answered locally: dataset labels</text>
+<text x="16.0" y="52.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="19" font-weight="600" fill="#f0f6fc" text-anchor="start">vs a real LLM</text>
+<text x="16.0" y="76.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">Same harness and splits; the real LLM is Gemini</text>
+<text x="16.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">Flash-Lite · mean of 3 seeds</text>
+<rect x="16" y="114" width="12" height="12" rx="3" fill="#3987e5"/>
+<text x="34.0" y="125.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Dataset labels</text>
+<rect x="153.60000000000002" y="114" width="12" height="12" rx="3" fill="#ec6d4e"/>
+<text x="171.6" y="125.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="400" fill="#f0f6fc" text-anchor="start">Gemini Flash-Lite</text>
+<text x="16.0" y="158.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="start">Banking77 · 1% budget</text>
+<rect x="16" y="166" width="300" height="16" rx="4" fill="#3d444d" fill-opacity="0.35"/>
+<path d="M16.0,166.0 H185.7 Q189.7,166.0 189.7,170.0 V178.0 Q189.7,182.0 185.7,182.0 H16.0 Z" fill="#3987e5"/>
+<text x="195.7" y="179.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">57.9%</text>
+<rect x="16" y="186" width="300" height="16" rx="4" fill="#3d444d" fill-opacity="0.35"/>
+<text x="22.0" y="199.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">none certified</text>
+<text x="16.0" y="238.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="start">Banking77 · 3% budget</text>
+<rect x="16" y="246" width="300" height="16" rx="4" fill="#3d444d" fill-opacity="0.35"/>
+<path d="M16.0,246.0 H194.7 Q198.7,246.0 198.7,250.0 V258.0 Q198.7,262.0 194.7,262.0 H16.0 Z" fill="#3987e5"/>
+<text x="204.7" y="259.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">60.9%</text>
+<rect x="16" y="266" width="300" height="16" rx="4" fill="#3d444d" fill-opacity="0.35"/>
+<path d="M16.0,266.0 H67.8 Q71.8,266.0 71.8,270.0 V278.0 Q71.8,282.0 67.8,282.0 H16.0 Z" fill="#ec6d4e"/>
+<text x="77.8" y="279.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">18.6%</text>
+<text x="16.0" y="318.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="start">CLINC150 · 1% budget</text>
+<rect x="16" y="326" width="300" height="16" rx="4" fill="#3d444d" fill-opacity="0.35"/>
+<path d="M16.0,326.0 H132.6 Q136.6,326.0 136.6,330.0 V338.0 Q136.6,342.0 132.6,342.0 H16.0 Z" fill="#3987e5"/>
+<text x="142.6" y="339.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">40.2%</text>
+<rect x="16" y="346" width="300" height="16" rx="4" fill="#3d444d" fill-opacity="0.35"/>
+<path d="M16.0,346.0 H68.1 Q72.1,346.0 72.1,350.0 V358.0 Q72.1,362.0 68.1,362.0 H16.0 Z" fill="#ec6d4e"/>
+<text x="78.1" y="359.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">18.7%</text>
+<text x="16.0" y="398.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" font-weight="600" fill="#f0f6fc" text-anchor="start">CLINC150 · 3% budget</text>
+<rect x="16" y="406" width="300" height="16" rx="4" fill="#3d444d" fill-opacity="0.35"/>
+<path d="M16.0,406.0 H132.6 Q136.6,406.0 136.6,410.0 V418.0 Q136.6,422.0 132.6,422.0 H16.0 Z" fill="#3987e5"/>
+<text x="142.6" y="419.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">40.2%</text>
+<rect x="16" y="426" width="300" height="16" rx="4" fill="#3d444d" fill-opacity="0.35"/>
+<path d="M16.0,426.0 H94.2 Q98.2,426.0 98.2,430.0 V438.0 Q98.2,442.0 94.2,442.0 H16.0 Z" fill="#ec6d4e"/>
+<text x="104.2" y="439.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="600" fill="#f0f6fc" text-anchor="start">27.4%</text>
+<text x="16.0" y="476.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">The budget held in every cell; Gemini labels near-identical</text>
+<text x="16.0" y="492.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">inputs differently far more often.</text>
+</svg>

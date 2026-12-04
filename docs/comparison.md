@@ -2,7 +2,7 @@
 
 TRACER and BARGAIN are close prior art. We claim no first-of-kind status or
 performance advantage without a matched experiment. The
-[matched comparison](../results/r2-vs-tracer-main-dc2acf0/accepted-error.md)
+[matched comparison](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/accepted-error.md)
 reports coverage and actual accepted-test error at each target. Label-teacher
 runs are development results.
 
@@ -31,6 +31,6 @@ We use common BGE-small features to isolate routing differences, document the
 paper's stronger encoder, include encoder bytes in deployment comparisons, and
 measure real accepted error beside coverage. A TRACER win at equal measured error
 is reported alongside Stepdown's results. The
-[in-scope/OOS split](../results/r2-vs-tracer-main-dc2acf0/scope-breakdown.md)
-and [novel-class panel](../results/r2-vs-tracer-main-dc2acf0/novel-class.md)
+[in-scope/OOS split](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/scope-breakdown.md)
+and [novel-class panel](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/novel-class.md)
 show where coverage comes with errors on shifted inputs.

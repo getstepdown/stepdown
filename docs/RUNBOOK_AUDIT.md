@@ -1,4 +1,4 @@
-# Run an offline prospect audit
+# Audit your logs
 
 Install once, download the encoder once, then run one `stepdown audit FILE`
 command per export. The audit reads existing input/label pairs and estimates
@@ -7,44 +7,39 @@ downloads. Auditing runs on the local CPU and costs $0 in provider calls.
 
 ## Install on a clean machine
 
-Use a terminal with Python 3.11 or newer, Git and curl. The package supports
-Python 3.10 and newer. These commands use a POSIX shell on macOS or Linux.
+Use a terminal with Python 3.11 or newer and curl. The package supports
+Python 3.10–3.13. These commands use a POSIX shell on macOS or Linux.
 
 On Ubuntu 24.04, install the prerequisites first.
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y python3 python3-venv python3-pip git curl ca-certificates
+sudo apt-get install -y python3 python3-venv python3-pip curl ca-certificates
 ```
 
 On macOS, install Python 3.11 or newer using a
 [python.org macOS installer](https://www.python.org/downloads/macos/) and run
-the installer's `Install Certificates.command`. Run `xcode-select --install` to
-install Apple's command-line tools, which supply Git. macOS supplies curl.
-Finish these installers before continuing.
+the installer's `Install Certificates.command`. macOS supplies curl.
+Finish the installer before continuing.
 
 ```sh
 python3 --version
-git --version
 curl --version
-git clone https://github.com/getstepdown/stepdown.git
-cd stepdown
+mkdir stepdown-audit && cd stepdown-audit
 python3 -m venv .venv
 . .venv/bin/activate
-python -m pip install '.[embed]'
+python -m pip install "stepdown[embed]"
 stepdown audit --help
 ```
 
-Install from this checkout to get the audit CLI. The `embed` extra
-installs ONNX Runtime and tokenizers. Allow at least 2 GiB of free disk for the
+The `embed` extra installs ONNX Runtime and tokenizers. Allow at least 2 GiB of free disk for the
 environment, encoder, reports and a single task's two compiled artifacts.
-More tasks and retained runs require additional space. Record the checkout
-with `git rev-parse HEAD` and installed dependencies with `python -m pip freeze`
-when reproducing an audit later.
+More tasks and retained runs require additional space. Record the installed
+version and dependencies with `python -m pip freeze` when reproducing an audit later.
 
 ## Download and verify the encoder
 
-Run from the repository root with the virtual environment active. The two
+Run from the `stepdown-audit` folder with the virtual environment active. The two
 files total about 128 MiB. The revision and SHA-256 values are pinned.
 
 ```sh
@@ -78,7 +73,7 @@ Both encoder files and the `embed` check should say `[ok]`. Checks for optional
 extras may say `[optional]`. A checksum warning needs investigation before
 auditing. The encoder is BAAI/bge-small-en-v1.5, an English embedding model.
 
-Before the first audit and in each new terminal, return to the checkout and
+Before the first audit and in each new terminal, return to that folder and
 apply these settings.
 
 ```sh
@@ -92,7 +87,7 @@ export VECLIB_MAXIMUM_THREADS=1
 The native BLAS limits make runtime more predictable. ONNX uses two CPU threads
 by default. Audits load the provisioned files locally.
 
-## Audit a prospect's export in one command
+## Audit an export in one command
 
 Use a stable local copy of the export containing request text and a finite
 classification label for each completed request. JSONL contains one record per
@@ -101,7 +96,7 @@ line. A `.json` file can contain an array or an object with a `data`,
 `input` and `output` columns.
 
 The commands below use an illustrative historical teacher cost of $0.004 per
-request and 1,000,000 monthly calls. Replace both numbers with the prospect's
+request and 1,000,000 monthly calls. Replace both numbers with your own
 measured cost and volume. These flags supply arithmetic inputs to the savings
 estimate. The default shadow rate is 2% and local cost is $0 per request. Supply
 `--local-cost-per-call` when accounting for local compute costs.
@@ -110,20 +105,20 @@ OpenAI chat request/response logs contain `messages` or `request.messages` and
 `response.choices[0].message.content`. The last user message supplies the input.
 
 ```sh
-stepdown audit /path/to/prospect-openai.jsonl --format openai \
+stepdown audit /path/to/export-openai.jsonl --format openai \
   --teacher-cost-per-call 0.004 --monthly-calls 1000000 \
-  --encoding-cache .stepdown/cache/prospect-openai \
-  --out audits/prospect-openai-run1
+  --encoding-cache .stepdown/cache/export-openai \
+  --out audits/export-openai-run1
 ```
 
 Anthropic logs contain paired `request.messages`, optional `request.system`,
 and `response.content` text blocks with `response.stop_reason`.
 
 ```sh
-stepdown audit /path/to/prospect-anthropic.jsonl --format anthropic \
+stepdown audit /path/to/export-anthropic.jsonl --format anthropic \
   --teacher-cost-per-call 0.004 --monthly-calls 1000000 \
-  --encoding-cache .stepdown/cache/prospect-anthropic \
-  --out audits/prospect-anthropic-run1
+  --encoding-cache .stepdown/cache/export-anthropic \
+  --out audits/export-anthropic-run1
 ```
 
 Langfuse generation observations contain `input` and `output`, with task/prompt
@@ -131,10 +126,10 @@ metadata such as `name`, `promptName` and `promptVersion`. `input` can be messag
 objects or a string. A flat string output is treated as the label.
 
 ```sh
-stepdown audit /path/to/prospect-langfuse.jsonl --format langfuse \
+stepdown audit /path/to/export-langfuse.jsonl --format langfuse \
   --teacher-cost-per-call 0.004 --monthly-calls 1000000 \
-  --encoding-cache .stepdown/cache/prospect-langfuse \
-  --out audits/prospect-langfuse-run1
+  --encoding-cache .stepdown/cache/export-langfuse \
+  --out audits/export-langfuse-run1
 ```
 
 The CLI requires `--teacher-cost-per-call`, `--monthly-calls` and `--out`.
@@ -182,7 +177,7 @@ training-derived data, and the optional cache contains embeddings of the logs.
 
 ## Read the results
 
-Open `audits/prospect-openai-run1/report.md` for the readable report.
+Open `audits/export-openai-run1/report.md` for the readable report.
 `report.json` contains the complete machine-readable results. The same layout
 applies to the other commands.
 
@@ -214,13 +209,13 @@ monthly calls × coverage ×
 (teacher cost per call × (1 − shadow rate) − local cost per call)
 ```
 
-It assumes the prospect's monthly traffic mix matches the audited group. The
+It assumes your monthly traffic mix matches the audited group. The
 monthly volume is applied to each group individually. For a multi-task export,
 use the actual per-task volumes to calculate combined savings, or audit separate
 task exports with their own `--monthly-calls`. Summing all groups' displayed
 savings with a shared total volume overstates the opportunity.
 
-Compare the certificate against the labels the prospect trusts. Measuring
+Compare the certificate against labels you trust. Measuring
 agreement with exported labels inherits their quality. Changes in production
 traffic require monitoring and fresh calibration.
 
@@ -230,8 +225,8 @@ inside task subdirectories when there are multiple groups. A group below the
 artifact using its relative path from `steps[].budgets[].artifact` in JSON.
 
 ```sh
-stepdown report audits/prospect-openai-run1/compiled-eps-0.03
-stepdown doctor --artifact audits/prospect-openai-run1/compiled-eps-0.03
+stepdown report audits/export-openai-run1/compiled-eps-0.03
+stepdown doctor --artifact audits/export-openai-run1/compiled-eps-0.03
 ```
 
 ## Expected runtime
@@ -260,16 +255,16 @@ Expanded fixtures put the label word directly in each request. Their main
 group certified 100% code coverage at 3% and zero coverage at 1%, across all
 three seeds. The one-row second task certified zero coverage. These timings
 exercise import, encoding, compilation and report writing on simple synthetic
-traffic. Reserve additional time for prospect files with more varied text
+traffic. Reserve additional time for exports with more varied text
 and embedding-model training.
 
-For a new 1,000–5,000-row prospect export, reserve 5–20 minutes for the first
+For a new 1,000–5,000-row export, reserve 5–20 minutes for the first
 embedding audit until a same-machine measurement is available. This is an
 operational allowance. Multiple groups and long inputs can take longer.
 
 ## Reproduce the fixture check
 
-Copy the checked-in synthetic fixtures to a temporary directory and generate
+From a source checkout, copy the synthetic fixtures to a temporary directory and generate
 the expanded logs there, keeping reports and caches outside the checkout.
 
 ```sh

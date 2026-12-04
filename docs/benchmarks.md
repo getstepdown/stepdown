@@ -1,9 +1,9 @@
 # Benchmark methodology and current results
 
-The [real-LLM teacher results](../results/real-teacher/summary.md) use
+The [real-LLM teacher results](https://github.com/getstepdown/stepdown/blob/main/results/real-teacher/summary.md) use
 **Gemini 3.5 Flash-Lite** on Banking77 and CLINC150: full size, targets 1%/3%,
 and three seeds, using a Free Tier project with billing disabled ($0 API spend).
-The [per-seed data and protocol](../results/real-teacher/summary.json) record
+The [per-seed data and protocol](https://github.com/getstepdown/stepdown/blob/main/results/real-teacher/summary.json) record
 model revisions, coverage, disagreement with the LLM, true-label error and
 unseen-class fallback. These are measurements against frozen cached teacher
 answers, not fresh independently sampled API calls. Conditional means state
@@ -11,9 +11,9 @@ when fewer than three seeds certified any answers. Latency is not reported
 because batched routing timings are not per-request measurements.
 
 Fast smoke results and the main TRACER comparison are **dev only,
-label-as-teacher**. The separate [local-LLM pilot](../benchmarks/LOCAL_TEACHER.md)
+label-as-teacher**. The separate [local-LLM pilot](https://github.com/getstepdown/stepdown/blob/main/benchmarks/LOCAL_TEACHER.md)
 uses open weights and records its model name/revision.
-[The round-two smoke report](../results/dev/r2-smoke/summary.md) exercises the merged core with a certified local answer,
+[The round-two smoke report](https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-smoke/summary.md) exercises the merged core with a certified local answer,
 including compile, public evaluate, route and artifact save/load. Its synthetic
 fixture is a plumbing/regression check, not a general accuracy claim.
 
@@ -24,15 +24,15 @@ request-level core and keep label-teacher results marked **dev only**.
 ## Current-main rerun and TRACER seed correction
 
 The completed comparison pins **dc2acf02346d62e803d7d75ff403db31ae83cdf1**,
-and reports [versioned results](../results/r2-vs-tracer-main-dc2acf0/accepted-error.md)
-and [per-seed novel-class failures](../results/r2-vs-tracer-main-dc2acf0/novel-class.md).
+and reports [versioned results](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/accepted-error.md)
+and [per-seed novel-class failures](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/novel-class.md).
 The comparison and generalization matrix are complete. The old comparison below
 uses frozen core efdb948 and is historical, not evidence about current main.
 The old 50-seed study is retained with that version; this refresh reruns the
 comparison's Stepdown side (three seeds) and the remaining generalization matrix.
 
-The [TRACER seed audit](../results/dev/r2-tracer-seed-audit/summary.md)
-([partition hashes](../results/dev/r2-tracer-seed-audit/summary.json)) confirms
+The [TRACER seed audit](https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-tracer-seed-audit/summary.md)
+([partition hashes](https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-tracer-seed-audit/summary.json)) confirms
 TRACER 0.3.3 accepts and records FitConfig.seed but does not forward it to the
 fitter. Subsampling, splits and model RNGs remain at 42. With stable full-size
 input order, the old IID rows repeat **one effective split**. Their zero standard
@@ -58,7 +58,7 @@ counts come directly from each TRACER configuration's per-input evaluation.
 
 CLINC150 coverage is **40.2% of all 5,500 test rows, about 49% of the
 4,500 in-scope rows**, at both 1% and 3% targets (seeds 0/1/2). Older coverage
-headlines are superseded. The [in-scope versus OOS error table](../results/r2-vs-tracer-main-dc2acf0/scope-breakdown.md)
+headlines are superseded. The [in-scope versus OOS error table](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/scope-breakdown.md)
 reports accepted counts and wrong-answer rates per seed beside TRACER. Stepdown
 uses original request logs; TRACER uses separately labelled reviewer
 refit. At 1%, seed 2, the refit accepted one fewer row than the original checkpoint;
@@ -70,7 +70,7 @@ single-label training log that cannot pass this task. All three seeds hid the sa
 class: **spam** for SMS and **positive** for sentiment. Those rows are archived
 as unscored, excluded from aggregates and guards; subset-to-full remains scored.
 GoEmotions is outside scored results: **multi-label not supported yet**. Its old
-powerset results are [preserved as unscored artifacts](../results/dev/r2-main-dc2acf0/unscored/goemotions-matrix/summary.md),
+powerset results are [preserved as unscored artifacts](https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-main-dc2acf0/unscored/goemotions-matrix/summary.md),
 and zero coverage is neither a success nor a scored failure.
 
 The empirical unseen-class fallback finding for Banking77 and CLINC150 is
@@ -82,7 +82,7 @@ must not be generalized to every dataset.
 
 ## Failures: unseen classes and subset-to-full shift
 
-The [full-size TRACER comparison: novel-class failures](../results/r2-vs-tracer/novel-class.md)
+The [full-size TRACER comparison: novel-class failures](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer/novel-class.md)
 is a separate first-class panel for **both unseen-class and subset-to-full**,
 with seeds 0/1/2 at matched error targets 1% and 3%, on Banking77 and CLINC150.
 It reports novel-input counts, local coverage, wrong local answers divided by
@@ -100,13 +100,13 @@ for the no-GBT TRACER profile (dev only, label-as-teacher):
 
 Every local answer in these novel-class panels was wrong for **both** systems;
 Stepdown reduces the observed failure frequency but does not eliminate it.
-The [per-seed aggregate evidence](../results/r2-vs-tracer/novel-class.json)
+The [per-seed aggregate evidence](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer/novel-class.json)
 separates profiles, datasets and targets. These observations do not establish a
 population guarantee under shift. TRACER parity .97 maps to epsilon 3%; its
 internal alpha=.1 differs from Stepdown delta=.05. The recovery skips GBT and
 fits only the requested frontier; this is not an unmodified-default comparison.
 
-The [completed novel-class panel](../results/r2-vs-tracer-main-dc2acf0/novel-class.md)
+The [completed novel-class panel](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/novel-class.md)
 is the primary source for the order-seeded comparison. Older subset-to-full
 checkpoints retained only mixed-population aggregates and cannot establish
 novel-input acceptance. Replays are labelled separately: matching aggregate
@@ -114,7 +114,7 @@ counts alone cannot prove identical original per-input decisions. No raw text
 is committed.
 
 
-The [current merged-core smoke table](../results/dev-smoke/summary.csv) uses a
+The [current merged-core smoke table](https://github.com/getstepdown/stepdown/blob/main/results/dev-smoke/summary.csv) uses a
 synthetic fixture, 300 logged examples, epsilon 3%, and seeds 0/1/2. These are
 **dev only, label-as-teacher** observations, not real-LLM evidence.
 
@@ -130,7 +130,7 @@ cases. That is an observed finite-test exceedance, not an estimate proving a
 population-bound violation probability. Conversely, Stepdown's zero acceptance
 must not be presented as a successful low-error replacement: its cheap error is
 undefined and its fallback cost remains. The IID smoke case does not erase these
-failures. The [full report](../results/dev-smoke/summary.md) includes all methods.
+failures. The [full report](https://github.com/getstepdown/stepdown/blob/main/results/dev-smoke/summary.md) includes all methods.
 
 Both stress cases change the input population. The compile-time calibration
 claim does not cover that shift. This historical smoke table uses core
@@ -138,7 +138,7 @@ claim does not cover that shift. This historical smoke table uses core
 
 Datasets use official held-out test splits and immutable checksum-verified
 sources. Banking77 and CLINC150 licenses and attribution are in
-[LICENSES.md](../benchmarks/datasets/LICENSES.md). AG News is skipped because rights
+[LICENSES.md](https://github.com/getstepdown/stepdown/blob/main/benchmarks/datasets/LICENSES.md). AG News is skipped because rights
 are unclear. CLINC includes OOS in the ordinary distribution, and a separate OOS
 stress removes it from logs. Validation data is not used. Normalized test overlaps
 are removed from train before seeded shuffling. Logged sizes are random samples,
@@ -190,7 +190,7 @@ noise from actual population-risk violations.
 
 ## Local-LLM pilot: a weak teacher and zero useful coverage
 
-The [new Banking77 pilot](../results/local-qwen-banking77-pilot/summary.md) names
+The [new Banking77 pilot](https://github.com/getstepdown/stepdown/blob/main/results/local-qwen-banking77-pilot/summary.md) names
 `mlx-community/Qwen3-1.7B-4bit` at revision
 `3b1b1768f8f8cf8351c712464f906e86c2b8269e`. It ran on the laptop using MLX,
 with **$0 API spend**, 200 logs per configuration from a seeded 300-example
@@ -200,7 +200,7 @@ used only for evaluation. The model's constrained greedy labels are the teacher.
 The local teacher gets **21/60 labels correct (35% accuracy)**. Stepdown answers
 **0% cheaply** at the 3% disagreement budget in IID and both shift cases. The 200-log pilot is below the certification sample requirement by construction.
 It tests the teacher adapter, and is not evidence about Stepdown coverage.
-The [CSV](../results/local-qwen-banking77-pilot/summary.csv) retains all baselines
+The [CSV](https://github.com/getstepdown/stepdown/blob/main/results/local-qwen-banking77-pilot/summary.csv) retains all baselines
 and ground-truth errors. Dollar savings are undefined for a zero-API-cost teacher;
 reports show local call avoidance instead. The small shared test set does not
 establish population accuracy or a bound-violation probability.
@@ -211,8 +211,8 @@ request-weighted calibration. This small pilot does not support a coverage headl
 
 ## Round-two evidence status
 
-[Generalization matrix and scale studies](../results/r2-generalization/summary.md)
-and [matched competitor studies](../results/r2-vs-tracer/summary.md) explicitly mark
+[Generalization matrix and scale studies](https://github.com/getstepdown/stepdown/blob/main/results/r2-generalization/summary.md)
+and [matched competitor studies](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer/summary.md) explicitly mark
 incomplete jobs. Missing cells are not zeros or inferred wins. The new smoke uses
 1,800 logs and asserts nonzero IID coverage; the 300-log failure table above is
 retained as historical core `97fe6df` evidence, not a claim about today's core.

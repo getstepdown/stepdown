@@ -27,7 +27,7 @@ force-add ignored content. Commit only aggregate tables/plots after checking
 that labels, filenames and report text do not themselves reveal private data.
 
 This document describes expected practices and known gaps, not a security audit.
-For vulnerability reporting, see [SECURITY.md](../SECURITY.md).
+For vulnerability reporting, see [SECURITY.md](https://github.com/getstepdown/stepdown/blob/main/SECURITY.md).
 
 Artifacts can contain normalized training text in exact-match tables and per-input
 feature vectors/vocabulary in novelty and model files. Treat artifacts as sensitive

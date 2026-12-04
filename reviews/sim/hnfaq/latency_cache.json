@@ -1,0 +1,27 @@
+{
+ "stepdown": "0.1.0",
+ "python": "3.11.17",
+ "cpu": "arm",
+ "n_train": 9978,
+ "n_test": 3080,
+ "exact_cache_hit_rate_test": 0.0,
+ "distinct_train_inputs_share": 0.9970936059330527,
+ "tfidf": {
+  "coverage": 0.0,
+  "routed": 1000,
+  "local_share": 0.0,
+  "p50_ms": 0.007,
+  "p95_ms": 0.016,
+  "p99_ms": 0.025,
+  "note": "single-request route() wall time incl. fallback lookup (an in-memory dict, not an LLM call)"
+ },
+ "tfidf+bge": {
+  "coverage": 0.5746742398930839,
+  "routed": 1000,
+  "local_share": 0.584,
+  "p50_ms": 6.94,
+  "p95_ms": 16.918,
+  "p99_ms": 28.57,
+  "note": "single-request route() wall time incl. fallback lookup (an in-memory dict, not an LLM call)"
+ }
+}

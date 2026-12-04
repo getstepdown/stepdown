@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 300" width="760" height="300" role="img" aria-label="How Stepdown handles one request">
+<title>How Stepdown handles one request: exact match, then phrase rule, then small model; anything they decline goes to your LLM. Local routes are switched on only if held-out logs show they fit your error budget.</title>
+<text x="18.0" y="28.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="15" font-weight="400" fill="#9198a1" text-anchor="start">request</text>
+<line x1="48" y1="38" x2="48" y2="55" stroke="#9198a1" stroke-width="2" stroke-linecap="round"/><polygon points="43,54 53,54 48,62" fill="#9198a1"/>
+<rect x="18" y="64" width="150" height="76" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="32.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc" text-anchor="start">1  Exact match</text>
+<text x="32.0" y="118.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">seen before</text>
+<line x1="168" y1="102.0" x2="201" y2="102.0" stroke="#9198a1" stroke-width="2" stroke-linecap="round"/><polygon points="200,97.0 200,107.0 208,102.0" fill="#9198a1"/>
+<text x="188.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">no</text>
+<line x1="93.0" y1="140" x2="93.0" y2="189" stroke="#3987e5" stroke-width="2.5" stroke-linecap="round"/><polygon points="88.0,188 98.0,188 93.0,196" fill="#3987e5"/>
+<text x="101.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">yes</text>
+<rect x="208" y="64" width="150" height="76" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="222.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc" text-anchor="start">2  Phrase rule</text>
+<text x="222.0" y="118.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">rule + model agree</text>
+<line x1="358" y1="102.0" x2="391" y2="102.0" stroke="#9198a1" stroke-width="2" stroke-linecap="round"/><polygon points="390,97.0 390,107.0 398,102.0" fill="#9198a1"/>
+<text x="378.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">no</text>
+<line x1="283.0" y1="140" x2="283.0" y2="189" stroke="#3987e5" stroke-width="2.5" stroke-linecap="round"/><polygon points="278.0,188 288.0,188 283.0,196" fill="#3987e5"/>
+<text x="291.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">yes</text>
+<rect x="398" y="64" width="150" height="76" rx="10" fill="#151b23" stroke="#3d444d" stroke-width="1.5"/>
+<text x="412.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc" text-anchor="start">3  Small model</text>
+<text x="412.0" y="118.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">confident, familiar</text>
+<line x1="548" y1="102.0" x2="581" y2="102.0" stroke="#9198a1" stroke-width="2" stroke-linecap="round"/><polygon points="580,97.0 580,107.0 588,102.0" fill="#9198a1"/>
+<text x="568.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="middle">no</text>
+<line x1="473.0" y1="140" x2="473.0" y2="189" stroke="#3987e5" stroke-width="2.5" stroke-linecap="round"/><polygon points="468.0,188 478.0,188 473.0,196" fill="#3987e5"/>
+<text x="481.0" y="166.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" font-weight="400" fill="#9198a1" text-anchor="start">yes</text>
+<rect x="588" y="64" width="150" height="76" rx="10" fill="#151b23" stroke="#ec6d4e" stroke-width="2"/>
+<text x="602.0" y="94.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="17" font-weight="600" fill="#f0f6fc" text-anchor="start">Your LLM</text>
+<text x="602.0" y="118.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">everything else</text>
+<rect x="18" y="196" width="530" height="56" rx="10" fill="#0d2744" stroke="#3987e5" stroke-width="1.5"/>
+<text x="34.0" y="221.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="16" font-weight="600" fill="#f0f6fc" text-anchor="start">Answered locally, in milliseconds</text>
+<text x="34.0" y="242.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">each route is on only if held-out logs show it fits your error budget</text>
+<text x="590.0" y="221.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">A sample of local</text>
+<text x="590.0" y="239.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">answers is spot-checked</text>
+<text x="590.0" y="257.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">against the LLM</text>
+<text x="18.0" y="288.0" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" font-weight="400" fill="#9198a1" text-anchor="start">Routes that start to disagree with the LLM are switched off.</text>
+</svg>

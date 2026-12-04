@@ -2,6 +2,7 @@
 
 import asyncio
 from concurrent.futures import ThreadPoolExecutor
+from concurrent.futures import TimeoutError as FutureTimeoutError
 from dataclasses import replace
 from random import Random
 from threading import Event
@@ -506,7 +507,7 @@ def test_hung_fallback_cannot_starve_other_steps():
     first.configure_fallback(timeout=0.05, max_concurrency=1)
     second.configure_fallback(timeout=0.3, max_concurrency=1)
     try:
-        with pytest.raises(TimeoutError):
+        with pytest.raises(FutureTimeoutError):
             first.route("out of scope")
         assert started.is_set()
         assert second.route("out of scope").answer == "fast"

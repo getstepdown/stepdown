@@ -3,7 +3,7 @@
 `stepdown audit` reads native, OpenAI, Anthropic, Langfuse, LangSmith and
 OTel exports locally. See the [audit runbook](RUNBOOK_AUDIT.md) for installation,
 encoder checks, field selection, dropped-row accounting and report interpretation.
-The [synthetic fixtures](../examples/fixtures/README.md) exercise these formats
+The [synthetic fixtures](https://github.com/getstepdown/stepdown/blob/main/examples/fixtures/README.md) exercise these formats
 without API keys. Examples 05–07 separately demonstrate explicit prompt selection,
 recording and compilation using public APIs.
 
@@ -59,7 +59,7 @@ This compiles existing labels locally, without a provider call. A calibration
 report is not a held-out or production savings audit. Independent future-like
 evaluation, shadow cost and representative repeat rates still matter.
 
-The [synthetic audit validation](../results/dev/r2-audit-validation/summary.md)
+The [synthetic audit validation](https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-audit-validation/summary.md)
 covers all six fixture formats. The LangSmith map fixture requires
 `--output-field outputs.output`; default parsing fails with counted
 structured-output errors. This checks the supplied fixture schemas, not every
