@@ -26,6 +26,8 @@ $ stepdown report build/ticket-intent
 <figcaption>A real run on 9,978 Banking77 logs, sped up 4×. The compiled step answers 57.47% of held-out requests locally with a certified upper bound of 1.00% disagreement.</figcaption>
 </figure>
 
+Want to know how much of your LLM spend Stepdown could cut? [Get a free audit](cost-audit.md).
+
 ## What it does
 
 | Stepdown does | Stepdown does not |

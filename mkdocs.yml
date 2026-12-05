@@ -45,6 +45,7 @@ nav:
       - Quickstart: quickstart.md
       - Audit your logs: RUNBOOK_AUDIT.md
       - Preparing exports: audit.md
+      - Cost audit: cost-audit.md
   - Integrations:
       - Overview: integrations.md
       - OpenAI: integration-openai.md
