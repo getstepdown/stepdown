@@ -46,6 +46,8 @@ nav:
       - Audit your logs: RUNBOOK_AUDIT.md
       - Preparing exports: audit.md
       - Cost audit: cost-audit.md
+      - Why is coverage low?: why.md
+      - Log label probabilities: probabilities.md
   - Integrations:
       - Overview: integrations.md
       - OpenAI: integration-openai.md

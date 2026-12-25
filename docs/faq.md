@@ -70,7 +70,11 @@ Gemini Flash-Lite labelled 14.5% of near-duplicate Banking77 pairs differently
 temperature 0. No local model can agree with a teacher that disagrees with
 itself, so less was certified: 0–34% on Banking77 and 17–32% on CLINC150 across
 seeds. A synthetic teacher that was 5% wrong but consistent got 58–61%, the same
-as clean labels. The limit is the LLM's consistency, not its accuracy. See
+as clean labels. So accuracy is not the limit. Consistency is part of it, but a
+temperature-0 LLM can repeat itself perfectly and still be hard to copy: the
+requests a local model gets wrong are mostly the ones where the LLM's own
+probability was split. Run [`stepdown why`](why.md) to see which applies to you,
+and [log probabilities](probabilities.md) to recover some coverage. See
 [Real-LLM results](real-llm.md).
 
 ## Isn't this just kNN with extra steps?

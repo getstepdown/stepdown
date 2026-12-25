@@ -26,6 +26,7 @@ from .calibrate import (
     semantic_candidates,
 )
 from .config import EMBEDDING
+from .diagnosis import balance_warning
 from .errors import NotEnoughData
 from .gate import (
     NoveltyGate,
@@ -35,6 +36,7 @@ from .gate import (
     score_prediction,
 )
 from .monitor import LogEvent, ShadowMonitor
+from .probabilities import read, strip
 from .report import CompileReport, TierStats
 from .runtime import CompiledStep
 from .split import group_records, split_records
@@ -63,6 +65,9 @@ def _data_hash(records: Sequence[Record]) -> str:
         digest.update(
             json.dumps([row.input, row.output], ensure_ascii=True).encode("ascii") + b"\n"
         )
+        probabilities = read(row)
+        if probabilities is not None:
+            digest.update(json.dumps(probabilities, sort_keys=True).encode("ascii") + b"\n")
     return digest.hexdigest()
 
 
@@ -336,6 +341,7 @@ def compile_step(
     certification: str = "joint",
     field_errors: Mapping[str, float] | None = None,
     async_fallback: AsyncTeacher | None = None,
+    use_probabilities: bool = True,
     _prepared_encoder: LocalEncoder | None = None,
     _training_plans: _TrainingPlans | None = None,
 ) -> CompiledStep:
@@ -344,6 +350,9 @@ def compile_step(
     For short logs, `small_data="max_power"` starts at the training estimate
     with the highest certification power. For repetitive logs,
     `small_data="exact_first"` can select and test only the exact table.
+
+    If rows carry label probabilities, the local model trains toward them unless
+    `use_probabilities=False`. Certification always uses the logged answers.
 
     Example:
         `compiled = compile_step("tickets", store, fallback=teacher, seed=3)`
@@ -362,6 +371,8 @@ def compile_step(
     if small_data not in (None, "max_power", "exact_first"):
         raise ValueError("Use small_data='exact_first', 'max_power', or leave it unset.")
     rows = [row if isinstance(row, Record) else Record(*row) for row in records]
+    if not use_probabilities:
+        rows = strip(rows)
     missing_labels = 0
     if output_schema is None and (certification != "joint" or field_errors is not None):
         raise ValueError("Structured certification options require output_schema.")
@@ -583,6 +594,15 @@ def compile_step(
         else target_error
     )
     warnings = []
+    probability_rows = sum(read(row) is not None for row in train)
+    if probability_rows:
+        warnings.append(
+            f"The local model trained toward logged label probabilities on {probability_rows:,} "
+            f"of {len(train):,} training rows. Certification used the logged answers."
+        )
+    balance = balance_warning([row.output for row in rows])
+    if balance is not None:
+        warnings.append(balance)
     if missing_labels:
         warnings.append(f"{missing_labels} declared output labels have zero logged requests.")
     if code_enabled and rule_thresholds is not None:

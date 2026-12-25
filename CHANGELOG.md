@@ -1,5 +1,20 @@
 # Changelog
 
+## 0.2.0
+
+- **Fixed:** the embedding tier failed on every new install, because `tokenizers`
+  1.0 removed methods it uses. `stepdown[embed]` now requires `tokenizers<1`.
+- Train the local model on logged label probabilities. Return
+  `sd.Answer(label, probabilities)` from a teacher, or convert an API response with
+  `sd.from_top_logprobs`. Confidence is rescaled on training rows so thresholds
+  still track agreement. Certification uses the logged answers only. Turn it off
+  with `use_probabilities=False` or `--ignore-probabilities`.
+- Add `stepdown why` and `sd.diagnose_log`, which explain what limits coverage.
+- Warn when a log looks class-balanced or capped per label. The certificate would
+  describe that mix, not your traffic.
+- Support scikit-learn 1.10 without deprecation warnings.
+- Publish to PyPI from GitHub releases through trusted publishing.
+
 ## 0.1.0
 
 - Added a local teacher wrapper and JSONL and SQLite logs.

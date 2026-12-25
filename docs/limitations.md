@@ -38,12 +38,13 @@ labels in place of an LLM unless they say otherwise.
   about 94%. [Source](benchmarks.md#review-corrections-current-main-dev-only-label-as-teacher)
 - **Multi-label tasks aren't supported.** A tag set is treated as one whole
   label, with no per-tag guarantee. [Source](https://github.com/getstepdown/stepdown/blob/main/reviews/stage-bc-dc2acf0.md#3-goemotions)
-- **Coverage depends on how consistent your LLM is.** Stepdown can only answer
+- **Coverage depends on how consistent and how sure your LLM is.** Stepdown can only answer
   locally where the LLM answers similar requests the same way. With Gemini
   Flash-Lite as teacher, coverage fell to 0–34% on Banking77 and 17–32% on
   CLINC150 across seeds, against 40–61% with dataset labels. The budget still held.
-  A stronger model, defined labels or a more consistent prompt raise the ceiling;
-  Stepdown can't. [Source](https://github.com/getstepdown/stepdown/blob/main/reviews/pr-64.md#3-why-did-coverage-collapse)
+  Clearer label definitions, a stronger model or
+  [logged probabilities](probabilities.md) can help; [`stepdown why`](why.md) shows
+  what is in the way. [Source](https://github.com/getstepdown/stepdown/blob/main/reviews/pr-64.md#3-why-did-coverage-collapse)
 - **Results are dev-only.** The main results use dataset labels as the teacher.
   The one real-LLM result is a cheap model on two public intent datasets, with
   frozen cached answers, not live traffic. [Source](https://github.com/getstepdown/stepdown/blob/main/results/real-teacher/summary.md)

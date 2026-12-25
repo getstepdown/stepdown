@@ -110,9 +110,20 @@ coverage on real intent data. The [quickstart guide](https://getstepdown.github.
 shows how to fetch the embedding model and compile your own logs. To check an
 export without writing code, run [`stepdown audit`](https://getstepdown.github.io/stepdown/RUNBOOK_AUDIT/).
 
+### Get more coverage
+
+- **Log your LLM's label probabilities.** Return `sd.Answer(label, probabilities)`
+  from your teacher and the local model trains on them. With four small open LLMs,
+  coverage at a 1% budget rose from 0–6% to 0–21% (mean of 10 splits); one of eight
+  settings got slightly worse. The certificate still checks answers only.
+  [How and numbers](https://getstepdown.github.io/stepdown/probabilities/)
+- **Ask why it is low.** `stepdown why logs.jsonl` tells you whether the problem is
+  too few rows, a class-balanced log, or an LLM that is unsure or contradicts itself.
+  [Guide](https://getstepdown.github.io/stepdown/why/)
+
 ## Limitations
 
-- **Coverage depends on how consistent your LLM is.** With Gemini Flash-Lite it
+- **Coverage depends on how consistent and how sure your LLM is.** With Gemini Flash-Lite it
   fell to 0–34% on Banking77 and 17–32% on CLINC150 across seeds. The budget held.
 - **It needs data.** With 1,000 logged calls nothing was certified. Plan on about
   10,000 logged calls per step.

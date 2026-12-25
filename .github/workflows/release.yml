@@ -1,0 +1,42 @@
+# Publishes to PyPI when a GitHub release is published. It uses PyPI trusted
+# publishing, so no token is stored here. One-time setup on pypi.org: project
+# "stepdown" > Publishing > add GitHub publisher (this repository, release.yml,
+# environment "pypi").
+name: release
+on:
+  release:
+    types: [published]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Check that the tag matches the package version
+        run: |
+          version=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' src/stepdown/__init__.py)
+          test "v$version" = "$GITHUB_REF_NAME"
+      - run: python -m pip install -e '.[dev]' build twine
+      - run: pytest -q
+      - run: python -m build
+      - run: twine check --strict dist/*
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dist
+          path: dist/
+  publish:
+    needs: build
+    runs-on: ubuntu-latest
+    environment: pypi
+    permissions:
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: dist
+          path: dist/
+      - uses: pypa/gh-action-pypi-publish@release/v1

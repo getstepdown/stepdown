@@ -8,6 +8,7 @@ from pathlib import Path
 from time import perf_counter
 from typing import TYPE_CHECKING, Any
 
+from .probabilities import KEY, Answer
 from .store import LogStore, Record, open_store
 
 if TYPE_CHECKING:
@@ -58,6 +59,9 @@ class Step:
     ) -> Record:
         if self._redact is not None:
             text = self._redact(text)
+        if isinstance(answer, Answer):
+            meta = {**(meta or {}), KEY: answer.probabilities}
+            answer = str.__str__(answer)
         return Record(text, answer, meta={} if meta is None else meta)
 
     def _log(self, text: str, answer: str, meta: dict[str, object]) -> None:
@@ -71,7 +75,10 @@ class Step:
         return answer
 
     def record(self, pairs: Pairs) -> None:
-        """Bulk import teacher pairs, for example `classifier.record([("refund", "billing")])`."""
+        """Bulk import teacher pairs, for example `classifier.record([("refund", "billing")])`.
+
+        Use `Answer(label, probabilities)` as the label to log probabilities too.
+        """
         self._store.extend(self._make_record(text, label) for text, label in pairs)
 
     def compile(
@@ -88,6 +95,7 @@ class Step:
         certification: str = "joint",
         field_errors: Mapping[str, float] | None = None,
         async_fallback: AsyncTeacher | None = None,
+        use_probabilities: bool = True,
     ) -> CompiledStep:
         """Compile the log, for example `classifier.compile(target_error=0.03, seed=7)`."""
         from .compiler import compile_step
@@ -107,6 +115,7 @@ class Step:
             certification=certification,
             field_errors=field_errors,
             async_fallback=async_fallback,
+            use_probabilities=use_probabilities,
             log=self._log,
         )
 

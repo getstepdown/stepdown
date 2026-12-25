@@ -2,22 +2,26 @@
 
 from .artifact import load
 from .compiler import compile_step
+from .diagnosis import Diagnosis, diagnose_log
 from .errors import Abstain, ArtifactVersionError, NotEnoughData
 from .evaluate import EvalResult, evaluate
 from .monitor import ShadowMonitor
+from .probabilities import Answer, from_top_logprobs
 from .report import CompileReport
 from .runtime import CompiledStep, RouteResult
 from .signature import sign_artifact
 from .step import Step, step
 from .store import JsonlStore, LogStore, Record, SqliteStore
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"
 
 __all__ = [
     "Abstain",
+    "Answer",
     "ArtifactVersionError",
     "CompileReport",
     "CompiledStep",
+    "Diagnosis",
     "EvalResult",
     "JsonlStore",
     "LogStore",
@@ -28,7 +32,9 @@ __all__ = [
     "SqliteStore",
     "Step",
     "compile_step",
+    "diagnose_log",
     "evaluate",
+    "from_top_logprobs",
     "load",
     "sign_artifact",
     "step",

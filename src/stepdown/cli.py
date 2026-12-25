@@ -17,6 +17,7 @@ from pathlib import Path
 from .artifact import _digest, load, read_manifest
 from .audit import AuditCosts, write_audit
 from .compiler import compile_step
+from .diagnosis import diagnose_log
 from .doctor import diagnose
 from .evaluate import evaluate
 from .importers import FORMATS, load_logs
@@ -83,6 +84,18 @@ def _parser() -> argparse.ArgumentParser:
         help="opt into a local embedding cache, with an optional directory",
     )
     compile_cmd.add_argument("--out", type=Path, required=True, help="parent artifact directory")
+    compile_cmd.add_argument(
+        "--ignore-probabilities",
+        action="store_true",
+        help="train on answers alone even if the log has label probabilities",
+    )
+    why = commands.add_parser("why", help="explain what limits local coverage on a log")
+    why.add_argument("logs", type=Path)
+    why.add_argument("--target-error", type=float, default=0.01)
+    why.add_argument("--confidence", type=float, default=0.95)
+    why.add_argument("--seed", type=int, default=0)
+    why.add_argument("--embedding-model", type=Path)
+    why.add_argument("--json", action="store_true")
     report = commands.add_parser("report", help="print the compile report")
     inspect = commands.add_parser("inspect", help="view verified artifact metadata")
     for reader in (report, inspect):
@@ -188,12 +201,23 @@ def _run(args: argparse.Namespace) -> int:
             seed=args.seed,
             embedding_model=args.embedding_model,
             encoding_cache=args.encoding_cache,
+            use_probabilities=not args.ignore_probabilities,
         )
         target = args.out / name
         compiled.save(target)
         print(target)
         if len(compiled.report.label_counts) == 1:
             print("stepdown: One training label found. See the compile report.", file=sys.stderr)
+    elif args.command == "why":
+        configured_model = os.getenv("STEPDOWN_EMBEDDING_MODEL")
+        diagnosis = diagnose_log(
+            list(_existing_store(args.logs)),
+            args.target_error,
+            args.confidence,
+            seed=args.seed,
+            embedding_model=args.embedding_model or configured_model,
+        )
+        print(json.dumps(diagnosis.to_dict(), indent=2) if args.json else diagnosis.to_text())
     elif args.command == "audit":
         _audit(args)
     elif args.command == "sign":

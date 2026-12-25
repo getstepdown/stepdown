@@ -3,18 +3,30 @@
 from collections import Counter
 from collections.abc import Sequence
 from dataclasses import dataclass
+from inspect import signature
 from typing import Any
 
 import numpy as np
 from scipy.sparse import csr_matrix
-from scipy.special import softmax
+from scipy.special import logsumexp, softmax
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.linear_model import LogisticRegression
 from sklearn.pipeline import FeatureUnion
 
 from ..config import EMBEDDING
+from ..probabilities import read, training_targets
 from ..store import Record
 from .embedding import LocalEncoder
+
+CONFIDENCE_FOLDS = 5
+CONFIDENCE_SCALES = tuple(float(value) for value in np.geomspace(0.5, 8.0, 41))
+
+
+def _inverse_penalty(value: float) -> dict[str, float]:
+    """Name the L2 strength as this scikit-learn version expects (`C` became `alpha = 1 / C`)."""
+    if "alpha" in signature(LogisticRegression.__init__).parameters:
+        return {"alpha": 1 / value}
+    return {"C": value}
 
 
 def word_vectorizer(vocabulary: dict[str, int] | None = None) -> TfidfVectorizer:
@@ -71,7 +83,57 @@ class LocalModel:
         char_ngrams: bool = False,
         encoder: LocalEncoder | None = None,
     ) -> "LocalModel | None":
-        """Train on normalized records, e.g. `LocalModel.fit(train, seed=7)`."""
+        """Train on normalized records, e.g. `LocalModel.fit(train, seed=7)`.
+
+        Rows that carry label probabilities train toward those probabilities. The
+        result is then rescaled so that its confidence tracks agreement with the
+        logged answers, which is what the thresholds are about.
+        """
+        model = cls._fit(records, seed, k_min, char_ngrams, encoder)
+        if model is None or model.classifier is None or not any(map(read, records)):
+            return model
+        held = records[::CONFIDENCE_FOLDS]
+        rest = [row for index, row in enumerate(records) if index % CONFIDENCE_FOLDS]
+        probe = cls._fit(rest, seed, k_min, char_ngrams, encoder) if len(held) >= 100 else None
+        if probe is None or probe.classifier is None:
+            return model
+        texts = [row.normalized_input for row in held]
+        semantic = encoder.encode(texts) if encoder is not None else None
+        scale = probe._agreement_scale(texts, semantic, [row.output for row in held])
+        for classifier in (model.classifier, model.semantic_classifier):
+            if classifier is not None:
+                classifier.coef_ = classifier.coef_ * scale
+                classifier.intercept_ = classifier.intercept_ * scale
+        return model
+
+    def _agreement_scale(
+        self, texts: Sequence[str], semantic: Any, answers: Sequence[str]
+    ) -> float:
+        """Choose the logit scale that best predicts held-out answers."""
+        column = {label: index for index, label in enumerate(self.labels)}
+        kept = [index for index, answer in enumerate(answers) if answer in column]
+        if not kept:
+            return 1.0
+        probabilities = self.predict_proba(self.transform(texts), semantic)[kept]
+        logs = np.log(np.clip(probabilities, 1e-300, None))
+        truth = np.asarray([column[answers[index]] for index in kept], dtype=np.intp)
+        rows = np.arange(len(kept))
+
+        def loss(scale: float) -> float:
+            scaled = logs * scale
+            return float(np.mean(logsumexp(scaled, axis=1) - scaled[rows, truth]))
+
+        return float(min(CONFIDENCE_SCALES, key=loss))
+
+    @classmethod
+    def _fit(
+        cls,
+        records: Sequence[Record],
+        seed: int,
+        k_min: int = 5,
+        char_ngrams: bool = False,
+        encoder: LocalEncoder | None = None,
+    ) -> "LocalModel | None":
         if k_min < 1:
             raise ValueError("k_min must be positive.")
         texts = [row.normalized_input for row in records]
@@ -93,22 +155,33 @@ class LocalModel:
         semantic_classifier = None
         labels = tuple(sorted(counts))
         if len(labels) > 1:
+            targets = training_targets(records)
+            weights = None
+            rows: Any = slice(None)
+            if targets is not None:
+                rows, outputs, weights = targets
             classifier = LogisticRegression(
-                C=10, solver="saga", max_iter=2000, tol=1e-3, random_state=seed % (2**32)
+                solver="saga",
+                max_iter=2000,
+                tol=1e-3,
+                random_state=seed % (2**32),
+                **_inverse_penalty(10),
             )
-            classifier.fit(matrix, outputs)
+            classifier.fit(matrix[rows], outputs, sample_weight=weights)
             if encoder is not None:
                 semantic_classifier = LogisticRegression(
-                    C=EMBEDDING.head_c,
                     solver="lbfgs",
                     max_iter=1000,
                     tol=1e-3,
                     random_state=seed % (2**32),
+                    **_inverse_penalty(EMBEDDING.head_c),
                 )
                 # Some BLAS builds raise floating-point flags on finite matmul results.
                 # Check the actual fitted parameters before using them.
                 with np.errstate(divide="ignore", over="ignore", invalid="ignore"):
-                    semantic_classifier.fit(encoder.encode(texts), outputs)
+                    semantic_classifier.fit(
+                        np.asarray(encoder.encode(texts))[rows], outputs, sample_weight=weights
+                    )
                 if not (
                     np.isfinite(semantic_classifier.coef_).all()
                     and np.isfinite(semantic_classifier.intercept_).all()
