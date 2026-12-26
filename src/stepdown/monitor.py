@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import logging
 from collections import deque
 from collections.abc import Callable, Coroutine
 from concurrent.futures import ThreadPoolExecutor
@@ -13,10 +14,11 @@ from threading import Lock
 from typing import Any
 
 from .calibrate import clopper_pearson_lower, clopper_pearson_upper
-from .step import AsyncTeacher, Teacher
+from .step import AsyncTeacher, Teacher, checked_answer
 from .store import ShadowStateStore
 
 LogEvent = Callable[[str, str, dict[str, object]], None]
+_LOGGER = logging.getLogger("stepdown")
 
 
 @dataclass(frozen=True)
@@ -78,6 +80,7 @@ class ShadowMonitor:
         self.on_disable = on_disable
         self._log = log
         self.dispatch = dispatch
+        self._failed_checks = 0
         self._rng = Random(seed)
         self._lock = Lock()
         self._windows: dict[str, deque[bool]] = {}
@@ -219,10 +222,27 @@ class ShadowMonitor:
             return False
         scheduler = self.dispatch if dispatch is None else dispatch
         if scheduler is None:
-            self._check(text, answer, tier)
+            # The local answer is already certified, so a failed check must not lose it.
+            try:
+                self._check(text, answer, tier)
+            except Exception:
+                self._count_failure()
+                _LOGGER.warning(
+                    "A shadow check failed. The local answer was returned.", exc_info=True
+                )
         else:
             scheduler(lambda: self._check(text, answer, tier))
         return True
+
+    @property
+    def failed_checks(self) -> int:
+        """Selected checks that failed, for example because the teacher was unreachable."""
+        with self._lock:
+            return self._failed_checks
+
+    def _count_failure(self) -> None:
+        with self._lock:
+            self._failed_checks += 1
 
     def _selected(self, tier: str) -> bool:
         with self._lock:
@@ -259,7 +279,7 @@ class ShadowMonitor:
 
     def _check(self, text: str, answer: str, tier: str) -> None:
         assert self.teacher is not None
-        teacher_answer = self.teacher(text)
+        teacher_answer = checked_answer(self.teacher(text))
         self._record_observation(text, answer, teacher_answer, tier)
 
     def _label_window(self, label: str) -> tuple[dict[str, float] | None, str]:

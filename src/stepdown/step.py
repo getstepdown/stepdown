@@ -4,9 +4,10 @@ from __future__ import annotations
 
 from collections.abc import Awaitable, Callable, Iterable, Mapping
 from functools import update_wrapper
+from inspect import isawaitable, iscoroutine, iscoroutinefunction
 from pathlib import Path
 from time import perf_counter
-from typing import TYPE_CHECKING, Any
+from typing import TYPE_CHECKING, Any, cast
 
 from .probabilities import KEY, Answer
 from .store import LogStore, Record, open_store
@@ -19,6 +20,34 @@ AsyncTeacher = Callable[[str], Awaitable[str]]
 Pairs = Iterable[tuple[str, str]]
 
 
+def is_async(fn: object) -> bool:
+    """Whether calling `fn` returns a coroutine, for example `is_async(client_call)`."""
+    return iscoroutinefunction(fn) or iscoroutinefunction(getattr(fn, "__call__", None))  # noqa: B004
+
+
+def split_teacher(
+    fallback: Teacher | AsyncTeacher | None, async_fallback: AsyncTeacher | None
+) -> tuple[Teacher | None, AsyncTeacher | None]:
+    """Move an async function passed as `fallback` to the async path."""
+    if fallback is None or not is_async(fallback):
+        return cast("Teacher | None", fallback), async_fallback
+    if async_fallback is not None:
+        raise ValueError("Both LLM functions are async. Pass one of them.")
+    return None, cast(AsyncTeacher, fallback)
+
+
+def checked_answer(answer: str) -> str:
+    """Refuse an unawaited result instead of returning it as an answer."""
+    if isawaitable(answer):
+        if iscoroutine(answer):
+            answer.close()
+        raise TypeError(
+            "The LLM function returned a coroutine. Define it with `async def` and use "
+            "`await step.aroute(text)`."
+        )
+    return answer
+
+
 class Step:
     """Wrap a text classifier and record teacher responses in a local log.
 
@@ -29,7 +58,7 @@ class Step:
     def __init__(
         self,
         name: str,
-        fn: Teacher,
+        fn: Teacher | AsyncTeacher,
         store: str | Path | LogStore | None = None,
         redact: Callable[[str], str] | None = None,
     ) -> None:
@@ -67,10 +96,21 @@ class Step:
     def _log(self, text: str, answer: str, meta: dict[str, object]) -> None:
         self._store.append(self._make_record(text, answer, meta))
 
-    def __call__(self, text: str) -> str:
-        """Call the teacher on raw text and log a successful answer."""
+    def __call__(self, text: str) -> Any:
+        """Call the teacher on raw text and log a successful answer.
+
+        If the teacher is async, this returns a coroutine: `await classifier(text)`.
+        """
+        if is_async(self._teacher):
+            return self._acall(text)
         start = perf_counter()
-        answer = self._teacher(text)
+        answer = checked_answer(cast(Teacher, self._teacher)(text))
+        self._log(text, answer, {"latency_ms": (perf_counter() - start) * 1000})
+        return answer
+
+    async def _acall(self, text: str) -> str:
+        start = perf_counter()
+        answer = await cast(AsyncTeacher, self._teacher)(text)
         self._log(text, answer, {"latency_ms": (perf_counter() - start) * 1000})
         return answer
 
@@ -125,10 +165,10 @@ def step(
     store: str | Path | LogStore | None = None,
     *,
     redact: Callable[[str], str] | None = None,
-) -> Callable[[Teacher], Step]:
+) -> Callable[[Teacher | AsyncTeacher], Step]:
     """Decorate a teacher, for example `@step("tickets", store="tickets.jsonl")`."""
 
-    def decorate(fn: Teacher) -> Step:
+    def decorate(fn: Teacher | AsyncTeacher) -> Step:
         wrapper = Step(name, fn, store, redact)
         update_wrapper(wrapper, fn, updated=())
         return wrapper

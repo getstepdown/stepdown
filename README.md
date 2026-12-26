@@ -117,10 +117,13 @@ stepdown compile --logs calls.jsonl --name ticket-intent --embedding-model bge-s
 stepdown report build/ticket-intent
 ```
 
-`calls.jsonl` holds one `{"input": ..., "output": ...}` object per logged call. The
+`calls.jsonl` holds one `{"input": ..., "output": ...}` object per logged call. CSV files
+and OpenAI, Anthropic, Langfuse, LangSmith and OpenTelemetry exports work too. The
 [quickstart guide](https://getstepdown.github.io/stepdown/quickstart/) has the details.
-To check an export without compiling anything, run
-[`stepdown audit`](https://getstepdown.github.io/stepdown/RUNBOOK_AUDIT/).
+To check an export without deploying anything, run
+[`stepdown audit`](https://getstepdown.github.io/stepdown/RUNBOOK_AUDIT/). If your LLM
+client is async, pass the `async def` function as it is and call
+`await compiled.aroute(text)`.
 
 ### Get more coverage
 

@@ -130,7 +130,7 @@ def test_cli_step_key_dates_labels_and_import_warnings(tmp_path, capsys, monkeyp
         )
         == 0
     )
-    assert "Imported 1 groups from 2 rows" in capsys.readouterr().err
+    assert "Imported 1 group from 2 rows" in capsys.readouterr().err
     result = (out / "report.json").read_text()
     assert "private-model" not in result
     parsed = json.loads(result)

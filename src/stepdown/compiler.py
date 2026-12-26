@@ -40,7 +40,7 @@ from .probabilities import read, strip
 from .report import CompileReport, TierStats
 from .runtime import CompiledStep
 from .split import group_records, split_records
-from .step import AsyncTeacher, Teacher
+from .step import AsyncTeacher, Teacher, split_teacher
 from .store import Record
 from .structured import FIELD_PROPOSAL_BACKEND, OutputSchema, compile_structured
 from .tiers.embedding import LocalEncoder
@@ -320,7 +320,7 @@ def _fit_field_proposal(
 def compile_step(
     name: str,
     records: Iterable[Record | tuple[str, str]],
-    fallback: Teacher | None = None,
+    fallback: Teacher | AsyncTeacher | None = None,
     target_error: float = 0.01,
     confidence: float = 0.95,
     calib_fraction: float = 0.3,
@@ -370,6 +370,7 @@ def compile_step(
         )
     if small_data not in (None, "max_power", "exact_first"):
         raise ValueError("Use small_data='exact_first', 'max_power', or leave it unset.")
+    fallback, async_fallback = split_teacher(fallback, async_fallback)
     rows = [row if isinstance(row, Record) else Record(*row) for row in records]
     if not use_probabilities:
         rows = strip(rows)

@@ -2,17 +2,19 @@
 
 from __future__ import annotations
 
+import asyncio
 import json
 from dataclasses import asdict
 from hmac import compare_digest
 from http import HTTPStatus
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 from importlib import import_module
+from threading import Thread
 from typing import Any, cast
 
 from .errors import Abstain
 from .runtime import CompiledStep
-from .step import Teacher
+from .step import Teacher, is_async
 
 _LOOPBACK_HOSTS = ("127.0.0.1", "localhost")
 
@@ -27,6 +29,11 @@ def local_entrypoint(specification: str | None) -> Teacher | None:
     teacher = getattr(import_module(module), name, None)
     if not callable(teacher):
         raise ValueError("The fallback entry point must be a callable that accepts text.")
+    if is_async(teacher):
+        # One loop for all requests, because async clients keep connections per loop.
+        loop = asyncio.new_event_loop()
+        Thread(target=loop.run_forever, name="stepdown-async-fallback", daemon=True).start()
+        return lambda text: asyncio.run_coroutine_threadsafe(teacher(text), loop).result()
     return cast(Teacher, teacher)
 
 
@@ -72,14 +79,41 @@ class _Handler(BaseHTTPRequestHandler):
         self.end_headers()
         self.wfile.write(payload)
 
+    def _is_local(self) -> bool:
+        """Refuse other host names, which stops DNS rebinding from a web page."""
+        hosts = self.headers.get_all("Host", [])
+        if len(hosts) == 1 and hosts[0].lower() in self.server.hosts:
+            return True
+        self._reply(HTTPStatus.FORBIDDEN, {"error": "Use the sidecar's loopback address."})
+        return False
+
+    def do_GET(self) -> None:
+        """Answer health probes, without a token because the reply holds no request data."""
+        if not self._is_local():
+            return
+        if self.path != "/health":
+            self._reply(HTTPStatus.NOT_FOUND, {"error": "Use POST /route or GET /health."})
+            return
+        compiled = self.server.compiled
+        monitor = compiled.monitor
+        self._reply(
+            HTTPStatus.OK,
+            {
+                "status": "ok",
+                "step": compiled.name,
+                "certified": compiled.report.coverage > 0,
+                "switched_off": list(monitor._disabled_tiers()) if monitor is not None else [],
+                "failed_checks": monitor.failed_checks if monitor is not None else 0,
+            },
+        )
+
     def do_POST(self) -> None:
         if self.path != "/route":
             self._reply(HTTPStatus.NOT_FOUND, {"error": "Use POST /route."})
             return
-        hosts = self.headers.get_all("Host", [])
-        if len(hosts) != 1 or hosts[0].lower() not in self.server.hosts:
-            self._reply(HTTPStatus.FORBIDDEN, {"error": "Use the sidecar's loopback address."})
+        if not self._is_local():
             return
+        hosts = self.headers.get_all("Host", [])
         origins = self.headers.get_all("Origin", [])
         host = hosts[0].lower()
         if self.server.server_port == 80:

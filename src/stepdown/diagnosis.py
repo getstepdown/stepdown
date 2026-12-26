@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 from collections import Counter
-from collections.abc import Sequence
+from collections.abc import Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
 from random import Random
@@ -81,6 +81,34 @@ class Diagnosis:
         return "\n".join(lines) + "\n"
 
 
+def label_warnings(counts: Mapping[str, int]) -> list[str]:
+    """Explain labels that look wrong: spelling variants of one label, or free text.
+
+    Example:
+        `label_warnings({"billing": 90, "Billing ": 10})`
+    """
+    result = []
+    spellings: dict[str, list[str]] = {}
+    for label in counts:
+        spellings.setdefault(" ".join(label.split()).casefold(), []).append(label)
+    mixed = [group for group in spellings.values() if len(group) > 1]
+    if mixed:
+        example = ", ".join(repr(label[:40]) for label in sorted(mixed[0])[:3])
+        result.append(
+            f"{len(mixed):,} label{'s are' if len(mixed) > 1 else ' is'} logged in several "
+            f"spellings, such as {example}. They count "
+            "as different answers, which lowers coverage. Clean your teacher's answers in one "
+            "place, both when logging and in production."
+        )
+    rows = sum(counts.values())
+    if rows and len(counts) > 0.5 * rows:
+        result.append(
+            f"The log has {len(counts):,} different answers in {rows:,} rows. That looks like free "
+            "text. Stepdown needs a small, fixed set of labels. Check which field holds the label."
+        )
+    return result
+
+
 def diagnose_log(
     records: Sequence[Record | tuple[str, str]],
     target_error: float = 0.01,
@@ -154,7 +182,7 @@ def diagnose_log(
 
     held_out = round(calib_fraction * len(rows))
     need = minimum_zero_error_count(target_error, 1 - confidence)
-    findings = []
+    findings = label_warnings(counts)
     if held_out * max(coverage, 0.0) < need:
         findings.append(
             f"Too few rows to certify: about {held_out * coverage:,.0f} held-out requests would be "

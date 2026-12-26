@@ -17,6 +17,10 @@ compiled.monitor.on_disable = alert      # your function, called with the key an
 `route` runs the check before it returns. `aroute` runs it in the background; call
 `await compiled.drain_shadow()` at shutdown.
 
+If your LLM is down when a check runs, the caller still gets the local answer.
+`compiled.monitor.failed_checks` counts these failures. Alert on it, because drift
+goes unnoticed while checks fail.
+
 `examples/04_monitoring.py` runs the whole cycle offline: a healthy phase, a
 deliberate label change, then the route switching off and requests going to the LLM.
 

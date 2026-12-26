@@ -9,24 +9,27 @@ import shlex
 import sqlite3
 import subprocess
 import sys
+from collections import Counter
 from collections.abc import Sequence
 from dataclasses import asdict
 from math import isfinite
 from pathlib import Path
 
+from . import __version__
 from .artifact import _digest, load, read_manifest
 from .audit import AuditCosts, write_audit
 from .compiler import compile_step
 from .config import BGE_NAME
-from .diagnosis import diagnose_log
+from .diagnosis import diagnose_log, label_warnings
 from .doctor import diagnose
 from .evaluate import evaluate
-from .importers import FORMATS, load_logs
+from .importers import FORMATS, ImportedLogs, load_logs
 from .importers.redact import REDACTORS
 from .models import download_model
+from .report import CompileReport
 from .signature import sign_artifact
 from .step import Teacher
-from .store import LogStore, open_store
+from .store import Record, open_store
 
 
 def _fallback(command: str | None, timeout: float = 30) -> Teacher | None:
@@ -63,11 +66,38 @@ def _fallback(command: str | None, timeout: float = 30) -> Teacher | None:
     return run
 
 
+def _import_options(command: argparse.ArgumentParser) -> None:
+    """Options shared by every command that reads a log or an export."""
+    options = command.add_argument_group("reading exports")
+    options.add_argument(
+        "--format", choices=FORMATS, default="auto", help="export format, detected by default"
+    )
+    options.add_argument("--input-field", help="dotted field that holds the request text")
+    options.add_argument("--output-field", help="dotted field that holds the label")
+    options.add_argument("--step-field", help="dotted field that names the task")
+    options.add_argument("--step-key", help="dotted field for a trusted task ID")
+    prompts = options.add_mutually_exclusive_group()
+    prompts.add_argument(
+        "--ignore-system-prompt", action="store_true", help="treat all prompts as one task"
+    )
+    prompts.add_argument(
+        "--exact-system-prompt", action="store_true", help="split tasks by exact prompt text"
+    )
+    options.add_argument(
+        "--case-insensitive", action="store_true", help="merge labels that differ only in case"
+    )
+    options.add_argument("--label-map", type=Path, help="JSON object that renames labels")
+    options.add_argument("--lenient", action="store_true", help="skip unreadable rows")
+
+
 def _parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(description="Compile and inspect local Stepdown classifiers.")
+    parser.add_argument("--version", action="version", version=f"stepdown {__version__}")
     commands = parser.add_subparsers(dest="command", required=True)
     compile_cmd = commands.add_parser("compile", help="compile a teacher log")
-    compile_cmd.add_argument("--logs", type=Path, required=True, help="JSONL or SQLite teacher log")
+    compile_cmd.add_argument("--logs", type=Path, required=True, help="log or export to compile")
+    _import_options(compile_cmd)
+    compile_cmd.add_argument("--task", help="task to compile if the export holds several")
     compile_cmd.add_argument("--name", required=True)
     compile_cmd.add_argument("--target-error", type=float, default=0.01)
     compile_cmd.add_argument("--confidence", type=float, default=0.95)
@@ -97,6 +127,8 @@ def _parser() -> argparse.ArgumentParser:
     )
     why = commands.add_parser("why", help="explain what limits local coverage on a log")
     why.add_argument("logs", type=Path)
+    _import_options(why)
+    why.add_argument("--task", help="task to explain if the export holds several")
     why.add_argument("--target-error", type=float, default=0.01)
     why.add_argument("--confidence", type=float, default=0.95)
     why.add_argument("--seed", type=int, default=0)
@@ -126,6 +158,8 @@ def _parser() -> argparse.ArgumentParser:
     eval_cmd = commands.add_parser("eval", help="evaluate a trusted artifact on a labeled log")
     eval_cmd.add_argument("artifact", type=Path)
     eval_cmd.add_argument("--data", type=Path, required=True)
+    _import_options(eval_cmd)
+    eval_cmd.add_argument("--task", help="task to evaluate if the export holds several")
     eval_cmd.add_argument(
         "--fallback-cmd", help="command reading text on stdin and writing a label"
     )
@@ -148,25 +182,15 @@ def _parser() -> argparse.ArgumentParser:
     doctor.add_argument("--json", action="store_true")
     audit = commands.add_parser("audit", help="audit a local classifier log and estimate savings")
     audit.add_argument("logs", type=Path)
-    audit.add_argument("--format", choices=FORMATS, default="auto")
-    audit.add_argument("--input-field")
-    audit.add_argument("--output-field")
-    audit.add_argument("--step-field")
-    audit.add_argument("--step-key", help="dotted field for a trusted task ID")
-    prompts = audit.add_mutually_exclusive_group()
-    prompts.add_argument("--ignore-system-prompt", action="store_true")
-    prompts.add_argument("--exact-system-prompt", action="store_true")
-    audit.add_argument("--case-insensitive", action="store_true")
-    audit.add_argument("--label-map", type=Path)
-    audit.add_argument("--lenient", action="store_true")
+    _import_options(audit)
     audit.add_argument("--redact", action="append", choices=REDACTORS, default=[])
     audit.add_argument("--max-labels", type=int, default=500)
     audit.add_argument("--max-median-label-length", type=int, default=60)
     audit.add_argument("--show-examples", action="store_true")
     audit.add_argument("--show-labels", action="store_true", help="show redacted label names")
     audit.add_argument("--target-error", default="0.01,0.03")
-    audit.add_argument("--teacher-cost-per-call", type=float, required=True)
-    audit.add_argument("--monthly-calls", type=int, required=True)
+    audit.add_argument("--teacher-cost-per-call", type=float, help="in dollars")
+    audit.add_argument("--monthly-calls", type=int)
     audit.add_argument("--local-cost-per-call", type=float, default=0.0)
     audit.add_argument("--shadow-rate", type=float, default=0.02)
     audit.add_argument("--embedding-model", type=Path)
@@ -196,9 +220,12 @@ def _run(args: argparse.Namespace) -> int:
         name = args.name
         if not name.strip() or name in {".", ".."} or "/" in name or "\\" in name:
             raise ValueError("--name must be a single directory name.")
+        records = _records(args, args.logs)
+        for warning in label_warnings(Counter(row.output for row in records)):
+            print(f"stepdown: {warning}", file=sys.stderr)
         compiled = compile_step(
             name,
-            _existing_store(args.logs),
+            records,
             target_error=args.target_error,
             confidence=args.confidence,
             calib_fraction=args.calib_fraction,
@@ -218,10 +245,11 @@ def _run(args: argparse.Namespace) -> int:
         print(target)
         if len(compiled.report.label_counts) == 1:
             print("stepdown: One training label found. See the compile report.", file=sys.stderr)
+        print(_outcome(compiled.report, args, target), file=sys.stderr)
     elif args.command == "why":
         configured_model = os.getenv("STEPDOWN_EMBEDDING_MODEL")
         diagnosis = diagnose_log(
-            list(_existing_store(args.logs)),
+            _records(args, args.logs),
             args.target_error,
             args.confidence,
             seed=args.seed,
@@ -255,7 +283,7 @@ def _run(args: argparse.Namespace) -> int:
             require_signature=args.require_signature,
             allow_custom_encoder=args.allow_custom_encoder,
         )
-        pairs = [(row.input, row.output) for row in _existing_store(args.data)]
+        pairs = [(row.input, row.output) for row in _records(args, args.data)]
         if not pairs:
             raise ValueError("The evaluation log is empty. Supply a held-out teacher log.")
         result = evaluate(compiled, pairs, args.cost_teacher, args.cost_cheap)
@@ -285,15 +313,14 @@ def _run(args: argparse.Namespace) -> int:
     return 0
 
 
-def _audit(args: argparse.Namespace) -> None:
+def _import(args: argparse.Namespace, path: Path) -> ImportedLogs:
     label_map = None
     if args.label_map is not None:
         label_map = json.loads(args.label_map.read_text(encoding="utf-8"))
         if not isinstance(label_map, dict):
             raise ValueError("Use a JSON object for --label-map.")
-    source_hash = _digest(args.logs)
     logs = load_logs(
-        args.logs,
+        path,
         format=args.format,
         strict=not args.lenient,
         input_field=args.input_field,
@@ -304,19 +331,109 @@ def _audit(args: argparse.Namespace) -> None:
         exact_system_prompt=args.exact_system_prompt,
         case_insensitive=args.case_insensitive,
         label_map=label_map,
-        redactors=args.redact,
-        max_labels=args.max_labels,
-        max_median_label_length=args.max_median_label_length,
-        show_examples=args.show_examples,
+        redactors=getattr(args, "redact", ()),
+        max_labels=getattr(args, "max_labels", 500),
+        max_median_label_length=getattr(args, "max_median_label_length", 60),
+        show_examples=getattr(args, "show_examples", False),
     )
-    if _digest(args.logs) != source_hash:
-        raise ValueError("The export changed during import. Audit a stable copy of the file.")
     print(
-        f"stepdown: Imported {len(logs.groups):,} groups from {logs.rows_read:,} rows.",
+        f"stepdown: Imported {len(logs.groups):,} group{'s' * (len(logs.groups) != 1)} "
+        f"from {logs.rows_read:,} rows.",
         file=sys.stderr,
     )
+    if skipped := sum(logs.dropped.values()):
+        reasons = ", ".join(f"{key.replace('_', ' ')} {n:,}" for key, n in logs.dropped.items())
+        print(f"stepdown: Skipped {skipped:,} rows: {reasons}.", file=sys.stderr)
     for warning in logs.warnings:
         print(f"stepdown: {warning}", file=sys.stderr)
+    return logs
+
+
+def _native(path: Path) -> bool:
+    """Whether to read the file as a Stepdown log rather than as an export."""
+    with path.open("rb") as stream:
+        for line in stream:
+            if line.strip():
+                try:
+                    row = json.loads(line.decode("utf-8-sig"))
+                except (ValueError, RecursionError):
+                    return True  # The log reader names the bad line precisely.
+                return isinstance(row, dict) and all(
+                    isinstance(row.get(key), str) for key in ("input", "output")
+                )
+    return True
+
+
+def _records(args: argparse.Namespace, path: Path) -> list[Record]:
+    """Read one task from a Stepdown log or from any export that `audit` reads."""
+    if not path.is_file():
+        what = "is a folder" if path.is_dir() else "does not exist"
+        raise FileNotFoundError(f"Log file {what}: {path}. Supply the path of a log or export.")
+    changed = any(
+        getattr(args, key)
+        for key in (
+            "input_field",
+            "output_field",
+            "step_field",
+            "step_key",
+            "ignore_system_prompt",
+            "exact_system_prompt",
+            "case_insensitive",
+            "label_map",
+            "lenient",
+        )
+    )
+    plain = args.format in ("auto", "native") and not changed
+    if path.suffix.lower() in {".db", ".sqlite", ".sqlite3"}:
+        if not plain:
+            raise ValueError("Export options do not apply to a Stepdown SQLite log.")
+        return list(open_store(path, read_only=True))
+    if plain and args.task is None and path.suffix.lower() == ".jsonl" and _native(path):
+        return list(open_store(path))
+    logs = _import(args, path)
+    if args.task is not None:
+        if args.task not in logs.groups:
+            raise ValueError(f"No task {args.task!r}. Found: {_tasks(logs)}.")
+        return logs.groups[args.task]
+    if len(logs.groups) > 1:
+        raise ValueError(
+            f"The export holds {len(logs.groups):,} tasks: {_tasks(logs)}. Pick one with --task, "
+            "or pass --ignore-system-prompt if they are the same task."
+        )
+    return next(iter(logs.groups.values()))
+
+
+def _tasks(logs: ImportedLogs) -> str:
+    ordered = sorted(logs.groups.items(), key=lambda item: -len(item[1]))
+    shown = ", ".join(f"{name} ({len(rows):,} rows)" for name, rows in ordered[:5])
+    return shown + (", ..." if len(ordered) > 5 else "")
+
+
+def _outcome(report: CompileReport, args: argparse.Namespace, target: Path) -> str:
+    """One line on what a compile achieved, and the next command."""
+    bound = report.tiers["cheap"].upper_bound
+    if not report.coverage or bound is None:
+        return (
+            "stepdown: Nothing was certified, so every request goes to your LLM. "
+            f"To see why: stepdown why {shlex.quote(str(args.logs))}"
+        )
+    return (
+        f"stepdown: {report.coverage:.1%} of requests like these are answered locally. At most "
+        f"{bound:.2%} of those answers differ from your LLM, at {args.confidence:.0%} confidence. "
+        f"Details: stepdown report {shlex.quote(str(target))}"
+    )
+
+
+def _audit(args: argparse.Namespace) -> None:
+    if (args.teacher_cost_per_call is None) != (args.monthly_calls is None):
+        raise ValueError("Pass both --teacher-cost-per-call and --monthly-calls, or neither.")
+    if not args.logs.is_file():
+        what = "is a folder" if args.logs.is_dir() else "does not exist"
+        raise FileNotFoundError(f"Log file {what}: {args.logs}. Supply the export path.")
+    source_hash = _digest(args.logs)
+    logs = _import(args, args.logs)
+    if _digest(args.logs) != source_hash:
+        raise ValueError("The export changed during import. Audit a stable copy of the file.")
     try:
         errors = [float(value) for value in args.target_error.split(",")]
     except ValueError as exc:
@@ -333,7 +450,9 @@ def _audit(args: argparse.Namespace) -> None:
             args.teacher_cost_per_call,
             args.shadow_rate,
             args.local_cost_per_call,
-        ),
+        )
+        if args.monthly_calls is not None
+        else None,
         embedding_model=args.embedding_model,
         encoding_cache=args.encoding_cache,
         show_examples=args.show_examples,
@@ -341,12 +460,6 @@ def _audit(args: argparse.Namespace) -> None:
         _source_hash=source_hash,
     )
     print(args.out / "report.md")
-
-
-def _existing_store(path: Path) -> LogStore:
-    if not path.is_file():
-        raise FileNotFoundError(f"Log file does not exist: {path}. Supply a Stepdown log path.")
-    return open_store(path, read_only=True)
 
 
 def _serve(args: argparse.Namespace) -> None:

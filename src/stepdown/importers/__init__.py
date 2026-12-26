@@ -14,6 +14,7 @@ from statistics import median
 from threading import Lock
 from typing import Any
 
+from ..probabilities import KEY
 from ..store import MAX_JSONL_ROW_BYTES, Record
 from ._formats import BadRow, Turn, chat, decoded, detected, field, object_row, otel, trace
 from ._grouping import fingerprint, prompt_text, template
@@ -24,6 +25,9 @@ _MAX_ROW = MAX_JSONL_ROW_BYTES
 _MAX_DOCUMENT = 64 * _MAX_ROW
 _MIN_COMPILE_ROWS = 200
 _CSV_LOCK = Lock()
+# Common names for the two fields, used only when exactly one of each is present.
+_INPUT_NAMES = ("input", "text", "prompt", "query", "question", "message", "utterance")
+_OUTPUT_NAMES = ("output", "label", "completion", "answer", "response", "category", "intent")
 
 
 @dataclass(frozen=True)
@@ -150,6 +154,19 @@ def _turn(row: dict[str, Any], fmt: str, ipath: str | None, opath: str | None) -
     )
 
 
+def _named_fields(sample: Sequence[Any]) -> tuple[str, str] | None:
+    """Find the request and label fields of a plain export by their usual names."""
+    rows = [row for row in sample if isinstance(row, dict)]
+    if not rows:
+        return None
+    shared = set(rows[0]).intersection(*rows[1:])
+    if "input" in shared and "output" in shared:
+        return None
+    inputs = [name for name in _INPUT_NAMES if name in shared]
+    outputs = [name for name in _OUTPUT_NAMES if name in shared]
+    return (inputs[0], outputs[0]) if len(inputs) == len(outputs) == 1 else None
+
+
 def _label(raw: Any, mapping: Mapping[str, str], insensitive: bool) -> tuple[str, str]:
     original = raw if isinstance(raw, str) else json.dumps(raw, ensure_ascii=True)
     candidate = decoded(raw)
@@ -160,6 +177,8 @@ def _label(raw: Any, mapping: Mapping[str, str], insensitive: bool) -> tuple[str
             candidate = json.dumps(candidate, allow_nan=False)
         except ValueError as exc:
             raise BadRow("invalid_numeric_label") from exc
+    if candidate is None:
+        raise BadRow("empty_output")
     if not isinstance(candidate, str):
         raise BadRow("structured_output")
     candidate = candidate.strip()
@@ -228,6 +247,11 @@ def load_logs(
             format = "csv"
         else:
             format = "jsonl"
+    named = None
+    if format in ("jsonl", "csv") and not input_field and not output_field:
+        named = _named_fields(sample)
+        if named is not None:
+            input_field, output_field = named
     groups: dict[str, list[Record]] = defaultdict(list)
     raw_labels: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
     raw_prompts: dict[str, set[str]] = defaultdict(set)
@@ -264,6 +288,11 @@ def load_logs(
                 if prompt_id == (None, None):
                     prompt_id = None
                 identity = (step, prompt_id or None, prompt)
+            extra: dict[str, object] = {}
+            native_meta = row.get("meta") if format in ("native", "jsonl") else None
+            # Renamed labels would no longer match the names in the probabilities.
+            if isinstance(native_meta, dict) and KEY in native_meta and raw == label:
+                extra[KEY] = native_meta[KEY]
             group = (
                 f"step-{fingerprint(identity)}"
                 if step is not None or any(identity[1:])
@@ -277,6 +306,7 @@ def load_logs(
                     label,
                     str(observation.timestamp or ""),
                     observation.teacher if isinstance(observation.teacher, str) else None,
+                    extra,
                 )
             )
             raw_labels[group][label].add(raw)
@@ -285,8 +315,13 @@ def load_logs(
             if exc.reason == "invalid_csv_truncated":
                 truncated = seen - 1
             if strict:
+                names = ""
+                if exc.reason == "missing_field" and isinstance(item, dict):
+                    shown = ", ".join(str(key)[:40] for key in list(item)[:12])
+                    names = f" Fields in this row: {shown}."
                 raise ValueError(
-                    f"Export row {seen}: {exc}. Check the format and field paths or use --lenient."
+                    f"Export row {seen}: {exc}.{names} Check the format, name the fields with "
+                    "--input-field and --output-field, or use --lenient to skip such rows."
                 ) from None
         except RecursionError:
             dropped["nested_too_deep"] += 1
@@ -315,10 +350,15 @@ def load_logs(
             )
             raise ValueError(
                 f"{group} has {len(labels)} distinct outputs and median length {middle:g}. "
-                f"Stepdown v0.1 expects a small set of labels. Top outputs by count and length: "
+                f"Stepdown expects a small set of labels. Top outputs by count and length: "
                 f"{top}. Check --output-field or supply a label map."
             )
     warnings = []
+    if named is not None:
+        warnings.append(
+            f"Read requests from {named[0]!r} and your LLM's answers from {named[1]!r}. "
+            "Use --input-field and --output-field if that is wrong."
+        )
     if truncated is not None:
         warnings.append(
             f"CSV import truncated after row {truncated}. Fix quoting or oversized fields "

@@ -72,8 +72,17 @@ outputs and artifacts built before per-label bounds get tier checks only. A comp
 logs shadow and fallback responses to its store. Set `compiled.monitor.on_disable` to receive the disabled key (a tier, or
 `label:<answer>`) and observation details. The current disable state can be saved to a new artifact directory.
 
-Use `await compiled.aroute(text)` with an `async_fallback` supplied to
-`compile_step` or `load`. Shadow checks run in the background. Use
+If the teacher fails during a shadow check, the local answer is still returned.
+The failure is logged under the `stepdown` logger and counted in
+`compiled.monitor.failed_checks`; it does not count as a disagreement. While
+checks fail, drift goes unnoticed, so alert on that counter. A request
+with no local answer still raises the teacher's error.
+
+An `async def` teacher works in `Step`, `compile_step` and `load`. Pass it as the
+teacher or `fallback`, then use `await compiled.aroute(text)`. A sync `route` still
+returns local answers, and raises `TypeError` when the request needs the async
+teacher. To support both, pass a sync `fallback` and an `async_fallback`.
+With `aroute`, shadow checks run in the background. Use
 `await compiled.drain_shadow()` during shutdown to finish pending checks.
 Each step admits at most 32 pending observations by default. Set
 `compiled.configure_shadow(max_pending=...)` to change the limit.
@@ -111,12 +120,29 @@ stepdown inspect build/ticket-intent
 stepdown eval build/ticket-intent --data held-out.jsonl --cost-teacher 0.002
 ```
 
+`compile`, `why`, `eval` and `audit` share these options for reading logs:
+
+| Option | Use |
+|---|---|
+| `--format` | `native`, `jsonl`, `csv`, `openai`, `anthropic`, `langfuse`, `langsmith` or `otel`. Detected by default. |
+| `--input-field`, `--output-field` | Dotted paths of the request text and the label, such as `output.label`. |
+| `--step-field`, `--step-key` | Field that names the task. `--step-key` uses it alone; `--step-field` adds it to the prompt metadata. |
+| `--ignore-system-prompt`, `--exact-system-prompt` | Treat all prompts as one task, or split tasks by exact prompt text. |
+| `--case-insensitive`, `--label-map FILE` | Merge or rename labels. |
+| `--lenient` | Skip and count unreadable rows instead of stopping. |
+
+`compile`, `why` and `eval` work on one task. If an export holds several, they list
+them, and `--task` picks one. `compile` prints the artifact path on stdout
+and everything else on stderr, so scripts can capture the path.
+
 `stepdown serve build/ticket-intent` starts the optional `[serve]` sidecar at
 `127.0.0.1:8080`. Send `{"input":"text"}` with `Content-Type: application/json`
 to `POST /route` for a JSON `RouteResult`. The server binds to loopback, checks
 the request's host and origin, and limits request bodies. To require bearer
 authentication, set `STEPDOWN_SERVE_TOKEN` in the server environment and pass
-the token in the client's `Authorization` header. A fallback can be a local command or a trusted
+the token in the client's `Authorization` header. `GET /health` needs no token and
+returns the step's name, whether a local route is certified, routes and labels that
+were switched off, and the number of failed checks. A fallback can be a local command or a trusted
 `--fallback-entrypoint module:function`.
 
 ## Small logs

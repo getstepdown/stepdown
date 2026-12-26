@@ -3,7 +3,7 @@
 from __future__ import annotations
 
 import asyncio
-from collections.abc import Callable, Coroutine, Sequence
+from collections.abc import Callable, Coroutine, Iterable, Sequence
 from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass
 from math import isfinite
@@ -18,7 +18,7 @@ from .gate import NoveltyGate, Thresholds, require_rule_familiarity
 from .monitor import LogEvent, ShadowMonitor
 from .normalize import NORMALIZATION_VERSION, normalize
 from .report import CompileReport
-from .step import AsyncTeacher, Teacher
+from .step import AsyncTeacher, Teacher, checked_answer
 from .store import ShadowStateStore
 from .tiers.model import LocalModel
 from .tiers.rules import CodeTier
@@ -153,8 +153,8 @@ class CompiledStep:
                     )
                 workers = self._fallback_workers
             if timeout is None or workers is None:
-                return teacher(text), None
-            return workers.call(teacher, text, timeout), None
+                return checked_answer(teacher(text)), None
+            return checked_answer(workers.call(teacher, text, timeout)), None
         except Exception as exc:
             if self._on_fallback_error is None:
                 raise
@@ -291,6 +291,11 @@ class CompiledStep:
                 )
         elif replay is not None:
             answer = replay
+        elif self.async_fallback is not None:
+            raise TypeError(
+                "This step's LLM function is async, so route() cannot call it. "
+                "Use `await step.aroute(text)`."
+            )
         else:
             raise Abstain(reason or "no_local_answer")
         return RouteResult(
@@ -335,6 +340,8 @@ class CompiledStep:
             with self._shadow_lock:
                 self._shadow_tasks.discard(result)
             if not result.cancelled() and (error := result.exception()) is not None:
+                if self.monitor is not None:
+                    self.monitor._count_failure()
                 loop.call_exception_handler(
                     {"message": "Stepdown shadow observation failed", "exception": error}
                 )
@@ -414,8 +421,11 @@ class CompiledStep:
             fallback_error=fallback_error,
         )
 
-    def route_batch(self, texts: list[str]) -> list[RouteResult]:
+    def route_batch(self, texts: Iterable[str]) -> list[RouteResult]:
         """Route in order, vectorizing model inference across requests."""
+        if isinstance(texts, str):
+            raise TypeError("Pass a list of requests, or use route() for a single one.")
+        texts = list(texts)
         start = perf_counter()
         proposals = self._cheap_many(
             [normalize(text, version=self._normalization_version) for text in texts]

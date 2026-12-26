@@ -20,13 +20,13 @@ def _compile(path, tmp_path):
 @pytest.mark.parametrize(
     ("payload", "fragment"),
     [
-        (None, "Supply a Stepdown log path"),
+        (None, "does not exist"),
         (b"", "Got 0 requests. Log at least 200"),
         (
             (b'{"input":"hi","output":"yes"}\n' + b'{"input":"bye","output":"no"}\n') * 25,
             "Got 50 requests. Log at least 200",
         ),
-        (b'{"question":"secret","answer":"yes"}\n', "with string input and output fields"),
+        (b'{"foo":"secret","bar":"yes"}\n', "Fields in this row: foo, bar. Check the format"),
         (b"PK\x00\x00", "Use one JSON object per line"),
         (b"x" * 1_048_577, "Shorten or remove this row"),
         (b'{"input":"\xff","output":"secret"}', "Re-export the log as UTF-8 JSONL"),

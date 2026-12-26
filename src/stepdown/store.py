@@ -171,8 +171,8 @@ class JsonlStore(_LocalStore):
             except (ValueError, TypeError, RecursionError) as exc:
                 raise ValueError(
                     f"Invalid Stepdown JSONL at line {line_number}. Use one JSON object "
-                    "per line with string input and output fields, or use stepdown audit "
-                    "with --format and field paths for an external export."
+                    "per line with string input and output fields. On the command line, "
+                    "--lenient skips such rows."
                 ) from exc
 
     def __len__(self) -> int:

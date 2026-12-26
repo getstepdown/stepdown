@@ -110,7 +110,8 @@ stepdown audit /path/to/export-langfuse.jsonl --format langfuse \
   --out audits/export-langfuse-run1
 ```
 
-The CLI requires `--teacher-cost-per-call`, `--monthly-calls` and `--out`.
+Only `--out` is required. Give both `--teacher-cost-per-call` and
+`--monthly-calls` to estimate savings, or neither to report coverage alone.
 `--format auto` is the default when the format flag is omitted. Provider billing
 exports need the corresponding request text and responses to support this audit.
 The examples above describe the supported record shapes.

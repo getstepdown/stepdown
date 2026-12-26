@@ -143,7 +143,7 @@ def _budget_result(
     step_id: str,
     rows: Sequence[Record],
     epsilon: float,
-    costs: AuditCosts,
+    costs: AuditCosts | None,
     encoder: LocalEncoder | None,
     root: Path,
     plans: _TrainingPlans,
@@ -163,7 +163,7 @@ def _budget_result(
                     step_id,
                     sample,
                     target_error=epsilon,
-                    shadow_rate=costs.shadow_rate,
+                    shadow_rate=costs.shadow_rate if costs is not None else 0.02,
                     seed=seed,
                     _prepared_encoder=encoder,
                     _training_plans=plans,
@@ -209,7 +209,9 @@ def _budget_result(
         "artifact_seed": _SEEDS[0],
         "certification": full[0],
         "coverage": coverage,
-        "monthly_savings_usd": {point: costs.savings(value) for point, value in coverage.items()},
+        "monthly_savings_usd": {point: costs.savings(value) for point, value in coverage.items()}
+        if costs is not None
+        else None,
         "data_sufficiency": curve,
         "sufficiency": _sufficiency(curve, epsilon),
     }
@@ -296,9 +298,18 @@ def _markdown(report: dict[str, Any]) -> str:
         "Certificates assume independent requests and compare against normalized labels.",
         "Coverage is measured on certification splits. The low, median and high values "
         "come from three split and subsampling seeds.",
-        "Monthly savings = monthly calls × coverage × "
-        "(teacher cost per call × (1 − shadow rate) − local cost per call).",
-        "This assumes the sample's traffic mix. Fallback-only costs are excluded.",
+        *(
+            [
+                "Monthly savings = monthly calls × coverage × "
+                "(teacher cost per call × (1 − shadow rate) − local cost per call).",
+                "This assumes the sample's traffic mix. Fallback-only costs are excluded.",
+            ]
+            if report["cost_model"] is not None
+            else [
+                "Savings are not estimated. Pass --teacher-cost-per-call and --monthly-calls "
+                "to add them."
+            ]
+        ),
         "",
         f"Rows read {report['import']['rows_read']:,}. "
         f"Dropped rows {sum(report['import']['dropped'].values()):,}.",
@@ -411,9 +422,15 @@ def _markdown(report: dict[str, Any]) -> str:
                     "Coverage · "
                     + ", ".join(f"{name} {coverage[name]:.1%}" for name in ("low", "mid", "high"))
                     + ".",
-                    "Monthly savings in USD at the corresponding coverage · "
-                    + ", ".join(f"{savings[name]:,.2f}" for name in ("low", "mid", "high"))
-                    + ".",
+                    *(
+                        [
+                            "Monthly savings in USD at the corresponding coverage · "
+                            + ", ".join(f"{savings[name]:,.2f}" for name in ("low", "mid", "high"))
+                            + "."
+                        ]
+                        if savings is not None
+                        else []
+                    ),
                     artifact
                     + (
                         f"Certified disagreement ≤ {budget} on seed {result['artifact_seed']}."
@@ -444,7 +461,7 @@ def write_audit(
     source: str | Path,
     out: str | Path,
     errors: Sequence[float],
-    costs: AuditCosts,
+    costs: AuditCosts | None = None,
     embedding_model: str | Path | None = None,
     encoding_cache: str | Path | None = None,
     show_examples: bool = False,
@@ -488,7 +505,7 @@ def write_audit(
             "warnings": list(logs.warnings),
             "truncated_after_row": logs.truncated_after_row,
         },
-        "cost_model": asdict(costs),
+        "cost_model": asdict(costs) if costs is not None else None,
         "steps": [],
     }
     with tempfile.TemporaryDirectory(prefix=".stepdown-audit-", dir=target.parent) as temporary:

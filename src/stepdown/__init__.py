@@ -14,7 +14,7 @@ from .signature import sign_artifact
 from .step import Step, step
 from .store import JsonlStore, LogStore, Record, SqliteStore
 
-__version__ = "0.3.0"
+__version__ = "0.4.0"
 
 __all__ = [
     "Abstain",

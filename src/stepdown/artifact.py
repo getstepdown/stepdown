@@ -34,7 +34,7 @@ from .normalize import NORMALIZATION_VERSION, normalize
 from .report import CompileReport
 from .runtime import CompiledStep
 from .signature import SIGNATURE_FILENAME, verify_manifest
-from .step import AsyncTeacher, Teacher
+from .step import AsyncTeacher, Teacher, split_teacher
 from .structured import FIELD_PROPOSAL_BACKEND, OutputSchema, StructuredStep
 from .tiers.embedding import LocalEncoder
 from .tiers.model import LocalModel
@@ -460,7 +460,7 @@ def _read_gate(path: Path) -> NoveltyGate | None:
 
 def load(
     directory: str | Path,
-    fallback: Teacher | None = None,
+    fallback: Teacher | AsyncTeacher | None = None,
     *,
     legacy_joblib: bool = False,
     async_fallback: AsyncTeacher | None = None,
@@ -475,6 +475,7 @@ def load(
     Format 5 also restricts model expansion and persists label-level monitor disables. Format 1
     requires explicit legacy_joblib=True and a trusted artifact producer.
     """
+    fallback, async_fallback = split_teacher(fallback, async_fallback)
     path = Path(directory)
     key = verify_key or os.getenv("STEPDOWN_VERIFY_KEY")
     manifest = read_manifest(path, verify_key=key, require_signature=require_signature)

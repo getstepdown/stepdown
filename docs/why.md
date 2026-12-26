@@ -14,7 +14,8 @@ things is in the way:
 | The LLM is unsure | Disagreement piles up on requests where the LLM's own probability was split. | Define labels more clearly, or merge labels that overlap. |
 | Contradictions | The same input got different answers. | Use temperature 0 and a fixed prompt. |
 
-The third check needs [logged label probabilities](probabilities.md). Greedy
+It also warns about labels that differ only in spelling (`Refund` and `refund`) and
+about outputs that look like free text. The LLM-is-unsure check needs [logged label probabilities](probabilities.md). Greedy
 decoding (temperature 0) makes an LLM repeat itself, but it does not make it sure:
 the split requests are still the ones a local model gets wrong.
 

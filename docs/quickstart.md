@@ -50,8 +50,11 @@ folder over, and pass its path as `--embedding-model`.
 
 ## 4. Audit, then compile your own logs
 
-Export one task's calls as JSONL with `input` and `output` fields (or use one of
-the [supported export formats](audit.md)). Redact sensitive fields first.
+Every command reads JSONL, CSV, and exports from OpenAI, Anthropic, Langfuse,
+LangSmith and OpenTelemetry ([formats](audit.md)). Redact sensitive fields first.
+The format and common column names (`text`, `label` and similar) are detected. If
+yours are different, name them with `--input-field` and `--output-field`. If the
+export holds several tasks, `compile` lists them and you pick one with `--task`.
 
 ```sh
 stepdown audit export.jsonl --embedding-model bge-small \
@@ -62,7 +65,8 @@ stepdown report build/ticket-intent
 ```
 
 The audit estimates coverage and savings at each budget and checks how
-consistently your LLM labels similar inputs. The compile report lists each
+consistently your LLM labels similar inputs. Leave out the two price options to
+see coverage only. The compile report lists each
 route, what it accepted on held-out logs, and its certified upper bound.
 
 In Python, pass `embedding_model="bge-small"` to `step.compile(...)`,
@@ -72,6 +76,14 @@ then save and load the result:
 compiled.save("build/ticket-intent")
 restored = sd.load("build/ticket-intent", fallback=teacher)
 label = restored("Where is my refund?")
+```
+
+If your LLM client is async, pass the `async def` function in the same places and
+await the route:
+
+```python
+restored = sd.load("build/ticket-intent", fallback=ask_llm)  # async def ask_llm(text)
+result = await restored.aroute("Where is my refund?")
 ```
 
 ## Before you deploy

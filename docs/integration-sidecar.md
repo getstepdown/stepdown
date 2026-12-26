@@ -23,5 +23,6 @@ an artifact and pass the same path to `serve`. Stop the server with Ctrl-C.
 The server binds to localhost only and limits request bytes. To require a bearer
 token, set `STEPDOWN_SERVE_TOKEN` before starting it and send
 `Authorization: Bearer <token>`. The CLI uses a 30-second default fallback timeout; this recipe
-explicitly sets two seconds. Timed-out synchronous callables may continue running.
+explicitly sets two seconds. For a container or load-balancer probe, use
+`curl http://127.0.0.1:8080/health`. Timed-out synchronous callables may continue running.
 No online provider is attached, and this example makes no throughput claim.

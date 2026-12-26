@@ -1,5 +1,29 @@
 # Changelog
 
+## 0.4.0
+
+- **Fixed:** an `async def` LLM function was never awaited, so requests sent to the
+  LLM got a coroutine object as their answer. `sd.step`, `compile` and `sd.load` now
+  accept async functions; use `await compiled.aroute(text)`. Calling the sync `route`
+  raises a clear error instead.
+- **Fixed:** if a spot check failed because the LLM was down, `route` and
+  `route_batch` raised the error and lost the certified local answer. They now
+  return the answer, log a warning and count it in `compiled.monitor.failed_checks`.
+- Compile, `why`, `eval` and `audit` read the same exports: OpenAI, Anthropic, Langfuse,
+  LangSmith, OpenTelemetry, CSV and JSONL. All accept `--format`, `--input-field`,
+  `--output-field`, `--label-map`, `--lenient` and related options. Common column names such as
+  `text` and `label` are found on their own, with a note naming the columns used.
+  `--task` picks one task from a mixed export.
+- Keep label probabilities when importing JSONL logs.
+- `stepdown audit` works without prices. It then reports coverage and leaves out
+  savings.
+- `compile` prints one line with the result and what to do next. `compile` and `why`
+  warn about labels that differ only in spelling and about logs that look like free
+  text.
+- Add `stepdown --version`.
+- `stepdown serve` answers `GET /health` and accepts async fallback functions.
+- `route_batch` accepts any iterable. Requests that are not strings raise a clear error.
+
 ## 0.3.0
 
 - Add `stepdown download-model` and `sd.download_model()`. They fetch the pinned
