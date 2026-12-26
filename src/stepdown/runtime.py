@@ -232,6 +232,12 @@ class CompiledStep:
             return None, "fallback", None, None, "label_disabled_by_monitor"
         return result
 
+    def _normalize(self, text: str) -> str:
+        # Check here: artifacts embed the source of `normalize`, so it must not change.
+        if not isinstance(text, str):
+            raise TypeError(f"Pass the request text as a string, not {type(text).__name__}.")
+        return normalize(text, version=self._normalization_version)
+
     def _cheap(self, text: str) -> _CheapResult:
         code = self._code_result(text)
         return self._label_result(code if code is not None else self._predict_model([text])[0])
@@ -246,7 +252,7 @@ class CompiledStep:
 
     def _route(self, text: str, *, replay: str | None = None, observe: bool = True) -> RouteResult:
         start = perf_counter()
-        normalized = normalize(text, version=self._normalization_version)
+        normalized = self._normalize(text)
         return self._finish_route(text, self._cheap(normalized), start, replay, observe)
 
     def _finish_route(
@@ -366,9 +372,7 @@ class CompiledStep:
     async def aroute(self, text: str) -> RouteResult:
         """Route asynchronously and schedule shadow work outside the request path."""
         start = perf_counter()
-        result = await asyncio.to_thread(
-            self._cheap, normalize(text, version=self._normalization_version)
-        )
+        result = await asyncio.to_thread(self._cheap, self._normalize(text))
         answer, path, confidence, novelty, reason = self._label_result(result)
         if answer is not None:
             code_path = path if path in {"exact", "rule"} else None
@@ -427,9 +431,7 @@ class CompiledStep:
             raise TypeError("Pass a list of requests, or use route() for a single one.")
         texts = list(texts)
         start = perf_counter()
-        proposals = self._cheap_many(
-            [normalize(text, version=self._normalization_version) for text in texts]
-        )
+        proposals = self._cheap_many([self._normalize(text) for text in texts])
         results = []
         for text, proposal in zip(texts, proposals, strict=True):
             _, path, _, _, _ = proposal

@@ -15,8 +15,6 @@ def normalize(text: str, *, version: int = NORMALIZATION_VERSION) -> str:
         >>> normalize("  Ｓtraße—REFUND! ")
         'strasse refund'
     """
-    if not isinstance(text, str):
-        raise TypeError(f"Pass the request text as a string, not {type(text).__name__}.")
     text = unicodedata.normalize("NFKC", text).casefold()
     if version == 2:
         text = unicodedata.normalize("NFKC", text)
