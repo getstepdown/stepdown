@@ -21,7 +21,7 @@ See [preparing exports](audit.md) and the [API reference](reference.md#api).
 |---|---|---|
 | **Exact match** | A table of normalised inputs seen in the logs, with the LLM's answer. | The input must match exactly after normalisation. |
 | **Phrase rules** | Short phrases mined from the logs that predict one label. | The rule must fire, the classifier must agree, and the input must look familiar for that label. |
-| **Small classifier** | Logistic regression on TF-IDF features, plus BGE-small embeddings with `stepdown[embed]`. | Confidence above a threshold, and a novelty check: the request must be close enough to logged examples of the predicted label. |
+| **Small classifier** | Logistic regression on TF-IDF features, plus BGE-small embeddings with `stepdown[embed]`. Trains on [label probabilities](probabilities.md) when your log has them. | Confidence above a threshold, and a novelty check: the request must be close enough to logged examples of the predicted label. |
 
 The novelty check ranks how far a request is from training examples of the
 predicted label (nearest-neighbour distances) and turns that into a conformal
@@ -46,8 +46,8 @@ assumptions: [The guarantee](guarantee.md).
 
 Call `compiled.route(text)` in process, use `aroute` for async code, or run the
 loopback sidecar with `stepdown serve`. Anything a route declines goes to your
-LLM. A single request takes about 7 ms locally on a laptop CPU with the embedding
-tier ([measurement](https://github.com/getstepdown/stepdown/blob/main/reviews/sim/hnfaq/latency_cache.json)).
+LLM. With the embedding tier, a single request takes about 7 ms locally on a laptop and
+16 ms on a cloud VM ([measurements](results.md#speed-and-a-plain-cache)).
 
 ## 5. Monitor
 

@@ -5,9 +5,10 @@ inputs and outputs. A **compiled step** tries cheaper answers and calls the same
 teacher when it abstains. The compiled folder belongs in your deployment, not on
 a Stepdown server.
 
-The v0.1 design has an exact normalized-input table, mined phrase rules and a
-TF-IDF/logistic-regression classifier with an optional frozen local BGE embedding
-path. Rules and model confidence alone are not
+Stepdown has three local routes: an exact table of normalized inputs, mined phrase
+rules, and a logistic-regression classifier on TF-IDF features with optional local
+BGE embeddings. If your log has [label probabilities](probabilities.md), the
+classifier trains on them. Rules and model confidence alone are not
 permission to answer. Calibration determines which tiers can be enabled and
 which gates pass. A failed tier should be disabled and visible in the report.
 

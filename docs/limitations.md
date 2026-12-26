@@ -5,7 +5,7 @@ labels in place of an LLM unless they say otherwise.
 
 - **Small data.** With 1,000 logged calls Stepdown certified nothing on either
   dataset (0% answered locally). At 3,000 calls and a 1% budget, 2 of 3 seeds
-  still certify nothing. Plan on ~10k logged calls per step. [Source](https://github.com/getstepdown/stepdown/blob/main/reviews/stage-bc-dc2acf0.md#appendix-a-stepdown-numbers-on-main-dc2acf0-recomputed-from-per-request-records-2026-11-25)
+  still certify nothing. Plan on ~10k logged calls per step. [Source](results.md#how-much-data-you-need)
 - **Phrase rules now pass the same familiarity check, at a coverage cost.**
   A rule answers only if the local model agrees and the input looks familiar
   for that label. On a 10-category product dataset, requests from categories
@@ -35,7 +35,13 @@ labels in place of an LLM unless they say otherwise.
 - **New-category fallback is measured, not guaranteed.** On Banking77 and
   CLINC150, requests from categories missing from the logs fall back to the LLM
   ≥95% of the time from about 10k logged calls. At 3k, individual seeds drop to
-  about 94%. [Source](benchmarks.md#review-corrections-current-main-dev-only-label-as-teacher)
+  about 94%. When such requests are mixed into ordinary traffic, the budget itself can
+  be missed: at 1%, 2 of 3 seeds on each dataset ended at 1.3–1.8%. [Source](benchmarks.md#traffic-outside-the-assumptions)
+- **Without the embedding tier, out-of-scope requests break the budget more easily.**
+  With TF-IDF only, CLINC150 at a 3% budget ended at 3.3–3.8% on all 3 seeds, because
+  out-of-scope requests are far more common in its test set than in the logs. In-scope
+  requests stayed at 1.7–2.0%. Install `stepdown[embed]`.
+  [Source](results.md#without-the-embedding-tier)
 - **Multi-label tasks aren't supported.** A tag set is treated as one whole
   label, with no per-tag guarantee. [Source](https://github.com/getstepdown/stepdown/blob/main/reviews/stage-bc-dc2acf0.md#3-goemotions)
 - **Coverage depends on how consistent and how sure your LLM is.** Stepdown can only answer
@@ -45,9 +51,10 @@ labels in place of an LLM unless they say otherwise.
   Clearer label definitions, a stronger model or
   [logged probabilities](probabilities.md) can help; [`stepdown why`](why.md) shows
   what is in the way. [Source](https://github.com/getstepdown/stepdown/blob/main/reviews/pr-64.md#3-why-did-coverage-collapse)
-- **Results are dev-only.** The main results use dataset labels as the teacher.
-  The one real-LLM result is a cheap model on two public intent datasets, with
-  frozen cached answers, not live traffic. [Source](https://github.com/getstepdown/stepdown/blob/main/results/real-teacher/summary.md)
+- **Results are benchmarks, not production traffic.** The main results use dataset
+  labels as the teacher. The real-LLM results cover one cheap hosted model on two
+  intent datasets and [four small open models](probabilities.md#does-it-help) on a third,
+  all with saved answers. [Source](https://github.com/getstepdown/stepdown/blob/main/results/real-teacher/summary.md)
 - **The bound assumes future traffic looks like your logs.** It covers disagreement
   with your LLM, not ground-truth accuracy, and not shifted, adversarial or
   correlated traffic. The embedding path works best with English text.
@@ -55,8 +62,8 @@ labels in place of an LLM unless they say otherwise.
 ## More detail
 
 - **Distribution shift:** unfamiliar classes can resemble known ones. The
-  [historical stress cases](benchmarks.md#failures-unseen-classes-and-subset-to-full-shift)
-  show uncontrolled-model failures; the [round-two index](https://github.com/getstepdown/stepdown/blob/main/results/r2-generalization/summary.md)
+  [stress cases](benchmarks.md#traffic-outside-the-assumptions)
+  show how an ungated model fails; the [round-two index](https://github.com/getstepdown/stepdown/blob/main/results/r2-generalization/summary.md)
   retains any measured fallback-guard failures. Compile-time risk control does
   not cover shift. The independently reviewed CLINC150 seed-1 fallback failure
   remains a documented failure, not a passed cross-dataset safety claim.
@@ -89,15 +96,10 @@ labels in place of an LLM unless they say otherwise.
   can execute code. Artifacts may still contain normalized inputs and per-request
   vectors; protect them even in an offline deployment.
 
-The [matched TRACER comparison](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/accepted-error.md)
-is complete for the documented three-seed, order-seeded no-GBT profiles on
-Banking77 and CLINC150. Coverage and accepted-test error vary by setting; the
-[in-scope/OOS split](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/scope-breakdown.md)
-separately labels reviewer refits and their one-row discrepancy. These are
-label-teacher development results, not a universal competitive win.
+## Compared with TRACER
 
-Unseen-class fallback is an empirical **≥95% from about 10k logs** finding on
-Banking77/CLINC150, not a population guarantee. Three-thousand-log cases can fall
-to about 94%; products retains a rule-tier failure even at larger sizes.
-Unseen-class scenarios with fewer than two remaining training classes are N/A.
-GoEmotions remains unscored until its benchmark uses the structured schema.
+The [matched comparison](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/accepted-error.md)
+with TRACER 0.3.3 covers three seeds on two datasets with dataset labels as the
+teacher. TRACER answers more on ordinary Banking77 traffic at a 3% budget; Stepdown
+does better on unseen categories. It is not a general win for either. See
+[Comparison](comparison.md).

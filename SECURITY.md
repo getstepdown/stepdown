@@ -3,7 +3,7 @@
 Report vulnerabilities privately through
 [Stepdown's GitHub security advisories](https://github.com/getstepdown/stepdown/security/advisories/new).
 
-Formats 2 and 3 store model coefficients, vocabulary and feature weights as
+Artifact formats 2 to 5 store model coefficients, vocabulary and feature weights as
 JSON and numeric arrays. Stepdown reads generated rules as literal data.
 Format 1 requires an explicit `legacy_joblib=True` opt-in. Its Joblib
 reader can execute arbitrary code, so enable it only for a trusted producer.

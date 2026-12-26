@@ -42,8 +42,7 @@ Redact sensitive text **before** recording or compiling. Inspect outputs and
 metadata as well as inputs; a regular expression cannot guarantee removal of
 names, secrets or all identifiers. Keep the same preprocessing at deployment,
 because redaction changes the features the classifier sees. Artifacts can retain
-normalized text and per-example features, and joblib is executable pickle; see
-[security](security.md). Keep logs, caches and artifacts out of git.
+normalized text and per-example features; see [security](security.md). Keep logs, caches and artifacts out of git.
 
 Today you can follow `python examples/05_audit_openai_logs.py`,
 `06_audit_anthropic_logs.py`, or `07_audit_langfuse_export.py` from the examples

@@ -1,0 +1,131 @@
+{
+ "stepdown": "0.3.0",
+ "python": "3.13.18",
+ "cpu": "Intel(R) Xeon(R) Processor @ 2.30GHz",
+ "logical_cpus": 2,
+ "tfidf_only": {
+  "banking77 budget=0.01": [
+   {
+    "seed": 0,
+    "coverage": 0.0,
+    "disagreement": null
+   },
+   {
+    "seed": 1,
+    "coverage": 0.2162,
+    "disagreement": 0.012
+   },
+   {
+    "seed": 2,
+    "coverage": 0.0,
+    "disagreement": null
+   }
+  ],
+  "banking77 budget=0.03": [
+   {
+    "seed": 0,
+    "coverage": 0.5328,
+    "disagreement": 0.0134
+   },
+   {
+    "seed": 1,
+    "coverage": 0.2162,
+    "disagreement": 0.012
+   },
+   {
+    "seed": 2,
+    "coverage": 0.211,
+    "disagreement": 0.0108
+   }
+  ],
+  "clinc150 budget=0.01": [
+   {
+    "seed": 0,
+    "coverage": 0.0,
+    "disagreement": null
+   },
+   {
+    "seed": 1,
+    "coverage": 0.0,
+    "disagreement": null
+   },
+   {
+    "seed": 2,
+    "coverage": 0.0,
+    "disagreement": null
+   }
+  ],
+  "clinc150 budget=0.03": [
+   {
+    "seed": 0,
+    "coverage": 0.5656,
+    "disagreement": 0.0325
+   },
+   {
+    "seed": 1,
+    "coverage": 0.5889,
+    "disagreement": 0.0377
+   },
+   {
+    "seed": 2,
+    "coverage": 0.5618,
+    "disagreement": 0.035
+   }
+  ]
+ },
+ "exact_cache": {
+  "test_hit_rate": 0.0,
+  "distinct_logged_inputs": 0.9971
+ },
+ "latency_banking77": {
+  "p50_ms": 15.74,
+  "p95_ms": 23.26,
+  "p99_ms": 32.19,
+  "requests": 1000,
+  "local_share": 0.584,
+  "threads": "1",
+  "note": "route() wall time, one request at a time; the fallback is an in-memory lookup"
+ },
+ "clinc150_tfidf_only_3pct_by_scope": {
+  "note": "TF-IDF only, 3% budget: [local answers, disagreements] on test requests",
+  "out_of_scope_share": {
+   "logs": 0.0066,
+   "test": 0.1818
+  },
+  "seeds": [
+   {
+    "seed": 0,
+    "in_scope": [
+     3060,
+     52
+    ],
+    "out_of_scope": [
+     51,
+     49
+    ]
+   },
+   {
+    "seed": 1,
+    "in_scope": [
+     3178,
+     63
+    ],
+    "out_of_scope": [
+     61,
+     59
+    ]
+   },
+   {
+    "seed": 2,
+    "in_scope": [
+     3042,
+     60
+    ],
+    "out_of_scope": [
+     48,
+     48
+    ]
+   }
+  ]
+ }
+}

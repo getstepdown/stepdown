@@ -37,7 +37,8 @@ and every one is paid for and waited on.
 
 Stepdown learns from your logged (input, LLM answer) pairs and builds three
 local routes: an exact-match table, mined phrase rules, and a small classifier on
-TF-IDF and embedding features. It runs in your process, with no Stepdown server
+TF-IDF and embedding features. If you log your LLM's label probabilities, the
+classifier trains on those too. It runs in your process, with no Stepdown server
 and no API calls of its own. Anything the routes decline goes to your LLM as before.
 
 The safety promise: you choose a budget such as *"disagree with my LLM on at most
@@ -49,17 +50,18 @@ drift are switched off. The bound is about agreement with *your* LLM, not ground
 truth, and it assumes future traffic looks like your logs.
 
 <p align="center">
-  <img alt="Terminal demo: pip install stepdown[embed], stepdown audit on 9,978 Banking77 logs reports 57% coverage at a 1% budget, stepdown compile, and the compile report showing 57.47% answered locally with a certified upper bound of 1.00%" src="https://raw.githubusercontent.com/getstepdown/stepdown/main/docs/assets/demo.gif" width="100%"><br>
-  <sub>A real run, sped up 4×: install, audit 9,978 Banking77 logs, compile at a 1% budget, read the report. <a href="https://github.com/getstepdown/stepdown/blob/main/benchmarks/demo.tape">Recording script</a>.</sub>
+  <img alt="Terminal demo: pip install stepdown[embed], stepdown download-model, stepdown audit on 9,978 Banking77 logs reports 57% coverage at a 1% budget, stepdown compile, and the compile report showing 57.50% answered locally with a certified upper bound of 1.00%" src="https://raw.githubusercontent.com/getstepdown/stepdown/main/docs/assets/demo.gif" width="100%"><br>
+  <sub>A real run of 0.3.0 with the waits cut short: install, fetch the model, audit 9,978 Banking77 logs, compile at a 1% budget, read the report. <a href="https://github.com/getstepdown/stepdown/blob/main/benchmarks/record_demo.py">Recording script</a>.</sub>
 </p>
 
 ## Results
 
 > [!IMPORTANT]
-> The headline numbers use **dataset labels in place of an LLM** and the
-> **embedding tier** (`pip install "stepdown[embed]"`). With TF-IDF features only,
-> a 1% budget certified nothing in 5 of 6 Banking77 and CLINC150 runs
-> ([numbers](https://getstepdown.github.io/stepdown/results/#without-the-embedding-tier)).
+> Coverage was measured again on **0.3.0**. The headline numbers use **dataset
+> labels in place of an LLM** and the **embedding tier** (`pip install "stepdown[embed]"`). With TF-IDF features only,
+> a 1% budget certified nothing in 5 of 6 Banking77 and CLINC150 runs, and
+> CLINC150 went over a 3% budget on all 3 seeds, because its test set has far more
+> out-of-scope requests than the logs ([numbers](https://getstepdown.github.io/stepdown/results/#without-the-embedding-tier)).
 > With a real LLM as the teacher, coverage was lower (third chart).
 
 <p align="center">
@@ -67,7 +69,7 @@ truth, and it assumes future traffic looks like your logs.
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/getstepdown/stepdown/main/docs/assets/chart-coverage-narrow-dark.svg">
     <img alt="Share of requests answered locally, mean of 3 seeds: Banking77 57.9% at a 1% budget and 60.9% at 3%; CLINC150 40.2% at both." src="https://raw.githubusercontent.com/getstepdown/stepdown/main/docs/assets/chart-coverage-narrow-light.svg" width="460">
   </picture><br>
-  <sub>0 of 3 seeds over budget in each setting. Source: <a href="https://github.com/getstepdown/stepdown/blob/main/reviews/stage-bc-dc2acf0.md#appendix-a-stepdown-numbers-on-main-dc2acf0-recomputed-from-per-request-records-2026-11-25">per-request recomputation</a>, matching the committed <a href="https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-main-dc2acf0/b/banking77-stepdown/summary.md">Banking77</a> and <a href="https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-main-dc2acf0/b/clinc150-stepdown/summary.md">CLINC150</a> reports. CLINC150 counts all test rows, including 1,000 out-of-scope ones.</sub>
+  <sub>0 of 3 seeds over budget in each setting. Source: 0.3.0 reports for <a href="https://github.com/getstepdown/stepdown/blob/main/results/v0.3.0/banking77/summary.md">Banking77</a> and <a href="https://github.com/getstepdown/stepdown/blob/main/results/v0.3.0/clinc150/summary.md">CLINC150</a>. CLINC150 counts all test rows, including 1,000 out-of-scope ones.</sub>
 </p>
 
 <p align="center">
@@ -75,7 +77,7 @@ truth, and it assumes future traffic looks like your logs.
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/getstepdown/stepdown/main/docs/assets/chart-unseen-narrow-dark.svg">
     <img alt="Requests from categories held out of the logs that were sent back to the LLM, mean of 3 seeds. Stepdown 99.0% in all four settings. TRACER 0.3.3: Banking77 91.2% at 1% and 69.2% at 3%; CLINC150 82.1% at 1% and 41.4% at 3%." src="https://raw.githubusercontent.com/getstepdown/stepdown/main/docs/assets/chart-unseen-narrow-light.svg" width="460">
   </picture><br>
-  <sub>A local answer to an unseen category is always wrong. Where TRACER does better: on ordinary Banking77 traffic at 3% it answers 83.5% locally vs our 60.9%. Source: <a href="https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/novel-class.md">novel-class comparison</a>, <a href="https://getstepdown.github.io/stepdown/comparison/">comparison protocol</a>.</sub>
+  <sub>A local answer to an unseen category is always wrong. TRACER 0.3.3 is its latest release as of December 2026. Where TRACER does better: on ordinary Banking77 traffic at 3% it answers 83.5% locally vs our 60.9%. Source: <a href="https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/novel-class.md">novel-class comparison</a>, <a href="https://getstepdown.github.io/stepdown/comparison/">comparison protocol</a>.</sub>
 </p>
 
 <p align="center">
@@ -83,7 +85,7 @@ truth, and it assumes future traffic looks like your logs.
     <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/getstepdown/stepdown/main/docs/assets/chart-teacher-narrow-dark.svg">
     <img alt="Answered locally with dataset labels vs Gemini Flash-Lite as the teacher, mean of 3 seeds: Banking77 1% budget 57.9% vs none certified; Banking77 3% 60.9% vs 18.6%; CLINC150 1% 40.2% vs 18.7%; CLINC150 3% 40.2% vs 27.4%." src="https://raw.githubusercontent.com/getstepdown/stepdown/main/docs/assets/chart-teacher-narrow-light.svg" width="460">
   </picture><br>
-  <sub>Gemini labelled 14.5% of near-duplicate Banking77 pairs differently, against 4% in the dataset. Stepdown can only answer locally where the LLM agrees with itself. Source: <a href="https://github.com/getstepdown/stepdown/blob/main/results/real-teacher/summary.md">real-teacher results</a>, <a href="https://github.com/getstepdown/stepdown/blob/main/reviews/pr-64.md">review</a>.</sub>
+  <sub>Gemini labelled 14.5% of near-duplicate Banking77 pairs differently, against 4% in the dataset. Stepdown can only answer locally where the LLM agrees with itself. Measured before 0.1.0; the saved Gemini answers were not kept, so this chart was not re-run. Source: <a href="https://github.com/getstepdown/stepdown/blob/main/results/real-teacher/summary.md">real-teacher results</a>, <a href="https://github.com/getstepdown/stepdown/blob/main/reviews/pr-64.md">review</a>.</sub>
 </p>
 
 ## Quickstart
@@ -139,6 +141,7 @@ To check an export without compiling anything, run
   10,000 logged calls per step.
 - **The bound assumes future traffic looks like your logs.** Unseen categories
   mostly go back to the LLM (≥95% from about 10k logs), but that is measured, not guaranteed.
+  Mixed into ordinary traffic, they pushed 2 of 3 seeds past a 1% budget (1.3–1.8%).
 - **Single-label classification only, and alpha.** No production users yet; APIs may change.
 
 All known limitations: [Limitations](https://getstepdown.github.io/stepdown/limitations/).
@@ -152,9 +155,12 @@ All known limitations: [Limitations](https://getstepdown.github.io/stepdown/limi
   [Real-LLM results](https://getstepdown.github.io/stepdown/real-llm/) ·
   [Comparison with TRACER](https://getstepdown.github.io/stepdown/comparison/)
 - [Audit your logs](https://getstepdown.github.io/stepdown/RUNBOOK_AUDIT/) ·
+  [Why is my coverage low?](https://getstepdown.github.io/stepdown/why/) ·
+  [Label probabilities](https://getstepdown.github.io/stepdown/probabilities/) ·
   [Integrations](https://getstepdown.github.io/stepdown/integrations/) ·
   [API and CLI reference](https://getstepdown.github.io/stepdown/reference/) ·
-  [FAQ](https://getstepdown.github.io/stepdown/faq/)
+  [FAQ](https://getstepdown.github.io/stepdown/faq/) ·
+  [Changelog](https://github.com/getstepdown/stepdown/blob/main/CHANGELOG.md)
 
 ## License
 

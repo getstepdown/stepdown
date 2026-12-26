@@ -1,36 +1,52 @@
 # Monitoring and drift
 
-The runtime contract accepts `shadow_rate` during compile. A random subset of
-cheap answers is checked against the fallback teacher; disagreements should
-update tier health and eventually disable a failing tier. Those calls cost money
-even when the cheap answer was served. Use the same teacher model/prompt version
-or explicitly treat the change as drift.
+The compile-time bound assumes traffic keeps looking like your logs. Monitoring is
+the check for when it stops. A random share of local answers (`shadow_rate`, 2% by
+default) is also sent to your LLM, and a route or label that clearly disagrees too
+often is switched off. Those checks are real LLM calls, so they cost money. Use the
+same model and prompt version as the logs, or treat the change as drift.
 
-`examples/04_monitoring.py` uses an offline teacher, full shadow sampling and
-an intentional label change. It requires a cheap route before drift, then
-observes the actual core disabling that tier and using fallback. A failure to
-accept or disable raises an error instead of presenting a simulated success.
+## Watch it
 
-The merged runtime checks shadows synchronously by default. Inspect
-`compiled.monitor.stats(tier)` and `compiled.monitor.is_disabled(tier)`; attach
-`compiled.monitor.on_disable` for alerts. A dispatcher can schedule checks
-asynchronously, in which case the application must manage outstanding work.
-The example uses the default synchronous behavior.
+```python
+compiled.monitor.stats("model")          # samples, disagreements and bound for one route
+compiled.monitor.is_disabled("model")    # also "code", or "label:<answer>"
+compiled.monitor.on_disable = alert      # your function, called with the key and details
+```
 
-Before deployment, inspect accepted counts, disagreement, disabled tiers,
-fallback volume, teacher version and shadow cost. Low traffic may provide too
-little evidence for timely drift detection. Account for response delays, process
-restarts and multiple workers. Monitor state is local to the process; saved artifacts carry disabled-tier
-flags, while durable multi-worker monitoring is future work. Recompile using fresh representative logs after drift.
+`route` runs the check before it returns. `aroute` runs it in the background; call
+`await compiled.drain_shadow()` at shutdown.
 
-The merged monitor disables a tier only when a **lower** confidence bound on
-its disagreement exceeds epsilon: evidence of degradation. It checks complete,
-non-overlapping windows and spends delta across successive looks using
-`delta / (look * (look + 1))`. A high upper bound from too little data does not
-trigger disable. The former implementation did disable healthy tiers; a later core change
-replaced that policy. The example now checks a healthy phase before adding drift.
+`examples/04_monitoring.py` runs the whole cycle offline: a healthy phase, a
+deliberate label change, then the route switching off and requests going to the LLM.
 
-This can detect drift slowly at low shadow rates. Restarting a monitor resets its
-look counter and confidence allowance; saved disabled flags do not preserve the
-full statistical history. Multiple workers need coordinated state to claim a
-single lifetime alarm budget. Recompile after investigating an alarm.
+## Keep the history
+
+By default the counts live in memory and are lost on restart. To keep them, and to
+share them between workers, attach a SQLite file before serving:
+
+```python
+compiled.persist_monitor("requests.sqlite")
+```
+
+Call it again with the same file after loading the same artifact. Without it, each
+process starts its own count, and only the switched-off flags are saved with an
+artifact.
+
+## When it switches something off
+
+A route is switched off when a **lower** confidence bound on its disagreement exceeds
+the budget, so it takes evidence that something is wrong. A high upper bound from too
+little data does not trigger it. A label is switched off when its lower bound exceeds
+the higher of the budget and the bound that label had at compile time.
+
+The monitor looks at complete, separate windows of samples and splits its false-alarm
+allowance over them, using `delta / (look * (look + 1))` at each look. At a 1% budget
+a window is 299 samples, so at a 2% shadow rate the first look comes after about
+15,000 local answers.
+
+This is slow at low shadow rates. Rare labels can need tens of thousands of requests
+before anything can be concluded ([measured cases](limitations.md)). Before you
+deploy, check the expected number of samples per week, and watch fallback volume
+and LLM version next to the monitor. After an alarm, find the cause and recompile on
+fresh logs.

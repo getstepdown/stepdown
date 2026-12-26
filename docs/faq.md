@@ -81,7 +81,7 @@ and [log probabilities](probabilities.md) to recover some coverage. See
 
 The parts are deliberately standard: an exact-match table, mined phrase rules,
 logistic regression on TF-IDF and BGE features, and a nearest-neighbour novelty
-check. What is new is the gating: each route is tested on held-out logs and
+check. The useful part is the gating: each route is tested on held-out logs and
 switched on only if a Clopper–Pearson bound, with fixed-sequence threshold
 testing, fits your budget. A plain kNN classifier answers everything; this one
 answers only where the evidence allows. See [The guarantee](guarantee.md).
@@ -110,7 +110,8 @@ See [Security and data](security.md).
 
 ## Does it work fully offline?
 
-Compiling and local answers do. A remote LLM is still called when a route
+Yes for compiling and local answers. The one download is the embedding model, which
+you fetch once with `stepdown download-model` or copy over from another machine. A remote LLM is still called when a route
 declines and for shadow checks. A fully offline deployment needs a local
 fallback or an explicit abstain policy.
 
@@ -124,8 +125,9 @@ nothing. Fewer logs mean it answers less locally, not that it answers wrongly.
 
 ## What's the latency?
 
-On a laptop CPU (one thread, embedding tier), one `route()` call on Banking77
-took 6.9 ms median, 16.9 ms p95 and 28.6 ms p99. For fallbacks the LLM call
+With one CPU thread and the embedding tier, one `route()` call on Banking77 took
+15.7 ms median and 32.2 ms p99 on a cloud VM (0.3.0), and 6.9 ms median and 28.6 ms p99
+on an Apple laptop (0.1.0). For fallbacks the LLM call
 itself is not included. There are no published server or GPU numbers.
 
 ## Does it handle multi-label classification?
@@ -147,11 +149,11 @@ Recompile when you change the model or prompt. See [Monitoring](monitoring.md).
 ## Much of this was written with AI coding agents. Why trust it?
 
 Trust should come from checks you can see, not from who typed the code: about
-180 tests with over 90% line coverage, type checking and linting in CI, and
-independent reproductions of every published number, with the reviews in the
-repository. Those reviews caught real bugs before release; for example, an early
+220 tests with 93% line coverage, type checking and linting on every change, a CI job
+that runs the real embedding model, and a weekly install of the published package. The
+benchmark scripts and results are in the repository, along with the reviews. Those reviews caught real bugs before release; for example, an early
 version let phrase rules skip the novelty check, which answered new categories
-wrongly. The source is about 35 files; read it.
+wrongly. The source is under 40 files; read it.
 
 ## Are the headline numbers realistic for my setup?
 

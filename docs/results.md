@@ -4,9 +4,10 @@
     These results use the datasets' **labels in place of an LLM**, on the official
     test splits, with 3 seeds. Unless a table says otherwise they use the
     **embedding tier** (`stepdown[embed]`, BGE-small). Results with a real LLM
-    as the teacher are on [Real-LLM results](real-llm.md). They are development
-    benchmarks on two public intent datasets, not production traffic. Commit
-    hashes refer to pre-release development history.
+    as the teacher are on [Real-LLM results](real-llm.md). They are benchmarks on
+    public intent datasets, not production traffic. Coverage, unseen categories,
+    log size, TF-IDF only and latency were measured again on **Stepdown 0.3.0**.
+    The TRACER runs and the products study are older, from before 0.1.0.
 
 ## Coverage within the budget
 
@@ -19,22 +20,21 @@
 
 | Dataset | Logged calls | Test rows | Budget | Answered locally (mean ± sd) | Disagreement on local answers | Seeds over budget |
 |---|---:|---:|---:|---:|---:|---:|
-| Banking77 (77 intents) | 9,978 | 3,080 | 1% | **57.9%** ± 1.6 | 0.88% | 0/3 |
-| Banking77 | 9,978 | 3,080 | 3% | 60.9% ± 1.0 | 1.19% | 0/3 |
+| Banking77 (77 intents) | 9,978 | 3,080 | 1% | **57.9%** ± 1.7 | 0.90% | 0/3 |
+| Banking77 | 9,978 | 3,080 | 3% | 60.9% ± 1.2 | 1.21% | 0/3 |
 | CLINC150 (151 intents) | 15,080 | 5,500 | 1% | **40.2%** ± 0.6 | 0.69% | 0/3 |
 | CLINC150 | 15,080 | 5,500 | 3% | 40.2% ± 0.6 | 0.69% | 0/3 |
 
 CLINC150's test set includes 1,000 out-of-scope rows. Of the 4,500 in-scope rows,
 Stepdown answers about 49%.
-Source: [per-request recomputation](https://github.com/getstepdown/stepdown/blob/main/reviews/stage-bc-dc2acf0.md#appendix-a-stepdown-numbers-on-main-dc2acf0-recomputed-from-per-request-records-2026-11-25),
-matching the committed [Banking77](https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-main-dc2acf0/b/banking77-stepdown/summary.md)
-and [CLINC150](https://github.com/getstepdown/stepdown/blob/main/results/dev/r2-main-dc2acf0/b/clinc150-stepdown/summary.md) reports;
+Source: 0.3.0 reports for [Banking77](https://github.com/getstepdown/stepdown/blob/main/results/v0.3.0/banking77/summary.md) and
+[CLINC150](https://github.com/getstepdown/stepdown/blob/main/results/v0.3.0/clinc150/summary.md);
 [in-scope vs out-of-scope errors](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/scope-breakdown.md).
 
 ## Without the embedding tier
 
 Plain `pip install stepdown` uses TF-IDF features only. Same data and seeds,
-released package 0.1.0, answered locally per seed (0 / 1 / 2):
+0.3.0, answered locally per seed (0 / 1 / 2):
 
 | Dataset | Budget | TF-IDF only | With embeddings (mean) |
 |---|---:|---|---:|
@@ -43,10 +43,17 @@ released package 0.1.0, answered locally per seed (0 / 1 / 2):
 | CLINC150 | 1% | 0 / 0 / 0% | 40.2% |
 | CLINC150 | 3% | 56.6 / 58.9 / 56.2% | 40.2% |
 
-At a 1% budget, TF-IDF alone certified nothing in 5 of 6 runs. At 3% it can do
-well (CLINC150), but less reliably (Banking77).
-Source: [script](https://github.com/getstepdown/stepdown/blob/main/reviews/sim/hnfaq/tfidf_only.py),
-[output](https://github.com/getstepdown/stepdown/blob/main/reviews/sim/hnfaq/tfidf_only.json).
+At a 1% budget, TF-IDF alone certified nothing in 5 of 6 runs.
+
+**Its CLINC150 coverage at 3% came with a missed budget.** Test disagreement was 3.3%,
+3.8% and 3.5%, over 3% on all 3 seeds. Out-of-scope requests are 18% of the test set
+but 0.7% of the logs, so this is not traffic like the logs. On in-scope requests
+disagreement was 1.7–2.0%; the rest came from 48–61 out-of-scope requests answered
+locally, nearly all wrong. The embedding tier sends almost all of those back, and none
+of its runs on this page went over budget on ordinary test traffic. On Banking77 at 1%, the one seed that
+certified measured 1.2% on the test set (8 of 666).
+Source: [script](https://github.com/getstepdown/stepdown/blob/main/benchmarks/release_extras.py),
+[output](https://github.com/getstepdown/stepdown/blob/main/results/v0.3.0/extras.json).
 
 ## How much data you need
 
@@ -55,8 +62,8 @@ Answered locally per seed (0 / 1 / 2), by number of logged calls:
 | Dataset | Logged calls | 1% budget | 3% budget |
 |---|---:|---|---|
 | Banking77 | 1,000 | 0 / 0 / 0% | 0 / 0 / 0% |
-| Banking77 | 3,000 | 0 / 46.8 / 0% | 53.0 / 54.3 / 56.9% |
-| Banking77 | 9,978 | 59.2 / 56.1 / 58.5% | 60.4 / 60.3 / 62.0% |
+| Banking77 | 3,000 | 0 / 47.6 / 0% | 53.0 / 54.9 / 56.9% |
+| Banking77 | 9,978 | 59.2 / 56.0 / 58.6% | 60.4 / 60.0 / 62.2% |
 | CLINC150 | 1,000 | 0 / 0 / 0% | 0 / 0 / 0% |
 | CLINC150 | 3,000 | 36.6 / 0 / 0% | 40.1 / 45.9 / 41.3% |
 | CLINC150 | 10,000 | 44.3 / 0 / 39.5% | 45.5 / 0 / 41.9% |
@@ -64,7 +71,8 @@ Answered locally per seed (0 / 1 / 2), by number of logged calls:
 
 A 0 means the first test in the fixed sequence failed, so nothing was switched
 on. Plan on about 10,000 logged calls per step.
-Source: [review appendix A](https://github.com/getstepdown/stepdown/blob/main/reviews/stage-bc-dc2acf0.md#appendix-a-stepdown-numbers-on-main-dc2acf0-recomputed-from-per-request-records-2026-11-25).
+Source: 0.3.0 reports for [Banking77](https://github.com/getstepdown/stepdown/blob/main/results/v0.3.0/banking77-sizes/summary.csv) and
+[CLINC150](https://github.com/getstepdown/stepdown/blob/main/results/v0.3.0/clinc150-sizes/summary.csv).
 
 ## Unseen categories
 
@@ -86,7 +94,7 @@ request is wrong, so the right behaviour is to send it to the LLM.
 | CLINC150 | 3% | 1.0% | 58.6% |
 
 Mean of 3 seeds; TRACER's default order-seeded profile without gradient-boosted
-trees. Source: [novel-class comparison](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/novel-class.md).
+trees. Stepdown's column is the same on 0.3.0. Source: [novel-class comparison](https://github.com/getstepdown/stepdown/blob/main/results/r2-vs-tracer-main-dc2acf0/novel-class.md).
 
 ## Ordinary traffic against TRACER
 
@@ -114,14 +122,19 @@ to 46.9%. Sources: [review](https://github.com/getstepdown/stepdown/blob/main/re
 
 ## Speed and a plain cache
 
-* **Latency:** one `route()` call on Banking77 took 6.9 ms median, 16.9 ms p95
-  and 28.6 ms p99 (laptop CPU, one thread, embedding tier, released 0.1.0). The
-  LLM call itself is not included for fallbacks.
+* **Latency:** one `route()` call on Banking77, one thread, embedding tier. The LLM call
+  itself is not included for fallbacks.
+
+    | Machine | Version | Median | p95 | p99 |
+    |---|---|---:|---:|---:|
+    | Cloud VM, 2.3 GHz Intel Xeon | 0.3.0 | 15.7 ms | 23.3 ms | 32.2 ms |
+    | Apple laptop | 0.1.0 | 6.9 ms | 16.9 ms | 28.6 ms |
+
 * **Exact-match cache:** on Banking77, 99.7% of logged inputs are distinct, so a
   plain cache would answer 0% of the test requests.
 
-Source: [script](https://github.com/getstepdown/stepdown/blob/main/reviews/sim/hnfaq/latency_cache.py),
-[output](https://github.com/getstepdown/stepdown/blob/main/reviews/sim/hnfaq/latency_cache.json).
+Source: [0.3.0 output](https://github.com/getstepdown/stepdown/blob/main/results/v0.3.0/extras.json),
+[0.1.0 output](https://github.com/getstepdown/stepdown/blob/main/reviews/sim/hnfaq/latency_cache.json).
 
 ## More
 

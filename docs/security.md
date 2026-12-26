@@ -11,15 +11,19 @@ Keep API keys in environment variables only. Do not put them in examples, shell
 history, logs, notebooks or committed files. The teacher adapter never prints
 keys or full provider exception bodies. Its cached responses, batch journals and
 raw evaluation inputs are private local files, not safe public deliverables.
-Offline examples require no credentials. Example 02 uses your own Anthropic key
+The only Stepdown command that uses the network is
+`stepdown download-model`, which fetches the pinned embedding model and sends
+nothing from your logs. Offline examples require no credentials. Example 02 uses your own Anthropic key
 and makes billable requests; review its cost note before running it. Other SDK
 integration examples use mocked clients.
 
-Never load untrusted `model.joblib` files: joblib/pickle may execute arbitrary
-code. Generated Python rules execute too. Hash verification detects changed bytes
-relative to a manifest; an attacker can replace the manifest as well. Establish
-trusted provenance before loading, use least-privilege processes and review the
-artifact. Safer serialization is planned, not claimed as shipped.
+Artifacts store the model as JSON and numeric arrays, and the loader reads the
+generated `rules.py` as data without running it. The exception is format 1, from
+before 0.1.0: its Joblib payload can execute code, so loading it needs an explicit
+`legacy_joblib=True` and a producer you trust. Checksums detect changed bytes, but an
+attacker can replace the manifest too. When an artifact crosses a trust boundary,
+sign it with `stepdown sign` and load it with `verify_key` and
+`require_signature=True`.
 
 Before staging files, inspect `git status` and staged names. The root ignore file protects data, builds, environment files and Python caches.
 `results/.gitignore` protects `results/raw/` in fresh clones. Do not
@@ -31,7 +35,6 @@ For vulnerability reporting, see [SECURITY.md](https://github.com/getstepdown/st
 
 Artifacts can contain normalized training text in exact-match tables and per-input
 feature vectors/vocabulary in novelty and model files. Treat artifacts as sensitive
-as the logs. Checksums detect corruption, not a malicious author who rewrites the
-manifest; loading joblib/pickle requires trusting the artifact's origin. Redact
+as the logs. Redact
 before recording/compiling. The redaction hook handles input text, not every
 possible metadata/output field.

@@ -329,7 +329,7 @@ def flow_narrow():
 def main():
     flow()
     flow_narrow()
-    # README results table; reviews/stage-bc-dc2acf0.md appendix A. Dataset labels as teacher,
+    # results/v0.3.0/banking77 and results/v0.3.0/clinc150. Dataset labels as teacher,
     # BGE embedding tier, mean of 3 seeds.
     bar_chart(
         "chart-coverage",
@@ -337,10 +337,10 @@ def main():
         "Dataset labels stand in for the LLM · embedding tier on · mean of 3 seeds",
         [("1% error budget", None), ("3% error budget", None)],
         [("Banking77", "77 intents", (57.9, 60.9)), ("CLINC150", "151 intents", (40.2, 40.2))],
-        "Measured disagreement on local answers: 0.88% and 1.19% (Banking77), 0.69% (CLINC150).",
+        "Measured disagreement on local answers: 0.90% and 1.21% (Banking77), 0.69% (CLINC150).",
     )
     # results/r2-vs-tracer-main-dc2acf0/novel-class.md, default TRACER profile, mean of 3 seeds.
-    # Plotted value = 100% - novel coverage.
+    # Plotted value = 100% - novel coverage. Stepdown is the same on 0.3.0 (results/v0.3.0).
     bar_chart(
         "chart-unseen",
         "Requests from unseen categories sent back to the LLM",

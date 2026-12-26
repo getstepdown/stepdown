@@ -20,7 +20,8 @@ node examples/16_serve_node.mjs
 The artifact is generated from original synthetic ticket strings and the fallback
 is a local fake function; API spend is $0. Use a new `--out` directory to rebuild
 an artifact and pass the same path to `serve`. Stop the server with Ctrl-C.
-The server binds to localhost by default, limits request bytes and has no built-in
-authentication. The CLI uses a 30-second default fallback timeout; this recipe
+The server binds to localhost only and limits request bytes. To require a bearer
+token, set `STEPDOWN_SERVE_TOKEN` before starting it and send
+`Authorization: Bearer <token>`. The CLI uses a 30-second default fallback timeout; this recipe
 explicitly sets two seconds. Timed-out synchronous callables may continue running.
 No online provider is attached, and this example makes no throughput claim.

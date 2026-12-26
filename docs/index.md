@@ -14,6 +14,7 @@
 
 ```console
 $ pip install "stepdown[embed]"
+$ stepdown download-model
 $ stepdown audit export.jsonl --embedding-model bge-small \
     --teacher-cost-per-call 0.002 --monthly-calls 1000000 --out audit
 $ stepdown compile --logs export.jsonl --name ticket-intent --target-error 0.01 \
@@ -23,7 +24,7 @@ $ stepdown report build/ticket-intent
 
 <figure class="figure" markdown>
 ![Terminal demo: install, audit, compile, report](assets/demo.gif)
-<figcaption>A real run on 9,978 Banking77 logs, sped up 4×. The compiled step answers 57.47% of held-out requests locally with a certified upper bound of 1.00% disagreement.</figcaption>
+<figcaption>A real run on 9,978 Banking77 logs, waits cut short. The compiled step answers 57.50% of held-out requests locally with a certified upper bound of 1.00% disagreement.</figcaption>
 </figure>
 
 Want to know how much of your LLM spend Stepdown could cut? [Get a free audit](cost-audit.md).
@@ -56,5 +57,6 @@ All numbers, with sources: [Results](results.md).
 * [Two-minute tour](tour.md): what happens to a request, step by step.
 * [Quickstart](quickstart.md): install, fetch the embedding model, compile your own logs.
 * [Audit your logs](RUNBOOK_AUDIT.md): one command that estimates coverage and savings on an export.
+* [Why is my coverage low?](why.md) and [Log label probabilities](probabilities.md): how to answer more locally.
 * [The guarantee](guarantee.md): Clopper–Pearson bounds, Learn-then-Test and the novelty gate.
 * [Limitations](limitations.md) and [FAQ](faq.md).

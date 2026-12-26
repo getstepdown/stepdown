@@ -7,8 +7,7 @@ downloads. Auditing runs on the local CPU and costs $0 in provider calls.
 
 ## Install on a clean machine
 
-Use a terminal with Python 3.11 or newer. The package supports
-Python 3.10–3.13. These commands use a POSIX shell on macOS or Linux.
+Use a terminal with Python 3.10 to 3.13. These commands use a POSIX shell on macOS or Linux.
 
 On Ubuntu 24.04, install the prerequisites first.
 
@@ -17,7 +16,7 @@ sudo apt-get update
 sudo apt-get install -y python3 python3-venv python3-pip ca-certificates
 ```
 
-On macOS, install Python 3.11 or newer using a
+On macOS, install Python 3.13 using a
 [python.org macOS installer](https://www.python.org/downloads/macos/) and run
 the installer's `Install Certificates.command`.
 Finish the installer before continuing.
@@ -215,7 +214,7 @@ and training plans are reused during the audit. Runtime depends on input lengths
 label count, CPU, group sizes and cache hits. The final report is written after
 the run completes. A quiet terminal during compilation is expected.
 
-Measured on 2026-11-24 with macOS 26.7 arm64, Python 3.11.17,
+Measured with a pre-0.1.0 build on 2026-11-24, with macOS 26.7 arm64, Python 3.11.17,
 scikit-learn 1.9.1 and ONNX Runtime 1.32.0. A fresh virtual environment was
 installed from main commit `3211121`. Encoder files were downloaded into a
 fresh directory and verified. Audit runs shared an initially empty encoding

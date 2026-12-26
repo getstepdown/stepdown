@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "stepdown"
 dynamic = ["version"]
-description = "Compile repetitive AI classification into locally calibrated code and models."
+description = "Answer repeat LLM classification calls locally, within an error budget you set, and send the rest to your LLM."
 requires-python = ">=3.10"
 license = "Apache-2.0"
 license-files = ["LICENSE"]
@@ -54,7 +54,7 @@ dev = ["pytest>=8", "hypothesis>=6", "ruff>=0.9", "mypy>=1.14", "pytest-cov>=6"]
 Homepage = "https://github.com/getstepdown/stepdown"
 Source = "https://github.com/getstepdown/stepdown"
 Issues = "https://github.com/getstepdown/stepdown/issues"
-Documentation = "https://github.com/getstepdown/stepdown/tree/main/docs"
+Documentation = "https://getstepdown.github.io/stepdown/"
 Changelog = "https://github.com/getstepdown/stepdown/blob/main/CHANGELOG.md"
 
 [project.scripts]

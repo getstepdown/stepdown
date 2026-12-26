@@ -59,7 +59,7 @@ Correlated retries or sessions can invalidate the independence assumption.
 The report includes shadow sampling in estimated savings.
 
 When a teacher is attached, optional shadow sampling checks a random share of
-local answers against it. In v0.1 the check is synchronous by default. The
+local answers against it. The check is synchronous in `route`, and runs in the background with `aroute`. The
 monitor checks each tier after each complete window of shadow observations. It
 disables the tier when the lower error bound exceeds its budget. A per-tier
 false-alarm allowance is spread across repeated windows. For text-to-label
@@ -91,9 +91,8 @@ Timed synchronous work uses each step's own worker pool. An already running
 Python callable can continue consuming resources after the caller times out.
 
 Load artifacts with the Unicode data version used at compile time and, when
-a model is enabled, the matching scikit-learn version. Formats 2 and 3 store the
-model head in JSON and numeric arrays. Format 3 requires a runtime that
-supports class-normalized novelty scoring. For a trusted format 1 artifact,
+a model is enabled, the matching scikit-learn version. Formats 2 to 5 store the
+model head in JSON and numeric arrays ([what each file holds](artifact.md)). For a trusted format 1 artifact,
 `load(..., legacy_joblib=True)` enables the old Joblib reader and warns that
 it can execute code. Artifact destination directories must be new or empty.
 

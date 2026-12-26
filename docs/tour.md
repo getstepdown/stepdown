@@ -25,7 +25,7 @@ are. On Banking77 it reports about 57% at a 1% budget and about 59% at 3%.
 
 <figure class="figure" markdown>
 ![Terminal demo: install, audit, compile, report](assets/demo.gif)
-<figcaption>Real run, sped up 4×.</figcaption>
+<figcaption>Real run, waits cut short.</figcaption>
 </figure>
 
 **0:50 Compile three routes.** An **exact-match** table for text seen before,
@@ -35,7 +35,7 @@ confident, and the request must look like logged examples of the label it predic
 
 **1:05 Certify, or refuse.** 30% of the logs are held back. Each route is tested
 on them in a fixed order, and switched on only if a Clopper–Pearson upper bound
-on its disagreement with the LLM fits the budget. Here: 57.47% of held-out
+on its disagreement with the LLM fits the budget. Here: 57.50% of held-out
 requests answered locally, 0.58% measured disagreement, certified upper bound
 1.00%. If nothing passes, nothing is answered locally, and the report says so.
 [How the bound works](guarantee.md).
@@ -49,7 +49,9 @@ rises is switched off. [Monitoring](monitoring.md).
 LLM. With a real model (Gemini Flash-Lite) the budget still held, but coverage
 fell to 0–34%, because that model labels near-identical requests differently
 much more often. Stepdown can only answer where your LLM agrees with itself.
-[Real-LLM results](real-llm.md).
+[Real-LLM results](real-llm.md). If your coverage is low, [`stepdown why`](why.md)
+says what is in the way, and logging your LLM's
+[label probabilities](probabilities.md) often helps.
 
 ## What it promises, in one table
 

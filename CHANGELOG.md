@@ -8,6 +8,12 @@
   downloads anything.
 - Test the embedding tier with the real model on every change, and test the
   published package every week, so a breaking dependency release is noticed.
+- Measure coverage, unseen categories, log size, TF-IDF only and latency again on this
+  version. Coverage is within 0.3 points of the old numbers per seed. The docs now also
+  say that TF-IDF only went over a 3% budget on CLINC150; earlier versions of the
+  results page left that out.
+- Correct the docs on artifact files, shared monitor state and sidecar tokens, and
+  deploy them on every change.
 - Ship the embedding model's MIT license text with every saved artifact.
 
 ## 0.2.0

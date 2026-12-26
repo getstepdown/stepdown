@@ -1,27 +1,43 @@
 # Compiled artifact contract
 
-The v0.1 folder contains `manifest.json`, `rules.py`, `model.joblib`, `novelty.npz`
-and `REPORT.md`. The merged core verifies hashes and format compatibility when
-loading. Examples use artifacts they just created in temporary directories.
+`compiled.save(directory)` writes one self-contained folder:
 
-The manifest records the format/library/normalization versions, step name,
-creation time, logged-data hash, split seed, error/confidence budgets, thresholds,
-label set, per-tier counts and bounds, Python/sklearn versions and file hashes.
-The report explains coverage, calibration, warnings and disabled tiers. See the saved manifest and report for the exact fields in your artifact version.
+| File | What it holds |
+|---|---|
+| `manifest.json` | Versions, budgets, thresholds, labels, per-route counts and bounds, and a SHA-256 for every other file. |
+| `rules.py` | The exact-match table and phrase rules, as readable Python. The loader reads it as data and never runs it. |
+| `model.json`, `model.npz` | The classifier: vocabulary, coefficients and feature weights as JSON and numeric arrays. |
+| `novelty.npz` | Reference vectors for the novelty check. |
+| `REPORT.md` | The compile report. |
+| `embedding/` | `model.onnx`, `tokenizer.json` and the MIT license text, when an embedding model is certified. |
+
+The report explains coverage, calibration, warnings and disabled routes.
+`stepdown inspect build/ticket-intent` prints the checked manifest.
 
 ```python
 compiled.save("build/ticket-intent")
 restored = sd.load("build/ticket-intent", fallback=teacher)
 ```
 
-Only load artifacts from trusted producers. Joblib uses pickle semantics and can
-execute code. A valid checksum proves consistency with a manifest, not the
-producer's identity or the safety of its code. Generated `rules.py` is executable
-Python as well. Review and authenticate artifacts through your release process.
+## What loading checks
 
-Compare readable rules, manifest and report during review; binary models are not
-meaningfully diffable. Keep the original artifact and its dependency environment
-for rollback. An incompatible format should raise `sd.ArtifactVersionError`.
-Changing fallback behavior or silently mixing teacher versions invalidates a
-simple agreement comparison. Never commit artifacts derived from sensitive logs
-without checking that exact-match tables and rules do not expose the input text.
+* The format version, the Unicode data version and, when a model is enabled, the
+  scikit-learn version. A mismatch raises `sd.ArtifactVersionError`.
+* The SHA-256 of every file, and the pinned digests of the embedding model.
+* That `rules.py` has the exact shape Stepdown generates.
+
+Formats 2 to 5 hold only JSON and numeric arrays, so loading them runs no code from
+the folder. Format 1, from before 0.1.0, used Joblib, which can execute code. It
+needs an explicit `legacy_joblib=True`; recompile instead if you can.
+
+Checksums catch a damaged file. They do not prove who made it, because whoever
+changes a file can also change the manifest. To prove origin,
+[sign the artifact](reference.md#api) with `stepdown sign` and load it with
+`verify_key`.
+
+## In review and in git
+
+Rules, manifest and report can be read and compared in a review; the numeric
+files cannot. Keep the previous artifact and its dependency versions so that you
+can roll back. Artifacts contain normalised inputs from your logs, so check them
+before you commit one. See [Security and data](security.md).
