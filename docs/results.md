@@ -45,7 +45,7 @@ Plain `pip install stepdown` uses TF-IDF features only. Same data and seeds,
 
 At a 1% budget, TF-IDF alone certified nothing in 5 of 6 runs.
 
-**Its CLINC150 coverage at 3% came with a missed budget.** Test disagreement was 3.3%,
+**Its CLINC150 coverage at 3% came with a missed budget.** Test disagreement was 3.2%,
 3.8% and 3.5%, over 3% on all 3 seeds. Out-of-scope requests are 18% of the test set
 but 0.7% of the logs, so this is not traffic like the logs. On in-scope requests
 disagreement was 1.7–2.0%; the rest came from 48–61 out-of-scope requests answered

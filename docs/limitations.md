@@ -38,7 +38,7 @@ labels in place of an LLM unless they say otherwise.
   about 94%. When such requests are mixed into ordinary traffic, the budget itself can
   be missed: at 1%, 2 of 3 seeds on each dataset ended at 1.3–1.8%. [Source](benchmarks.md#traffic-outside-the-assumptions)
 - **Without the embedding tier, out-of-scope requests break the budget more easily.**
-  With TF-IDF only, CLINC150 at a 3% budget ended at 3.3–3.8% on all 3 seeds, because
+  With TF-IDF only, CLINC150 at a 3% budget ended at 3.2–3.8% on all 3 seeds, because
   out-of-scope requests are far more common in its test set than in the logs. In-scope
   requests stayed at 1.7–2.0%. Install `stepdown[embed]`.
   [Source](results.md#without-the-embedding-tier)
