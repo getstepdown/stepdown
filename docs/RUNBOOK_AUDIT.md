@@ -7,24 +7,23 @@ downloads. Auditing runs on the local CPU and costs $0 in provider calls.
 
 ## Install on a clean machine
 
-Use a terminal with Python 3.11 or newer and curl. The package supports
+Use a terminal with Python 3.11 or newer. The package supports
 Python 3.10–3.13. These commands use a POSIX shell on macOS or Linux.
 
 On Ubuntu 24.04, install the prerequisites first.
 
 ```sh
 sudo apt-get update
-sudo apt-get install -y python3 python3-venv python3-pip curl ca-certificates
+sudo apt-get install -y python3 python3-venv python3-pip ca-certificates
 ```
 
 On macOS, install Python 3.11 or newer using a
 [python.org macOS installer](https://www.python.org/downloads/macos/) and run
-the installer's `Install Certificates.command`. macOS supplies curl.
+the installer's `Install Certificates.command`.
 Finish the installer before continuing.
 
 ```sh
 python3 --version
-curl --version
 mkdir stepdown-audit && cd stepdown-audit
 python3 -m venv .venv
 . .venv/bin/activate
@@ -40,32 +39,12 @@ version and dependencies with `python -m pip freeze` when reproducing an audit l
 ## Download and verify the encoder
 
 Run from the `stepdown-audit` folder with the virtual environment active. The two
-files total about 128 MiB. The revision and SHA-256 values are pinned.
+files total about 128 MiB. The revision and SHA-256 values are pinned, and a file
+that does not match is discarded.
 
 ```sh
-encoder_dir="$PWD/data/embeddings/bge-small-en-v1.5"
-encoder_revision=5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
-encoder_url="https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/$encoder_revision"
-mkdir -p "$encoder_dir"
-curl --fail --location --retry 3 "$encoder_url/onnx/model.onnx" -o "$encoder_dir/model.onnx"
-curl --fail --location --retry 3 "$encoder_url/tokenizer.json" -o "$encoder_dir/tokenizer.json"
-export STEPDOWN_EMBEDDING_MODEL="$encoder_dir"
-python - <<'PY'
-import hashlib
-import os
-from pathlib import Path
-
-expected = {
-    "model.onnx": "828e1496d7fabb79cfa4dcd84fa38625c0d3d21da474a00f08db0f559940cf35",
-    "tokenizer.json": "d241a60d5e8f04cc1b2b3e9ef7a4921b27bf526d9f6050ab90f9267a1f9e5c66",
-}
-root = Path(os.environ["STEPDOWN_EMBEDDING_MODEL"])
-for name, digest in expected.items():
-    actual = hashlib.sha256((root / name).read_bytes()).hexdigest()
-    if actual != digest:
-        raise SystemExit(f"Checksum mismatch for {name}. Download the pinned file again.")
-    print(f"Verified {name}")
-PY
+stepdown download-model --dir "$PWD/data/embeddings/bge-small-en-v1.5"
+export STEPDOWN_EMBEDDING_MODEL="$PWD/data/embeddings/bge-small-en-v1.5"
 stepdown doctor --embedding-model "$STEPDOWN_EMBEDDING_MODEL"
 ```
 

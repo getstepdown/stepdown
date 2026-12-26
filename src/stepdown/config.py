@@ -9,6 +9,16 @@ BGE_CHECKSUMS = {
 }
 
 
+# Files are fetched from this revision only, and checked against BGE_CHECKSUMS.
+BGE_NAME = "bge-small"
+_BGE_REVISION = "5c38ec7c405ec4b44b94cc5a9bb96e735b38267a"
+_BGE_ROOT = f"https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/{_BGE_REVISION}"
+BGE_URLS = {
+    "model.onnx": f"{_BGE_ROOT}/onnx/model.onnx",
+    "tokenizer.json": f"{_BGE_ROOT}/tokenizer.json",
+}
+
+
 @dataclass(frozen=True)
 class EmbeddingConfig:
     """Embedding heuristics fixed before per-request certification."""

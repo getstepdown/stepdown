@@ -14,6 +14,8 @@ import sklearn
 
 from .artifact import _digest, read_manifest
 from .config import BGE_CHECKSUMS as _BGE_CHECKSUMS
+from .config import BGE_NAME
+from .models import model_directory
 
 _EXTRAS = {
     "embed": ("onnxruntime", "tokenizers"),
@@ -59,15 +61,20 @@ def diagnose(encoder: Path | None, artifact: Path | None) -> list[Check]:
 
     if encoder is None:
         checks.append(
-            Check("encoder", "optional", "Supply --embedding-model to check a local bundle.")
+            Check(
+                "encoder",
+                "optional",
+                "Run `stepdown download-model`, then supply --embedding-model bge-small.",
+            )
         )
     else:
-        encoder = encoder.expanduser().resolve()
+        named = str(encoder) == BGE_NAME and not encoder.exists()
+        encoder = (model_directory() if named else encoder.expanduser()).resolve()
         for filename, expected in _BGE_CHECKSUMS.items():
             path = encoder / filename
             if not path.is_file():
                 status = "error"
-                detail = f"Place a local {filename} in {encoder}."
+                detail = f"No {filename} in {encoder}. Run `stepdown download-model`."
             else:
                 actual = _digest(path)
                 status = "ok" if actual == expected else "warning"

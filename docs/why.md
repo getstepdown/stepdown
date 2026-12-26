@@ -1,7 +1,7 @@
 # Why is my coverage low?
 
 ```sh
-stepdown why .stepdown/tickets.jsonl --target-error 0.01 --embedding-model bge-small-en-v1.5
+stepdown why .stepdown/tickets.jsonl --target-error 0.01 --embedding-model bge-small
 ```
 
 The command cross-validates a local model on your log and tells you which of four

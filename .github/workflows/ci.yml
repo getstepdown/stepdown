@@ -28,3 +28,22 @@ jobs:
       - run: ruff format --check src tests
       - run: mypy src
       - run: pytest --cov --cov-report=term-missing
+  embed:
+    if: vars.STEPDOWN_FREE_ACTIONS_CONFIRMED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      STEPDOWN_HOME: ${{ github.workspace }}/.stepdown-home
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: python -m pip install -e '.[embed]' pytest
+      - uses: actions/cache@v4
+        with:
+          path: ${{ env.STEPDOWN_HOME }}
+          key: bge-small-${{ hashFiles('src/stepdown/config.py') }}
+      - run: stepdown download-model
+      - run: stepdown doctor --embedding-model bge-small
+      - run: pytest -q -ra tests/test_embedding_real.py

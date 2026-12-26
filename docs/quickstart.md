@@ -37,18 +37,16 @@ real logs, expect partial coverage, and possibly none.
 
 ## 3. Fetch the embedding model once
 
-The embedding tier reads a pinned BGE-small model from a local folder:
-
 ```sh
-encoder=bge-small-en-v1.5
-revision=5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
-url="https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/$revision"
-mkdir -p "$encoder"
-curl -fL "$url/onnx/model.onnx" -o "$encoder/model.onnx"
-curl -fL "$url/tokenizer.json" -o "$encoder/tokenizer.json"
-curl -fL https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/master/LICENSE -o "$encoder/LICENSE"
-stepdown doctor --embedding-model "$encoder"
+stepdown download-model
 ```
+
+This fetches a pinned BGE-small model (128 MiB) from Hugging Face, checks its
+SHA-256 sums and stores it in your user cache folder. It is the only Stepdown
+command that downloads anything. Compiling and serving stay offline.
+
+On a machine without internet access, run it elsewhere with `--dir`, copy the
+folder over, and pass its path as `--embedding-model`.
 
 ## 4. Audit, then compile your own logs
 
@@ -56,10 +54,10 @@ Export one task's calls as JSONL with `input` and `output` fields (or use one of
 the [supported export formats](audit.md)). Redact sensitive fields first.
 
 ```sh
-stepdown audit export.jsonl --embedding-model bge-small-en-v1.5 \
+stepdown audit export.jsonl --embedding-model bge-small \
   --teacher-cost-per-call 0.002 --monthly-calls 1000000 --out audit
 stepdown compile --logs export.jsonl --name ticket-intent --target-error 0.01 \
-  --embedding-model bge-small-en-v1.5 --out build
+  --embedding-model bge-small --out build
 stepdown report build/ticket-intent
 ```
 
@@ -67,7 +65,7 @@ The audit estimates coverage and savings at each budget and checks how
 consistently your LLM labels similar inputs. The compile report lists each
 route, what it accepted on held-out logs, and its certified upper bound.
 
-In Python, pass `embedding_model="bge-small-en-v1.5"` to `step.compile(...)`,
+In Python, pass `embedding_model="bge-small"` to `step.compile(...)`,
 then save and load the result:
 
 ```python

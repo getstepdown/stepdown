@@ -106,9 +106,19 @@ print(result.answer, result.tier)  # billing code: answered locally, no LLM call
 ```
 
 Plain `pip install stepdown` skips the embedding tier and gives much lower
-coverage on real intent data. The [quickstart guide](https://getstepdown.github.io/stepdown/quickstart/)
-shows how to fetch the embedding model and compile your own logs. To check an
-export without writing code, run [`stepdown audit`](https://getstepdown.github.io/stepdown/RUNBOOK_AUDIT/).
+coverage on real intent data. On your own logs, fetch the embedding model once and
+use it:
+
+```sh
+stepdown download-model   # 128 MiB, checksum-verified; everything else runs offline
+stepdown compile --logs calls.jsonl --name ticket-intent --embedding-model bge-small --out build
+stepdown report build/ticket-intent
+```
+
+`calls.jsonl` holds one `{"input": ..., "output": ...}` object per logged call. The
+[quickstart guide](https://getstepdown.github.io/stepdown/quickstart/) has the details.
+To check an export without compiling anything, run
+[`stepdown audit`](https://getstepdown.github.io/stepdown/RUNBOOK_AUDIT/).
 
 ### Get more coverage
 

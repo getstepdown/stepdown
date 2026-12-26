@@ -14,10 +14,10 @@
 
 ```console
 $ pip install "stepdown[embed]"
-$ stepdown audit export.jsonl --embedding-model bge-small-en-v1.5 \
+$ stepdown audit export.jsonl --embedding-model bge-small \
     --teacher-cost-per-call 0.002 --monthly-calls 1000000 --out audit
 $ stepdown compile --logs export.jsonl --name ticket-intent --target-error 0.01 \
-    --embedding-model bge-small-en-v1.5 --out build
+    --embedding-model bge-small --out build
 $ stepdown report build/ticket-intent
 ```
 

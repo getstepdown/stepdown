@@ -1,5 +1,15 @@
 # Changelog
 
+## 0.3.0
+
+- Add `stepdown download-model` and `sd.download_model()`. They fetch the pinned
+  embedding model once, check its SHA-256 sums, and make it available as
+  `--embedding-model bge-small`. This replaces the `curl` steps. Nothing else
+  downloads anything.
+- Test the embedding tier with the real model on every change, and test the
+  published package every week, so a breaking dependency release is noticed.
+- Ship the embedding model's MIT license text with every saved artifact.
+
 ## 0.2.0
 
 - **Fixed:** the embedding tier failed on every new install, because `tokenizers`

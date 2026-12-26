@@ -1,10 +1,11 @@
-# Builds the documentation site with MkDocs Material and deploys it to GitHub Pages.
-# Not enabled: it runs only when started by hand (Actions > docs > Run workflow).
-# To publish on every push to main: enable Pages with "GitHub Actions" as the
-# source in the repository settings, then add `push: {branches: [main]}` below.
+# Builds the documentation site with MkDocs Material and deploys it to GitHub Pages
+# on every push to main that touches it. It can also be started by hand.
 name: docs
 on:
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['docs/**', 'mkdocs.yml', '.github/workflows/docs.yml']
 
 permissions:
   contents: read

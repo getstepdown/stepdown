@@ -1,0 +1,30 @@
+# Installs the published package the way a new user does. It fails when a new
+# release of a dependency breaks it, which no test of this repository would show.
+name: published package
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: '17 6 * * 1'
+permissions:
+  contents: read
+jobs:
+  install:
+    if: vars.STEPDOWN_FREE_ACTIONS_CONFIRMED == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ['3.10', '3.13']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tests/test_embedding_real.py
+          sparse-checkout-cone-mode: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: python -m pip install "stepdown[embed]" pytest
+      - run: stepdown download-model
+      - run: stepdown doctor --embedding-model bge-small
+      - run: pytest -q -ra tests/test_embedding_real.py

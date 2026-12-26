@@ -17,11 +17,13 @@ from pathlib import Path
 from .artifact import _digest, load, read_manifest
 from .audit import AuditCosts, write_audit
 from .compiler import compile_step
+from .config import BGE_NAME
 from .diagnosis import diagnose_log
 from .doctor import diagnose
 from .evaluate import evaluate
 from .importers import FORMATS, load_logs
 from .importers.redact import REDACTORS
+from .models import download_model
 from .signature import sign_artifact
 from .step import Teacher
 from .store import LogStore, open_store
@@ -75,7 +77,11 @@ def _parser() -> argparse.ArgumentParser:
     compile_cmd.add_argument("--certification", choices=("joint", "per-field"), default="joint")
     compile_cmd.add_argument("--shadow-rate", type=float, default=0.02)
     compile_cmd.add_argument("--seed", type=int, default=0)
-    compile_cmd.add_argument("--embedding-model", type=Path, help="local BGE ONNX model directory")
+    compile_cmd.add_argument(
+        "--embedding-model",
+        type=Path,
+        help="bge-small after `stepdown download-model`, or a local BGE ONNX folder",
+    )
     compile_cmd.add_argument(
         "--encoding-cache",
         nargs="?",
@@ -132,6 +138,10 @@ def _parser() -> argparse.ArgumentParser:
         "--legacy-joblib", action="store_true", help="allow executable format 1 artifacts you trust"
     )
     eval_cmd.add_argument("--fallback-timeout", type=float, default=30.0, metavar="SECONDS")
+    download = commands.add_parser(
+        "download-model", help="download and verify the embedding model (128 MiB, once)"
+    )
+    download.add_argument("--dir", type=Path, help="destination, default: a user cache folder")
     doctor = commands.add_parser("doctor", help="check local dependencies and artifacts")
     doctor.add_argument("--embedding-model", type=Path)
     doctor.add_argument("--artifact", type=Path)
@@ -218,6 +228,13 @@ def _run(args: argparse.Namespace) -> int:
             embedding_model=args.embedding_model or configured_model,
         )
         print(json.dumps(diagnosis.to_dict(), indent=2) if args.json else diagnosis.to_text())
+    elif args.command == "download-model":
+        target = download_model(
+            args.dir, progress=lambda line: print(f"stepdown: {line}", file=sys.stderr)
+        )
+        print(target)
+        name = BGE_NAME if args.dir is None else target
+        print(f"stepdown: Ready. Pass --embedding-model {name}", file=sys.stderr)
     elif args.command == "audit":
         _audit(args)
     elif args.command == "sign":

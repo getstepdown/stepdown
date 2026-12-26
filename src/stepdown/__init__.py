@@ -5,6 +5,7 @@ from .compiler import compile_step
 from .diagnosis import Diagnosis, diagnose_log
 from .errors import Abstain, ArtifactVersionError, NotEnoughData
 from .evaluate import EvalResult, evaluate
+from .models import download_model
 from .monitor import ShadowMonitor
 from .probabilities import Answer, from_top_logprobs
 from .report import CompileReport
@@ -13,7 +14,7 @@ from .signature import sign_artifact
 from .step import Step, step
 from .store import JsonlStore, LogStore, Record, SqliteStore
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "Abstain",
@@ -33,6 +34,7 @@ __all__ = [
     "Step",
     "compile_step",
     "diagnose_log",
+    "download_model",
     "evaluate",
     "from_top_logprobs",
     "load",

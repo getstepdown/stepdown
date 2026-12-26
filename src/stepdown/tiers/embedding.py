@@ -7,6 +7,7 @@ from typing import Any
 
 import numpy as np
 
+from ..models import resolve_model
 from .encoding_cache import EncodingCache
 
 
@@ -24,11 +25,12 @@ class LocalEncoder:
         cache: str | Path | None = None,
         _verified_assets: tuple[bytes, bytes] | None = None,
     ) -> None:
-        self.directory = Path(directory).expanduser().resolve()
+        self.directory = resolve_model(directory)
         files = (self.directory / "model.onnx", self.directory / "tokenizer.json")
         if not all(path.is_file() for path in files):
             raise FileNotFoundError(
-                f"Expected local model.onnx and tokenizer.json in {self.directory}."
+                f"Expected local model.onnx and tokenizer.json in {self.directory}. "
+                "`stepdown download-model` fetches them."
             )
         # Disable the native uploader before ONNX Runtime initializes.
         # The API call also disables platform telemetry on Windows.

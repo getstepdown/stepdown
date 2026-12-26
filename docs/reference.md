@@ -136,23 +136,17 @@ Install the optional CPU runtime with
 embedding path combines TF-IDF and BGE scores and checks how close a request
 is to examples of the predicted label. It works best with English text.
 
-The following commands provision the pinned encoder once. The library reads
-the resulting local files when compiling and serving.
+`stepdown download-model`, or `sd.download_model()`, fetches the pinned encoder
+once and checks its SHA-256 sums. Files go to `~/.cache/stepdown`
+(`%LOCALAPPDATA%\stepdown` on Windows); set `STEPDOWN_HOME` or `--dir` to change
+that. Then pass `embedding_model="bge-small"` to `Step.compile` or `compile_step`,
+or `--embedding-model bge-small` on the command line. A path to a folder with
+`model.onnx` and `tokenizer.json` works too, and a local folder named `bge-small`
+takes precedence. Stepdown never downloads the model on its own.
 
-```sh
-encoder=data/embeddings/bge-small-en-v1.5
-revision=5c38ec7c405ec4b44b94cc5a9bb96e735b38267a
-encoder_url="https://huggingface.co/BAAI/bge-small-en-v1.5/resolve/$revision"
-mkdir -p "$encoder"
-curl -fL "$encoder_url/onnx/model.onnx" -o "$encoder/model.onnx"
-curl -fL "$encoder_url/tokenizer.json" -o "$encoder/tokenizer.json"
-curl -fL https://raw.githubusercontent.com/FlagOpen/FlagEmbedding/master/LICENSE -o "$encoder/LICENSE"
-```
-
-Pass `embedding_model="data/embeddings/bge-small-en-v1.5"` to `Step.compile`
-or `compile_step`. The CLI accepts `--embedding-model`. To enable the same
-model in a runner that calls the existing API, set `STEPDOWN_EMBEDDING_MODEL`
-to the local directory. Reports show `tfidf+bge` when this path is configured.
+To enable the same model in a runner that calls the existing API, set
+`STEPDOWN_EMBEDDING_MODEL` to `bge-small` or to the folder. Reports show
+`tfidf+bge` when a model is configured.
 
 Set `STEPDOWN_ONNX_THREADS` to tune CPU inference. The default is two
 intra-op threads. Use `--encoding-cache` on compile or audit to store frozen
@@ -227,7 +221,7 @@ names, or `--show-examples` to include redacted example text as well. Use
 `--ignore-system-prompt` groups without prompt text. Use `--exact-system-prompt`
 when literal prompt values change the task.
 
-`stepdown doctor --embedding-model /path/to/encoder --artifact build/tickets`
+`stepdown doctor --embedding-model bge-small --artifact build/tickets`
 checks Python, extras, local encoder checksums and disk space, and verifies an
 artifact manifest without loading its model. Add `--json` for automation.
 `stepdown eval --fallback-cmd ...` gives a local fallback process 30 seconds

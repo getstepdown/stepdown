@@ -29,7 +29,7 @@ import stepdown as sd
 
 step = sd.Step("ticket-intent", call_my_llm, store=".stepdown/tickets.jsonl")
 label = step(text)                    # logs (input, answer) while you collect data
-compiled = step.compile(target_error=0.01, embedding_model="bge-small-en-v1.5")
+compiled = step.compile(target_error=0.01, embedding_model="bge-small")
 label = compiled(text)                # local when a route accepts, your LLM otherwise
 ```
 
