@@ -144,12 +144,13 @@ held-out category pairs leaked to a near-identical sibling category (92–94% se
 back). A shadow monitor compares a sample of local answers (2% by default) with
 the LLM and switches off routes or labels whose disagreement clearly rises, but
 rare labels need many requests: roughly 70k–360k in those sibling cases.
-Recompile when you change the model or prompt. See [Monitoring](monitoring.md).
+When you change the model or prompt, run [`stepdown recheck`](recheck.md) on a few
+hundred new answers to see whether you must recompile. See [Monitoring](monitoring.md).
 
 ## Much of this was written with AI coding agents. Why trust it?
 
 Trust should come from checks you can see, not from who typed the code: about
-220 tests with 93% line coverage, type checking and linting on every change, a CI job
+240 tests with 93% line coverage, type checking and linting on every change, a CI job
 that runs the real embedding model, and a weekly install of the published package. The
 benchmark scripts and results are in the repository, along with the reviews. Those reviews caught real bugs before release; for example, an early
 version let phrase rules skip the novelty check, which answered new categories

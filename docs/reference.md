@@ -120,7 +120,11 @@ stepdown inspect build/ticket-intent
 stepdown eval build/ticket-intent --data held-out.jsonl --cost-teacher 0.002
 ```
 
-`compile`, `why`, `eval` and `audit` share these options for reading logs:
+`stepdown recheck ARTIFACT --data new-answers.jsonl` tests an existing artifact against
+answers from a new prompt or model, and exits with 0 only if it still holds
+([guide](recheck.md)). In Python, `sd.recheck(compiled, pairs)` returns a `Recheck`.
+
+`compile`, `why`, `eval`, `recheck` and `audit` share these options for reading logs:
 
 | Option | Use |
 |---|---|
@@ -131,7 +135,7 @@ stepdown eval build/ticket-intent --data held-out.jsonl --cost-teacher 0.002
 | `--case-insensitive`, `--label-map FILE` | Merge or rename labels. |
 | `--lenient` | Skip and count unreadable rows instead of stopping. |
 
-`compile`, `why` and `eval` work on one task. If an export holds several, they list
+`compile`, `why`, `eval` and `recheck` work on one task. If an export holds several, they list
 them, and `--task` picks one. `compile` prints the artifact path on stdout
 and everything else on stderr, so scripts can capture the path.
 

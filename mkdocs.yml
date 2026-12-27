@@ -62,6 +62,7 @@ nav:
       - The guarantee: guarantee.md
       - Choosing the budget: choosing-epsilon.md
       - Monitoring and drift: monitoring.md
+      - Prompt or model changes: recheck.md
       - Concepts: concepts.md
   - Evidence:
       - Results: results.md

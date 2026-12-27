@@ -136,6 +136,14 @@ client is async, pass the `async def` function as it is and call
   too few rows, a class-balanced log, or an LLM that is unsure or contradicts itself.
   [Guide](https://getstepdown.github.io/stepdown/why/)
 
+### When you change the prompt or model
+
+Even a new order of the labels in a prompt can change an LLM's answers. Before you switch,
+answer a few hundred recent requests with the new setup and run
+`stepdown recheck build/ticket-intent --data new-answers.jsonl`. It says whether the
+artifact holds, is broken, or needs more answers to tell.
+[Guide](https://getstepdown.github.io/stepdown/recheck/)
+
 ## Limitations
 
 - **Coverage depends on how consistent and how sure your LLM is.** With Gemini Flash-Lite it

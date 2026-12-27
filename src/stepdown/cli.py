@@ -26,6 +26,7 @@ from .evaluate import evaluate
 from .importers import FORMATS, ImportedLogs, load_logs
 from .importers.redact import REDACTORS
 from .models import download_model
+from .recheck import recheck
 from .report import CompileReport
 from .signature import sign_artifact
 from .step import Teacher
@@ -155,6 +156,21 @@ def _parser() -> argparse.ArgumentParser:
     fallback = serve.add_mutually_exclusive_group()
     fallback.add_argument("--fallback-cmd")
     fallback.add_argument("--fallback-entrypoint")
+    recheck_cmd = commands.add_parser(
+        "recheck", help="test an artifact against answers from a new prompt or model"
+    )
+    recheck_cmd.add_argument("artifact", type=Path)
+    recheck_cmd.add_argument(
+        "--data", type=Path, required=True, help="new requests with the new LLM answers"
+    )
+    _import_options(recheck_cmd)
+    recheck_cmd.add_argument("--task", help="task to check if the export holds several")
+    recheck_cmd.add_argument("--target-error", type=float, help="default: the compile's budget")
+    recheck_cmd.add_argument("--confidence", type=float, help="default: the compile's confidence")
+    recheck_cmd.add_argument("--json", action="store_true")
+    recheck_cmd.add_argument("--verify-key", type=Path)
+    recheck_cmd.add_argument("--require-signature", action="store_true")
+    recheck_cmd.add_argument("--allow-custom-encoder", action="store_true")
     eval_cmd = commands.add_parser("eval", help="evaluate a trusted artifact on a labeled log")
     eval_cmd.add_argument("artifact", type=Path)
     eval_cmd.add_argument("--data", type=Path, required=True)
@@ -274,6 +290,20 @@ def _run(args: argparse.Namespace) -> int:
         )
     elif args.command == "serve":
         _serve(args)
+    elif args.command == "recheck":
+        checked = recheck(
+            load(
+                args.artifact,
+                verify_key=args.verify_key,
+                require_signature=args.require_signature,
+                allow_custom_encoder=args.allow_custom_encoder,
+            ),
+            [(row.input, row.output) for row in _records(args, args.data)],
+            args.target_error,
+            args.confidence,
+        )
+        print(json.dumps(checked.to_dict(), indent=2) if args.json else checked.to_text())
+        return 0 if checked.verdict == "holds" else 1
     elif args.command == "eval":
         compiled = load(
             args.artifact,

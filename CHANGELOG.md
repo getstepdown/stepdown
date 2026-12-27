@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.5.0
+
+- Add `stepdown recheck` and `sd.recheck`: test an artifact against answers from a new
+  prompt or model, before you relabel a log and compile again. The verdict is `holds`,
+  `broken` or `unclear`, from one exact binomial test, with the number of answers still
+  needed and the labels that changed most. The command exits with 0 only on `holds`.
+
 ## 0.4.0
 
 - **Fixed:** an `async def` LLM function was never awaited, so requests sent to the

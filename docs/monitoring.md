@@ -4,7 +4,8 @@ The compile-time bound assumes traffic keeps looking like your logs. Monitoring 
 the check for when it stops. A random share of local answers (`shadow_rate`, 2% by
 default) is also sent to your LLM, and a route or label that clearly disagrees too
 often is switched off. Those checks are real LLM calls, so they cost money. Use the
-same model and prompt version as the logs, or treat the change as drift.
+same model and prompt version as the logs. If you plan to change either one,
+[test the artifact first](recheck.md).
 
 ## Watch it
 
